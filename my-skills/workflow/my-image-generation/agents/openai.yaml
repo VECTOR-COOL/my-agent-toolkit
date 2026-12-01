@@ -1,0 +1,4 @@
+interface:
+  display_name: "圖片生成"
+  short_description: "訪談需求、寫 prompt，依類型用 Codex CLI 或 Antigravity CLI 生圖並互相備援，或用 ChatGPT／Gemini／AI Studio 網頁，最後驗收"
+  default_prompt: "使用 $my-image-generation 先問清楚我的圖片需求，用規格範本推理細節、整理 prompt，再用合適的途徑生成，存到媒體庫（有設 MY_IMAGE_GEN_LIBRARY 時）或 generated-images/。"
