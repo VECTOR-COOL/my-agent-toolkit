@@ -1,6 +1,6 @@
 # My Agent Toolkit
 
-**版本：`v1.20.2`**
+**版本：`v1.21.0`**
 
 > VECTOR LTD 可攜式 Agent Skills 套件庫
 
@@ -51,7 +51,7 @@
 | [`my-agent-plugin-creator`](./my-skills/workflow/my-agent-plugin-creator/SKILL.md) | 依開放標準建立、遷移或驗證可攜 Agent Plugin。 | v1.1.0 |
 | [`my-memory-consolidate`](./my-skills/memory/my-memory-consolidate/SKILL.md) | 排程整理 Mem0：有界掃描、去重合併、升中期、刪除低權重且存放滿 30 天的筆，升長期只列建議。給排程 agent 用，與 my-memory 搭配但不依賴它。 | 未發布 |
 | [`my-clean-windows-storage`](./my-skills/workflow/my-clean-windows-storage/SKILL.md) | 安全掃描、分類並清理 Windows 磁碟可釋放空間（須先授權再刪）。 | v1.1.0 |
-| [`my-image-generation`](./my-skills/workflow/my-image-generation/SKILL.md) | 補 Claude 不能產圖的缺口：訪談需求、依用途模板寫 prompt，依圖的類型用 Codex CLI 或 Antigravity CLI（agy）生圖並互相備援，或用 ChatGPT／Gemini 網頁，驗收存檔；支援批次與整篇文章配圖。 | v1.20.2 |
+| [`my-image-generation`](./my-skills/workflow/my-image-generation/SKILL.md) | 補 Claude 不能產圖的缺口：訪談需求、依用途模板寫 prompt，依圖的類型用 Codex CLI 或 Antigravity CLI（agy）生圖並互相備援，或用 ChatGPT／Gemini 網頁，驗收存檔；支援批次與整篇文章配圖。 | v1.21.0 |
 
 ## 安裝
 
