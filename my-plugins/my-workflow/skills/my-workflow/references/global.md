@@ -20,6 +20,7 @@ my-workflow 的常駐規則，每個任務都套用。Claude Code、Codex 由 Se
 - 交付的是產品，不是 demo；不接受「先這樣，之後再改」。注意注入等安全問題與向下相容。
 - 功能變更要有自動化測試並同步規格，未經驗證不算完成。
 - 資訊不足、有疑問或不符專案慣例時暫停詢問，不自行假設。
+- 停下來等使用者決定（選項、同意、授權）時先通知：有 `resolve_project_session` 與 `send_message`（claude-code-remote）就用 `resolve_project_session` 找使用者名為「Claude」的 Claude Duet 主頻道，再 `send_message` 一則短訊：哪個 session、要決定什麼、有哪些選項。不放機敏資訊。沒有這兩個工具、找不到頻道，或本身就在 Claude Duet 對話裡（有 `mcp__hearthbot__` 工具），就照常停下，不硬做。通知只是提醒，決定以使用者原話為準。
 
 ## 記憶
 

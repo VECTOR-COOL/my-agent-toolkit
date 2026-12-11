@@ -2,7 +2,7 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-11-16` · 版本：`v1.19.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-11` · 版本：`v1.21.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
@@ -61,6 +61,7 @@ node --test my-plugins/my-workflow/skills/my-release-packaging/scripts/pack-rele
 
 ## 更新紀錄
 
+- `2026-12-11` Claude：`1.21.0` 依使用者授權，`rules/git.md` 加「不問就做」：commit、push、審查通過後合併 PR、任務分支併回主線直接做；刪掉原本「本地要求才 commit」「合併 main 要明說」兩行（合併 main 對外發布仍要明說，移到「照樣停下」）。`global.md` 加：停下等決定時用 `resolve_project_session`＋`send_message` 通知 Claude Duet 主頻道「Claude」；雲端 session 已實測可送達，本機未驗證。
 - `2026-11-12` Claude：新增 `rules/dual-session.md`（僅 Claude Code：本機＋雲端雙 session 開發流程，沒雲端環境就只派本機；監看用 `ls-remote` 取值並檢查非空），索引規則區與 README 規則清單同步。來自 vector-admin-ui-kit 的實測，已泛化。已於 1.18.0 發版。
 - `2026-11-17` Claude：`1.20.2` 排程改成只從 GitHub 收結果。原因：vCloud Cloud 環境由 routine 開出的子 session 跑完會被平台刪掉（11-16 觀察到 5 個裡 5 個，2 分鐘～3.5 小時內；根因不明，Default 環境的沒被刪），不能靠 session 判斷結果。改法：執行 agent 三種結局都開 Draft PR，分支帶任務代號（任務頁 id 末 8 碼）：`agent/`、`question/`（【待回覆】）、`blocked/`（【卡住】）；派工只認「開著、head 含代號、更新晚於派工時間」的 PR，審查只認 PR 已合併或派出後的 `REVIEW:` 留言；逾 3 小時沒結果才標卡住／待回覆。舊備援「任務建立後最早一筆 agent/ 或 question/ PR」沒綁任務，問題卡回覆後會再撿到舊 PR，已廢。派工改回每輪新 session。實測（vcloud-platform，SMOKE5，只改文件）：問題卡 → 擁有者回覆 → 留言、關問題 PR、改回待執行 → 重派 → `agent/c4dd8d63-…` PR #19 → 審查自動合併 → 已完成，全程沒看 session。未測：要裝相依跑測試的程式任務、【卡住】PR 路徑、同 repo 兩筆任務同時進行。已知：審查 agent 沒權限刪遠端分支，合併後分支會留著。
 - `2026-11-17` Claude：`1.20.1` 排程規則補「問題卡」：執行 agent 有疑問時開【待回覆】Draft PR、任務改待回覆，審查 routine 推播並在固定審查 session 收擁有者回覆後自動重派；建好任務列即可不管。routine 端同步改版（派工／審查都加 GitHub 判讀備援）。**更正**：當時寫「派工改固定 session 後，vCloud Cloud 環境子 session 被刪的問題未再出現」不實，只觀察了 8 分鐘，之後複查仍全數被刪，見 `1.20.2`。
