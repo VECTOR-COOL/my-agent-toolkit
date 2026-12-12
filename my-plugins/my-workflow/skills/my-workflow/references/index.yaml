@@ -2,7 +2,7 @@
 # rules 的 file 相對於 plugin 根目錄，碰到 when 才讀；讀不到 rules/ 時以 global.md 為準。記憶規則在 skills/my-memory/rules/；整理是排程用的獨立 skill my-memory-consolidate（my-skills/memory/），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞。
 
-version: 1.22.2
+version: 1.22.3
 
 skills:
   - name: my-workflow
