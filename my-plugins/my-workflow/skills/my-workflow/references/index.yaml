@@ -3,7 +3,7 @@
 # 記憶規則在 skills/my-memory/rules/，載入該 skill 時一併讀；整理是獨立 skill my-memory-consolidate（my-skills/memory/，排程執行），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞，不抄說明。
 
-version: 1.22.1
+version: 1.22.2
 
 skills:
   - name: my-workflow
@@ -51,6 +51,9 @@ skills:
   - name: my-cloud-agent
     when: 開、續、查、停雲端或遠端 agent session，派任務並驗收；對齊雲端環境與冷啟動
     keywords: [雲端 agent, Cloud Agent, 開雲端, 派到雲端, 背景 session, 雲端對話, 冷啟動, 雲端環境, claude --cloud, teleport, create_session, remote-env]
+  - name: my-image-generation
+    when: 需要產生點陣圖（插畫、照片、海報、封面、文章配圖、改圖）；一律由 Ann 電腦的本地 session 跑 Codex CLI，雲端不裝 Codex，先讀 rules/claude-cloud.md「產圖」
+    keywords: [產圖, 圖片產生, 生成圖片, 生圖, 畫圖, image, 圖片, 插畫, 海報, 封面, 配圖, 照片, Codex 產圖, Codex, agy, Nano Banana, ChatGPT 生圖]
   - name: my-subagent
     when: 拆解大任務、派發平行 subagent 與調度驗收
     keywords: [平行, 多線, subagent, /subtask, subtask, 派發, 驗收, 多代理, 平行任務, 分工處理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent]
@@ -70,8 +73,8 @@ rules:
     keywords: [進度檔, PROGRESS, 交接, 換手, 不重工, 登記, 做到哪, 下一步, 未合併分支, 彙整, 代決, 待決定, 平行不改同檔]
   - name: claude-cloud
     file: rules/claude-cloud.md
-    when: 僅 Claude 雲端（有 mcp__hearthbot__ 或 claude-code-remote 工具才讀，其他平台略過）：Duet 派工、session 互傳 send_message、停下通知與代決彙整、不用 GitHub Actions 的雲端檢查與 AI 審查
-    keywords: [Duet, 協調者, 派工, send_message, 頻道, 代決, 彙整, hearthbot, claude-code-remote, 雲端檢查, 環境準備腳本, AI 審查, GitHub Actions]
+    when: 僅 Claude 雲端（有 mcp__hearthbot__ 或 claude-code-remote 工具才讀，其他平台略過）：Duet 派工、session 互傳 send_message、停下通知與代決彙整、產圖開本地 session 跑 Codex、不用 GitHub Actions 的雲端檢查與 AI 審查
+    keywords: [產圖本地 session, Duet, 協調者, 派工, send_message, 頻道, 代決, 彙整, hearthbot, claude-code-remote, 雲端檢查, 環境準備腳本, AI 審查, GitHub Actions]
   - name: git
     file: rules/git.md
     when: commit、push、branch、merge、rebase、發版、tag、解衝突

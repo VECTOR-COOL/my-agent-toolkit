@@ -1,6 +1,6 @@
 # my-workflow
 
-VECTOR LTD 私人工作流 plugin：常駐規則 + 16 個按需載入的 skills + Composio MCP。版本 `1.22.1`（[`pack.yaml`](pack.yaml)）。不上架公開市集。開發見 [`AGENTS.md`](AGENTS.md)。
+VECTOR LTD 私人工作流 plugin：常駐規則 + 17 個按需載入的 skills + Composio MCP。版本 `1.22.2`（[`pack.yaml`](pack.yaml)）。不上架公開市集。開發見 [`AGENTS.md`](AGENTS.md)。
 
 **名詞**：本目錄是 **plugin 本體**；`my-agent-toolkit` 是放它的私有 repo，也是 marketplace 名稱。安裝 id：`my-workflow@my-agent-toolkit`。
 
@@ -91,6 +91,7 @@ manifest **不寫 `version`**，Claude 以 commit 當版本，`main` 每次更�
 | 發佈打包 | `my-release-packaging` |
 | 雲端代理 | `my-cloud-agent` |
 | 多線協同 | `my-subagent` |
+| 產圖 | `my-image-generation`（一律由 Ann 本地 session 跑 Codex，雲端不裝） |
 | 安裝更新 | `my-plugin-install` |
 
 **Composio MCP**：[`.mcp.json`](.mcp.json)（Claude）、[`mcp.json`](mcp.json)（Codex），端點 `https://connect.composio.dev/mcp`，OAuth，repo 不含金鑰。改用個人 MCP URL 與 API key 見 [Composio 文件](https://docs.composio.dev/docs/mcp-overview)。
