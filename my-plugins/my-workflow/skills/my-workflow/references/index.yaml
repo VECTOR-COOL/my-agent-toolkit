@@ -10,34 +10,34 @@ skills:
     keywords: [不知道用哪個 skill, 工作習慣, 入口, 怎麼做, 選 skill]
   - name: my-plugin-install
     when: 安裝、更新、檢查或移除 plugin；依平台（Claude Code、Claude 網頁與 Cowork、雲端 session、Codex、ChatGPT、Antigravity、Gemini）自動選方法
-    keywords: [檢查更新, 外掛, 版本, 看不到新版, 沒生效, marketplace, claude.ai, AGY]
+    keywords: [檢查更新, 外掛, 版本, 看不到新版, 沒生效, marketplace, claude.ai, AGY, update]
   - name: my-memory
     when: 記住／回想偏好、決策或查詢歷史脈絡；使用者問自己、公司、團隊的既有資訊而對話裡沒有答案時
-    keywords: [記憶, 永久記憶, Mem0, 歷史紀錄, 個人習慣, 記一下, 我的, 公司地址, 公司資料, 聯絡方式, 電話, 統編, 你記得, 之前說過, 先前決定]
+    keywords: [記憶, 永久記憶, Mem0, 歷史紀錄, 個人習慣, 記一下, 我的, 公司地址, 公司資料, 聯絡方式, 電話, 統編, 你記得, 之前說過, 先前決定, 查詢記憶]
   - name: my-notion
     when: 操作 Notion 知識庫、資料庫、頁面與 View
-    keywords: [資料結構]
+    keywords: [資料結構, notion kb]
   - name: my-docs
     when: 撰寫技術規格（SPEC）、操作指南、ADR、計畫，決定文件放哪與 docs/ 結構，或檢查 AGENTS/README
-    keywords: [操作手冊, 技術文件, 架構決策, plan, docs 結構, 文件命名, 歸檔]
+    keywords: [操作手冊, 技術文件, 架構決策, plan, docs 結構, 文件命名, 歸檔, API 規格, 撰寫文檔]
   - name: my-ui-ux
     when: 做網站或介面設計、定義 DESIGN.md 與視覺方向
-    keywords: [新網站, 版面, 案例, 前端設計, 切版, 設計系統]
+    keywords: [新網站, 版面, 案例, 前端設計, 切版, 設計系統, frontend-design]
   - name: my-review
     when: 審查程式碼（Code Review / PR）、拉回目標或驗收收尾；只審計畫用 my-plan-review
-    keywords: [PR 審查, 檢查代碼, 偏離目標]
+    keywords: [PR 審查, 檢查代碼, 偏離目標, 程式碼審查, 檢查 PR]
   - name: my-plan-review
     when: 審查計畫（實作計畫、docs/plans、SPEC 執行步驟、對話中的 plan）：找矛盾、查安全，直接修正計畫
-    keywords: [plan review, 計畫審查, 檢查計畫, 計畫安全, 執行前把關]
+    keywords: [plan review, 計畫審查, 檢查計畫, 計畫安全, 執行前把關, review plan, 安全性檢查]
   - name: my-create-prd
     when: 需求訪談、撰寫或補強產品需求文件（PRD）
-    keywords: [功能規格, 產品規格]
+    keywords: [功能規格, 產品規格, 寫 PRD]
   - name: my-codebase-clear
     when: 掃描與清理專案無用檔案、快取與過期日誌
     keywords: [垃圾檔, cleanup, 刪除, 候選, 清除暫存, 釋放空間]
   - name: my-codebase-init
     when: 從模板初始化新專案骨架與建立 GitHub 私有版控
-    keywords: [尚未版控, 開新專案, 建立 repo]
+    keywords: [尚未版控, 開新專案, 建立 repo, project init]
   - name: my-release-packaging
     when: 建立正式發佈包與增量更新檔的打包規則與流程：.gitattributes export-ignore、打包腳本、發佈規格書、審核有無洩漏機敏檔、解壓覆蓋部署
     keywords: [部署包, 占位, 空目錄, img, 上傳目錄, zip, 正式環境, since, 部署 SOP]
@@ -46,7 +46,7 @@ skills:
     keywords: [單元測試, smoke, 整合測試, 端對端, 測試覆蓋, 補測試, 測試規範, 測試驗收, Playwright, PHPUnit]
   - name: my-commit-all-and-push
     when: 安全檢查變更並以 Conventional Commits 提交與推送
-    keywords: [全部提交, commit all, 一鍵提交, 推上去, 提交變更]
+    keywords: [全部提交, commit all, 一鍵提交, 推上去, 提交變更, git push]
   - name: my-cloud-agent
     when: 開、續、查、停雲端或遠端 agent session，派任務並驗收；對齊雲端環境與冷啟動
     keywords: [雲端 agent, Cloud Agent, 開雲端, 派到雲端, 背景 session, 雲端對話, claude --cloud, teleport, create_session, remote-env]
@@ -55,13 +55,13 @@ skills:
     keywords: [圖片產生, 生成圖片, 生圖, 畫圖, 圖片, Codex 產圖, agy, Nano Banana, ChatGPT 生圖]
   - name: my-subagent
     when: 拆解大任務、派發平行 subagent 與調度驗收
-    keywords: [多線, subtask, 多代理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent]
+    keywords: [多線, subtask, 多代理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent, /subtask, 平行任務, 分工處理]
 
 rules:
   - name: work-stages
     file: rules/work-stages.md
     when: 從討論到發版的工作階段與分工（Claude Duet 協調、Claude Code 實作）；需求分組開議題、下一版需求收集、session 問題誰決定、先收再開
-    keywords: [工作方式, 流程, 協調者, 需求整理, 一張議題一個 session, 先記下來, 記到下一版, 之後再做, 收集需求, 問題集中問]
+    keywords: [工作方式, 流程, 協調者, 需求整理, 一張議題一個 session, 先記下來, 記到下一版, 之後再做, 收集需求, 問題集中問, 整理需求]
   - name: planning
     file: rules/planning.md
     when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
@@ -69,7 +69,7 @@ rules:
   - name: progress
     file: rules/progress.md
     when: 開工、停下、換手、平行派工前：進度檔登記、讀未合併分支避免重工、交接寫明做到哪與下一步、結束回報分代決與待 Ann 決定
-    keywords: [不重工, 彙整, 待決定]
+    keywords: [不重工, 彙整, 待決定, 平行不改同檔]
   - name: claude-cloud
     file: rules/claude-cloud.md
     when: 僅 Claude 雲端（有 mcp__hearthbot__ 或 claude-code-remote 工具才讀，其他平台略過）：Duet 派工、session 互傳 send_message、停下通知與代決彙整、產圖開本地 session 跑 Codex、不用 GitHub Actions 的雲端檢查與 AI 審查
@@ -81,7 +81,7 @@ rules:
   - name: code-review
     file: rules/code-review.md
     when: 審查原始碼、變更檔案、Git Diff 或 PR
-    keywords: [code review]
+    keywords: [code review, 程式碼審查]
   - name: wrap-up
     file: rules/wrap-up.md
     when: 任務完成、審查通過、準備交付或驗收

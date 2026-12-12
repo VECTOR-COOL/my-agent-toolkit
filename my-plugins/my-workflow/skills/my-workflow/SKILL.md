@@ -17,6 +17,8 @@ description: 私人工作流的路由入口。安裝或開始使用 my-workflow�
 4. **規則** — `index.yaml` 的 `rules` 區：碰到 `when` 的情境（commit、Code Review、收尾、寫腳本、安裝、用 MCP）才讀，可與一個 skill 並行。Git 工作習慣在 [`rules/git.md`](../../rules/git.md)；記憶規則在 `my-memory` 的 `rules/`，載入該 skill 時一併讀。
 5. 記憶整理不在對話中做，由排程 agent 跑 `my-memory-consolidate`。
 
+同一對話已讀過的檔不重讀；超過約 200 行先讀摘要或索引。
+
 ## 怎麼選子 skill
 
 | 做法 | 說明 |
