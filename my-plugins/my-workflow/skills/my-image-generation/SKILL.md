@@ -28,8 +28,11 @@ graph TD
 點陣圖一律由 **Ann 電腦（ANN-Strix-G）上的本地 Claude Code session** 跑 Codex CLI 產生（她有 Codex 訂閱）。雲端環境不安裝、不登入 Codex，也不改走雲端網頁途徑冒充。
 
 - 在雲端 session、Duet 或主 session 碰到產圖需求：先提示 Ann 改用本地 session，或由 Duet／主 session 開本地 session 來產（做法見 `rules/claude-cloud.md`「產圖」），再照下面流程做。
-- 已在本地 session（有 `codex` 指令、能登入）：照流程直接做。
-- 沒有本地 session 可開時：停下回報、等 Ann 決定，不在雲端裝 Codex、不要求登入。
+- 開工第一步先檢查環境：是否在 Ann 電腦（ANN-Strix-G，非雲端）、`codex` 已安裝並登入（`node scripts/generate-image.mjs --check`）。
+- **不在本地（雲端）**：停下，提示「這個工作要改在本地 session 執行」，並寫明缺什麼環境（例：雲端沒有 Codex 訂閱登入）。
+- **在本地但缺環境**：停下，逐項列出缺哪一項（`codex` 未安裝、未登入、版本太舊、`image_generation` 未開等）。
+- 以上兩種停下後，把「此任務要在本地 session 執行」寫進該 repo 的進度檔（`rules/progress.md`），之後同一任務不在雲端重試；不寫 Mem0。
+- 都符合：照流程直接做。沒有本地 session 可開時，停下回報、等 Ann 決定，不在雲端裝 Codex、不要求登入。
 
 ## 0. 先判斷要不要外部生圖
 
