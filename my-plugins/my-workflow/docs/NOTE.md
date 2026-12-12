@@ -6,7 +6,7 @@
 
 ## 目前狀態
 
-- `1.22.0`（分支 `docs/less-mid-task-asking`，待使用者審 PR）：新增 `rules/planning.md`（計畫先行、待決定清空才開工、執行中只在四種情況停）；全域「有疑問就停下問」改為計畫階段問完；`my-plan-review` 加「可執行」檢查；`wrap-up` 測試改為開發中跑相關、收尾跑一次完整；`my-cloud-agent` 預設開 draft PR；平行依檔案切、上雲前先推；新增 `rules/work-stages.md`（需求整理到發版的階段、Duet 協調與 Code 實作分工、需求分組、下一版收集、session 問題協調者先審、先收再開）。
+- `1.22.0`（分支 `docs/less-mid-task-asking`，待使用者審 PR）：新增 `rules/planning.md`（計畫先行、待決定清空才開工、執行中只在四種情況停）；全域「有疑問就停下問」改為計畫階段問完；`my-plan-review` 加「可執行」檢查；`wrap-up` 測試改為開發中跑相關、收尾跑一次完整；`my-cloud-agent` 預設開 draft PR；平行依檔案切、上雲前先推；新增 `rules/work-stages.md`（需求整理到發版的階段、Duet 協調與 Code 實作分工、需求分組、下一版收集、session 問題協調者先審、先收再開）；自審對齊：停下改通知 Duet 協調者、計畫範本可照填、停下條件加「要本人授權」、E2E 預設不跑（計畫或使用者有寫才跑）、git／cloud／subagent 停點改通知協調者。
 - plugin `my-workflow` 最新是 `1.19.0`，已合併到 `main`。
 - **ChatGPT（個人帳號）**：網頁版與桌面版的本機市集不同步；帳號端不自動更新，只能在網頁版用 ZIP 安裝（同步到桌面版），每次發版要重傳。使用者帳號目前是測試包 `1.16.7`，`1.19.0` 網頁包待上傳。
 - `1.16.0`：init 採用「B + 生態慣例優先」——根目錄只留入口與生態規定的檔，新專案交接紀錄在 `docs/NOTE.md`、打包設定在 `scripts/release.config.json`（腳本先讀同目錄，其次根目錄）；`my-docs` 新增「docs/ 結構」。

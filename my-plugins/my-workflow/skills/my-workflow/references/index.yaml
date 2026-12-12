@@ -59,7 +59,7 @@ rules:
   - name: work-stages
     file: rules/work-stages.md
     when: 從討論到發版的工作階段與分工（Claude Duet 協調、Claude Code 實作）；需求分組開議題、下一版需求收集、session 問題誰決定、先收再開
-    keywords: [工作階段, 工作方式, 流程, 分工, 協調者, Duet, 需求整理, 分組, 開議題, 一張議題一個 session, 下一版, 先記下來, 整理需求, 收集需求, 先收再開, 問題集中問]
+    keywords: [工作階段, 工作方式, 流程, 分工, 協調者, Duet, 需求整理, 分組, 開議題, 一張議題一個 session, 下一版, 先記下來, 記到下一版, 之後再做, 整理需求, 收集需求, 先收再開, 問題集中問]
   - name: planning
     file: rules/planning.md
     when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
