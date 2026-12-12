@@ -33,4 +33,4 @@ graph TD
 
 ## 模組三：驗收收尾與文件同步
 
-任務執行或審查通過後，照 [`rules/wrap-up.md`](../../rules/wrap-up.md) 收尾：文件對齊、測試（含 E2E）、清理暫存與殘留項。
+任務執行或審查通過後，照 [`rules/wrap-up.md`](../../rules/wrap-up.md) 收尾：文件對齊、測試（E2E 照計畫）、清理暫存與殘留項。

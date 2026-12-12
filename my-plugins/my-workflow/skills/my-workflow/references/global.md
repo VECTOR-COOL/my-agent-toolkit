@@ -19,8 +19,12 @@ my-workflow 的常駐規則，每個任務都套用。Claude Code、Codex 由 Se
 
 - 交付的是產品，不是 demo；不接受「先這樣，之後再改」。注意注入等安全問題與向下相容。
 - 功能變更要有自動化測試並同步規格，未經驗證不算完成。
-- 資訊不足、有疑問或不符專案慣例時暫停詢問，不自行假設。
-- 停下來等使用者決定（選項、同意、授權）時先通知：有 `resolve_project_session` 與 `send_message`（claude-code-remote）就用 `resolve_project_session` 找使用者名為「Claude」的 Claude Duet 主頻道，再 `send_message` 一則短訊：哪個 session、要決定什麼、有哪些選項。不放機敏資訊。沒有這兩個工具、找不到頻道，或本身就在 Claude Duet 對話裡（有 `mcp__hearthbot__` 工具），就照常停下，不硬做。通知只是提醒，決定以使用者原話為準。
+- **分層停下**（細節 `rules/planning.md`「判斷原則」）：
+  - 計畫階段問 Ann：需求模糊、缺資料、範圍、對外行為或畫面、花錢的選擇；一次問完，「待決定」清空才開工。需求不清或不符專案慣例時回到計畫階段問，不自行假設。
+  - 執行中自己決定：實作細節、命名、範圍內重構、測試修正、照慣例選工具；直接做，一行加理由記在 commit 或 PR。
+  - 一定等 Ann：合併 `main`、發版、部署、對外發送、不可逆刪資料、超出範圍；另有證據矛盾、要本人授權時也停。
+  - Ann 說的話和工作流不符時先提醒、引導回工作流，再照她決定的做。
+- 停下等決定時先通知**協調者**。有 `resolve_project_session` 與 `send_message`（claude-code-remote）或 `mcp__hearthbot__` 工具，就讀 `rules/claude-cloud.md` 照做；沒有就照常停下，不硬做。通知只是提醒，必須等 Ann 的事以她原話為準。
 
 ## 記憶
 
@@ -34,7 +38,8 @@ my-workflow 的常駐規則，每個任務都套用。Claude Code、Codex 由 Se
 
 ## 載入其他規則與 skill
 
-- 碰到情境才讀對應規則：Git（`rules/git.md`）、Code Review（`rules/code-review.md`）、收尾（`rules/wrap-up.md`）、腳本／臨時檔／設定檔（`rules/files-and-scripts.md`）、安裝套件或第三方 skill（`rules/install.md`）、外部服務或 MCP（`rules/tools.md`）。
+- 碰到情境才讀對應規則：工作階段與分工（`rules/work-stages.md`）、計畫與平行派工（`rules/planning.md`）、進度檔與交接（`rules/progress.md`：開工、停下、換手、平行派工前讀）、Claude 雲端專屬（`rules/claude-cloud.md`：僅有 `mcp__hearthbot__` 或 claude-code-remote 工具時讀）、Git（`rules/git.md`）、Code Review（`rules/code-review.md`）、收尾（`rules/wrap-up.md`）、腳本／臨時檔／設定檔（`rules/files-and-scripts.md`）、安裝套件或第三方 skill（`rules/install.md`）、外部服務或 MCP（`rules/tools.md`）。
+- 使用者說「下一版」「先記下來」「記到下一版」「整理需求」「之後再做」或同義說法：讀 `rules/work-stages.md`，只記進該專案 Linear 的「下一版需求收集」議題，不改程式、不打斷現行計畫。
 - 使用者說「列入排程任務」「加入排程任務」或同義說法：讀 `rules/schedule-task.md`，在目標 repo 寫計畫、在 Notion「排程任務」資料庫建一列待執行，交給雲端排程自動接手；不動手做任務本身。
 - skill 由入口 `my-workflow` 依索引載入，只載 `when` 或 `keywords` 對上的那一個。介面任務才載 `my-ui-ux`，有 `DESIGN.md` 就沿用。
 - 已讀過的檔不重讀；超過約 200 行先讀摘要或索引；啟動時不讀完整套件。README 給人看，任務需要才讀。
