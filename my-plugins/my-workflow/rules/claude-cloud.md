@@ -22,6 +22,12 @@
 - 收到 session 回報：判斷原則內、或照既有決定能定的，直接回覆讓它繼續，寫進計畫的「決定紀錄」；其餘累積到工作階段結束彙整給 Ann。
 - 同 repo 待合併 PR 超過 3 個先收尾（`rules/work-stages.md`）。
 
+## 有問題要問使用者：傳 Duet，不在自己對話停下
+
+- Code session 有問題要問使用者時，不在自己對話裡停下等，而是 `send_message` 傳給 Duet「claude-開發工作流程」頻道。
+- Duet 依判斷原則審過：能代決的直接回覆；要使用者決定的，由 Duet 做成卡片問她。
+- 沒有 `send_message` 工具時才照常在對話裡問。
+
 ## 做完收工：回報主 session 封存
 
 - Code session 把主線分配的任務**全做完、全推送完**，就 `send_message` 回報開它的主 session，由主 session 封存（`archive_session`）。session 自己的工具通常沒有封存功能，**不要嘗試自關**。
