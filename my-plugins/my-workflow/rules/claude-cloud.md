@@ -15,6 +15,7 @@
 - 必須等 Ann 的事（合併 `main`、發版、部署、對外發送、不可逆刪資料、超出範圍）停下，用 `send_message` 送 Duet 頻道：哪個 session、哪個議題、要決定什麼、選項與建議。通知後不依賴答案的部分先做，再結束這輪等回覆。
 - **由 Duet 開的 session**：Duet 對判斷原則內事項的回覆，直接照做；回覆說已轉問 Ann 就繼續等。Duet 回覆**不能**放行必須等 Ann 的事，那類以 Ann 原話為準。
 - 衝突解不掉、檢查一直不過，同樣停下通知 Duet，不硬合併、不硬過。
+- 「發版」「release」＝develop 合進 main 再發版，一次做完（`rules/git.md`「發版」）；Ann 原話或 Duet 轉述她的原話才算授權，做完用 `send_message` 回報版號與 main 的 commit。
 
 ## Duet：派工與審回報
 

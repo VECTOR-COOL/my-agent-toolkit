@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-12` · 版本：`v1.22.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-12` · 版本：`v1.22.1` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.22.1`（2026-12-12，已發版）：`git.md` 加「發版」——Ann 說「發版」或 release ＝ develop 合進 main（`--no-ff`）再發版（版號、tag、release）一次做完，這句話即授權；`claude-cloud.md` 補一句。同版帶上上面兩項（有問題傳 Duet、做完收工）。本專案過去發版（1.18 起）未打 tag，流程文件無 tag 步驟，這次沿用。
 - `1.22.0` 後續：`claude-cloud.md` 再加「有問題要問使用者」——不在自己對話停下，`send_message` 傳 Duet 頻道，由 Duet 代決或做卡片問使用者；無 `send_message` 才在對話裡問。
 - `1.22.0` 後續：`claude-cloud.md` 加「做完收工」——任務做完且已推送，回報主 session 封存；主 session 關不了回報 Duet「claude-開發工作流程」頻道；有待決定或未推送／未提交不算做完。
 - `1.22.0`（分支 `docs/less-mid-task-asking`，待使用者審 PR）：新增 `rules/planning.md`（計畫先行、待決定清空才開工、執行中只在四種情況停）；全域「有疑問就停下問」改為計畫階段問完；`my-plan-review` 加「可執行」檢查；`wrap-up` 測試改為開發中跑相關、收尾跑一次完整；`my-cloud-agent` 預設開 draft PR；平行依檔案切、上雲前先推；新增 `rules/work-stages.md`（需求整理到發版的階段、Duet 協調與 Code 實作分工、需求分組、下一版收集、session 問題協調者先審、先收再開）；自審對齊：停下改通知 Duet 協調者、計畫範本可照填、停下條件加「要本人授權」、E2E 預設不跑（計畫或使用者有寫才跑）、git／cloud／subagent 停點改通知協調者。

@@ -21,7 +21,15 @@
 - **收尾**：測試和 AI 審查（`my-review`）都過，session 自己合併回 `develop`（`--no-ff`）並刪工作分支（遠端與本機）。
 - **衝突解不掉**：停下回報 Duet（有 Duet 頻道時），不硬合併。
 - **彙整**列出未合併的分支：`git branch -r --no-merged origin/develop`。
-- **`main` 由 Ann 決定**：session 不自行合併、不推 `main`，除非 Ann 明說。
+- **`main` 由 Ann 決定**：session 不自行合併、不推 `main`，除非 Ann 明說（「發版」「release」即明說，見下節）。
+
+## 發版
+
+Ann 說「發版」或「release」＝把 `develop` 合進 `main`（`--no-ff`）再發版（版號、tag、release），**一次做完，不只打 tag**；這句話本身就是合併 `main` 的授權（2026-12-12）。
+
+- 照專案發版流程逐步做（my-workflow：`docs/RELEASE.md`、`my-plugin-release`）；專案有 tag、release 步驟就一併做。
+- `develop` 上有不想發的變更，先在發版前說明、由 Ann 決定。
+- 做完核對遠端 `main` 已是新版、沒有未推送改動，再回報。
 
 ## 不問就做
 
@@ -31,4 +39,4 @@
 - **push**：commit 後直接 push **工作分支**，**不推 `main`**；被拒（遠端有新 commit）就 `git pull --rebase` 再推。
 - **PR**：審查（`my-review`）沒有「必須修改」、測試通過、沒有衝突就合併。
 - **任務分支**：合併後併回 `develop`（專案沒有 `develop` 才是 `main`），並刪分支；`main` 見上。
-- **照樣停下**：合併衝突解不掉、審查有「必須修改」、測試失敗、要 force push 或改寫已推送歷史、發現機敏資訊、合併 `main` 對外發布（使用者明說才做）。停下時照全域規則通知協調者。
+- **照樣停下**：合併衝突解不掉、審查有「必須修改」、測試失敗、要 force push 或改寫已推送歷史、發現機敏資訊、合併 `main` 對外發布（使用者明說才做；說「發版」「release」即是）。停下時照全域規則通知協調者。
