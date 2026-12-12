@@ -3,7 +3,7 @@
 # 記憶規則在 skills/my-memory/rules/，載入該 skill 時一併讀；整理是獨立 skill my-memory-consolidate（my-skills/memory/，排程執行），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞，不抄說明。
 
-version: 1.21.0
+version: 1.22.0
 
 skills:
   - name: my-workflow
@@ -56,6 +56,22 @@ skills:
     keywords: [平行, 多線, subagent, /subtask, subtask, 派發, 驗收, 多代理, 平行任務, 分工處理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent]
 
 rules:
+  - name: work-stages
+    file: rules/work-stages.md
+    when: 從討論到發版的工作階段與分工（Claude Duet 協調、Claude Code 實作）；需求分組開議題、下一版需求收集、session 問題誰決定、先收再開
+    keywords: [工作階段, 工作方式, 流程, 分工, 協調者, Duet, 需求整理, 分組, 開議題, 一張議題一個 session, 下一版, 先記下來, 記到下一版, 之後再做, 整理需求, 收集需求, 先收再開, 問題集中問]
+  - name: planning
+    file: rules/planning.md
+    when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
+    keywords: [計畫, 細部計畫, 執行計畫, 訪談, 待決定, 一次問完, 少打斷, 何時停, 判斷原則, 分批, 平行派工, plan mode]
+  - name: progress
+    file: rules/progress.md
+    when: 開工、停下、換手、平行派工前：進度檔登記、讀未合併分支避免重工、交接寫明做到哪與下一步、結束回報分代決與待 Ann 決定
+    keywords: [進度檔, PROGRESS, 交接, 換手, 不重工, 登記, 做到哪, 下一步, 未合併分支, 彙整, 代決, 待決定, 平行不改同檔]
+  - name: claude-cloud
+    file: rules/claude-cloud.md
+    when: 僅 Claude 雲端（有 mcp__hearthbot__ 或 claude-code-remote 工具才讀，其他平台略過）：Duet 派工、session 互傳 send_message、停下通知與代決彙整、不用 GitHub Actions 的雲端檢查與 AI 審查
+    keywords: [Duet, 協調者, 派工, send_message, 頻道, 代決, 彙整, hearthbot, claude-code-remote, 雲端檢查, 環境準備腳本, AI 審查, GitHub Actions]
   - name: git
     file: rules/git.md
     when: commit、push、branch、merge、rebase、發版、tag、解衝突

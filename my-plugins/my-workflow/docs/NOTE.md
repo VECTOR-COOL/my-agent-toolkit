@@ -2,10 +2,12 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-11` · 版本：`v1.21.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-12` · 版本：`v1.22.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.22.0`（分支 `docs/less-mid-task-asking`，待使用者審 PR）：新增 `rules/planning.md`（計畫先行、待決定清空才開工、執行中只在四種情況停）；全域「有疑問就停下問」改為計畫階段問完；`my-plan-review` 加「可執行」檢查；`wrap-up` 測試改為開發中跑相關、收尾跑一次完整；`my-cloud-agent` 預設開 draft PR；平行依檔案切、上雲前先推；新增 `rules/work-stages.md`（需求整理到發版的階段、Duet 協調與 Code 實作分工、需求分組、下一版收集、session 問題協調者先審、先收再開）；自審對齊：停下改通知 Duet 協調者、計畫範本可照填、停下條件加「要本人授權」、E2E 預設不跑（計畫或使用者有寫才跑）、git／cloud／subagent 停點改通知協調者。
+- `1.22.0` 第四批（11 項工作流定案，2026-12-12）：判斷原則三層（計畫問／自己決定／一定等 Ann）與 Ann 兩條規則進 `planning.md`、`global.md` 分層停下；新增 `rules/progress.md`（進度檔單一來源、開工讀進度檔與未合併分支、登記、交接三件事、結束回報分代決與待決定）；新增 `rules/claude-cloud.md`（僅 Duet／claude-code-remote 才載入：send_message 回報、Duet 派工、彙整、不用 GitHub Actions 的雲端檢查與 AI 審查）；`git.md` 加分支與同步、每次修改自動 commit 並 push 工作分支（機敏檢查比照 `my-commit-all-and-push`）、session 自己合回 `develop` 並刪分支、`main` 由 Ann 決定；`dual-session.md` 改用工作分支。進度檔慣例：repo 已有 `docs/NOTE.md` 就用它，沒有建 `docs/PROGRESS.md`；進度檔是多人共改唯一例外（只改自己那列）。
 - plugin `my-workflow` 最新是 `1.19.0`，已合併到 `main`。
 - **ChatGPT（個人帳號）**：網頁版與桌面版的本機市集不同步；帳號端不自動更新，只能在網頁版用 ZIP 安裝（同步到桌面版），每次發版要重傳。使用者帳號目前是測試包 `1.16.7`，`1.19.0` 網頁包待上傳。
 - `1.16.0`：init 採用「B + 生態慣例優先」——根目錄只留入口與生態規定的檔，新專案交接紀錄在 `docs/NOTE.md`、打包設定在 `scripts/release.config.json`（腳本先讀同目錄，其次根目錄）；`my-docs` 新增「docs/ 結構」。
