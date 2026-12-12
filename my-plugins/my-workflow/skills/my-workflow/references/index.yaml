@@ -3,7 +3,7 @@
 # 記憶規則在 skills/my-memory/rules/，載入該 skill 時一併讀；整理是獨立 skill my-memory-consolidate（my-skills/memory/，排程執行），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞，不抄說明。
 
-version: 1.21.0
+version: 1.22.0
 
 skills:
   - name: my-workflow
@@ -56,6 +56,10 @@ skills:
     keywords: [平行, 多線, subagent, /subtask, subtask, 派發, 驗收, 多代理, 平行任務, 分工處理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent]
 
 rules:
+  - name: planning
+    file: rules/planning.md
+    when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
+    keywords: [計畫, 細部計畫, 執行計畫, 訪談, 待決定, 一次問完, 少打斷, 何時停, 判斷原則, 分批, 平行派工, plan mode]
   - name: git
     file: rules/git.md
     when: commit、push、branch、merge、rebase、發版、tag、解衝突

@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-11` · 版本：`v1.21.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-12` · 版本：`v1.22.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.22.0`（分支 `docs/less-mid-task-asking`，待使用者審 PR）：新增 `rules/planning.md`（計畫先行、待決定清空才開工、執行中只在四種情況停）；全域「有疑問就停下問」改為計畫階段問完；`my-plan-review` 加「可執行」檢查；`wrap-up` 測試改為開發中跑相關、收尾跑一次完整；`my-cloud-agent` 預設開 draft PR；平行依檔案切、上雲前先推。
 - plugin `my-workflow` 最新是 `1.19.0`，已合併到 `main`。
 - **ChatGPT（個人帳號）**：網頁版與桌面版的本機市集不同步；帳號端不自動更新，只能在網頁版用 ZIP 安裝（同步到桌面版），每次發版要重傳。使用者帳號目前是測試包 `1.16.7`，`1.19.0` 網頁包待上傳。
 - `1.16.0`：init 採用「B + 生態慣例優先」——根目錄只留入口與生態規定的檔，新專案交接紀錄在 `docs/NOTE.md`、打包設定在 `scripts/release.config.json`（腳本先讀同目錄，其次根目錄）；`my-docs` 新增「docs/ 結構」。

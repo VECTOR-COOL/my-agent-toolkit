@@ -24,6 +24,7 @@ name: <repo縮寫>-local / <repo縮寫>-cloud       # [a-z0-9-]、24 字元內�
 ```
 
 - 同一任務只派一邊；同一時間只讓一邊改檔。push 前 `git pull --rebase`，不 force push。
+- 派雲端前本機改動先 commit 並推，雲端只拿得到遠端分支；本機有未推送的改動時，雲端只派不改同份程式的事。
 
 ## 本機 session
 
