@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 未發版（develop）：精簡 SessionStart 注入（global／入口 SKILL／index.yaml），規則不減；19425→16979 bytes（11463→9859 字元）。
 - `1.22.2`（2026-12-12，已發版）：`my-image-generation` 從 `my-skills/workflow/` 搬進 plugin `skills/`（原位置刪除，單一來源；plugin 整個資料夾隨 marketplace 發，雲端與桌機都帶得到），移除 SKILL.md 的 `metadata.version`，`index.yaml` 補 when／keywords；`claude-cloud.md` 加「產圖」——一律 Ann 電腦（ANN-Strix-G）本地 session 跑 Codex，雲端不裝、不登入 Codex，skill 內呼應。版號依 Ann 指定用 patch（新增 skill 依 RELEASE.md 本應 minor）。
 - `1.22.1`（2026-12-12，已發版）：`git.md` 加「發版」——Ann 說「發版」或 release ＝ develop 合進 main（`--no-ff`）再發版（版號、tag、release）一次做完，這句話即授權；`claude-cloud.md` 補一句。同版帶上上面兩項（有問題傳 Duet、做完收工）。本專案過去發版（1.18 起）未打 tag，流程文件無 tag 步驟，這次沿用。
 - `1.22.0` 後續：`claude-cloud.md` 再加「有問題要問使用者」——不在自己對話停下，`send_message` 傳 Duet 頻道，由 Duet 代決或做卡片問使用者；無 `send_message` 才在對話裡問。
