@@ -72,7 +72,7 @@ manifest **不寫 `version`**，Claude 以 commit 當版本，`main` 每次更�
 
 ## 內容
 
-**規則**：[`global.md`](skills/my-workflow/references/global.md) 常駐（Claude Code、Codex 由 hook 連同入口 skill 與 `index.yaml` 一併注入）。其餘碰到情境才讀：[`work-stages`](rules/work-stages.md)（工作階段與 Duet／Code 分工）、[`planning`](rules/planning.md)（計畫先行、執行中何時停）、[`git`](rules/git.md)、[`code-review`](rules/code-review.md)、[`wrap-up`](rules/wrap-up.md)、[`files-and-scripts`](rules/files-and-scripts.md)、[`install`](rules/install.md)、[`tools`](rules/tools.md)、[`dual-session`](rules/dual-session.md)（僅 Claude Code）、[`schedule-task`](rules/schedule-task.md)（列入排程任務）、[`memory`](skills/my-memory/rules/memory.md)（載入記憶 skill 時）。
+**規則**：[`global.md`](skills/my-workflow/references/global.md) 常駐（Claude Code、Codex 由 hook 連同入口 skill 與 `index.yaml` 一併注入）。其餘碰到情境才讀：[`work-stages`](rules/work-stages.md)（工作階段與 Duet／Code 分工）、[`planning`](rules/planning.md)（計畫先行、執行中何時停）、[`progress`](rules/progress.md)（進度檔、交接、不重工）、[`claude-cloud`](rules/claude-cloud.md)（僅 Claude 雲端：Duet 派工、代決彙整、雲端檢查）、[`git`](rules/git.md)、[`code-review`](rules/code-review.md)、[`wrap-up`](rules/wrap-up.md)、[`files-and-scripts`](rules/files-and-scripts.md)、[`install`](rules/install.md)、[`tools`](rules/tools.md)、[`dual-session`](rules/dual-session.md)（僅 Claude Code）、[`schedule-task`](rules/schedule-task.md)（列入排程任務）、[`memory`](skills/my-memory/rules/memory.md)（載入記憶 skill 時）。
 
 **Skills**：入口 `my-workflow` 依 [`index.yaml`](skills/my-workflow/references/index.yaml) 載入一個。
 

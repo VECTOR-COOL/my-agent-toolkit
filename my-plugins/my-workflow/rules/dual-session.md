@@ -20,10 +20,11 @@ cloud.available: true        # 否則全部只派本機
 ```yaml
 標題: "<repo> 本機開發" / "<repo> 雲端開發"   # 前綴 repo 名，手機版才分得出
 name: <repo縮寫>-local / <repo縮寫>-cloud       # [a-z0-9-]、24 字元內，太長就縮短 repo 名
-分支: 專案規定的開發分支（看 AGENTS.md／README），沒規定才用 develop；與桌面相同
+分支: 從最新的開發分支（看 AGENTS.md／README，沒規定才用 develop）開工作分支 claude/<topic>，本機與雲端用同一條；合併與刪分支照 rules/git.md
 ```
 
-- 同一任務只派一邊；同一時間只讓一邊改檔。push 前 `git pull --rebase`，不 force push。
+- 同一任務只派一邊；同一分支一次只在一邊改。開工前與 push 前都 `git pull --rebase`，不 force push。換手前先 commit 並 push，進度檔寫明做到哪（`rules/progress.md`）。
+- 有 Duet 頻道的雲端環境，派工、回報與彙整另讀 `rules/claude-cloud.md`。
 - 派雲端前本機改動先 commit 並推，雲端只拿得到遠端分支；本機有未推送的改動時，雲端只派不改同份程式的事。
 
 ## 本機 session
@@ -36,14 +37,14 @@ name: <repo縮寫>-local / <repo縮寫>-cloud       # [a-z0-9-]、24 字元內�
 
 雲端 session 的限制：
 
-- 預設 checkout 是 `main`，簡報必須寫明 `git fetch origin && git checkout <開發分支> && git pull --ff-only origin <開發分支>`（`<開發分支>` 同上，沒規定才是 `develop`）。
+- 預設 checkout 是 `main`，簡報必須寫明：新任務 `git fetch origin && git checkout -B <工作分支> origin/<開發分支>`；續做 `git fetch origin && git checkout <工作分支> && git pull --ff-only origin <工作分支>`（`<開發分支>` 同上，沒規定才是 `develop`）。
 - 結束不會通知主對話，`list_sessions`、`ListAgents`、`list_events` 都看不到它，無法續派：**每個雲端任務開新 session**，沿用同標題與代號。
 - 純驗證、不改檔的任務不會有 commit，沒有完成訊號，改在本機跑。
 
-**完成訊號＝開發分支的 `origin/<開發分支>` 出現新 commit**（簡報要求 commit 訊息附專案驗證指令的結果）。開發分支用專案規定的（看 `AGENTS.md`／`README.md`），沒規定才用 `develop`；下面監看指令與雲端 checkout 指令裡的 `develop` 一併換成它。主對話用背景 Bash（`run_in_background`）監看，一律直接向遠端取值（`ls-remote`），不讀可能過期的本機 `origin/*`，取不到不算完成：
+**完成訊號＝該任務工作分支的 `origin/<工作分支>` 出現新 commit**（簡報要求 commit 訊息附專案驗證指令的結果）。下面監看指令的 `BR` 換成簡報指定的工作分支。主對話用背景 Bash（`run_in_background`）監看，一律直接向遠端取值（`ls-remote`），不讀可能過期的本機 `origin/*`，取不到不算完成：
 
 ```bash
-BR=develop   # 換成專案的開發分支
+BR=claude/topic   # 換成簡報指定的工作分支；派發前主對話先從開發分支開它並推上去，否則取不到起始值
 BASE=$(git ls-remote origin refs/heads/$BR | cut -f1)   # 派發前先記下
 [ -n "$BASE" ] || { echo "取不到 origin/$BR"; exit 2; }
 for i in $(seq 25); do

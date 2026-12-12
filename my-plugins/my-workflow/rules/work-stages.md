@@ -1,6 +1,6 @@
 # 工作階段規則
 
-一件事從討論到發版要走的階段、誰負責、問題怎麼處理。Claude Duet（協調者）與 Claude Code（實作 session）都照這份。計畫細節見 `rules/planning.md`，收尾見 `rules/wrap-up.md`，Git 見 `rules/git.md`。
+一件事從討論到發版要走的階段、誰負責、問題怎麼處理。Claude Duet（協調者）與 Claude Code（實作 session）都照這份。計畫與判斷原則見 `rules/planning.md`，進度檔與交接見 `rules/progress.md`，收尾見 `rules/wrap-up.md`，Git 見 `rules/git.md`；Duet 派工與彙整的 Claude 雲端做法見 `rules/claude-cloud.md`。
 
 「先訪談寫規格，再開新 session 實作」是 Claude Code 官方原則（[Best practices](https://code.claude.com/docs/en/best-practices)）。Duet 與 Code 的分工、需求分組、問題集中問，是我們自己的做法。
 
@@ -24,8 +24,8 @@ graph TD
 | 分組成議題 | Duet | 依下方「需求分組」開議題 | 每組一張議題 |
 | 細部計畫 | Duet 擬、Code 讀程式補 | 先讀程式，照 `rules/planning.md` 範本寫計畫，`my-plan-review` 把關 | 待決定區清空 |
 | 實作 | Code | 一張議題一個 session，照計畫做完 | 推分支、開 PR、附驗證輸出 |
-| 收尾驗收 | Code 驗、Duet 審 | 照 `rules/wrap-up.md` 跑完整檢查（E2E 照計畫） | 檢查全綠；照 `rules/git.md` 合進 `develop` |
-| 合併與發版 | 使用者 | 合併 `main`、發版、部署、對外動作 | 使用者同意 |
+| 收尾驗收 | Code 驗、Duet 審 | 照 `rules/wrap-up.md` 跑完整檢查（E2E 照計畫），AI 審查 | 測試與審查都過；session 自己合進 `develop` 並刪分支（`rules/git.md`） |
+| 合併與發版 | 使用者（Ann） | 合併 `main`、發版、部署、對外動作 | Ann 同意 |
 
 只有 Claude Code、沒有 Duet 時，Code 自己擔協調者的工作，問題照「問題處理」累積後一次問。
 
@@ -51,9 +51,9 @@ graph TD
 
 ## 問題處理
 
-- session 停下時照全域規則通知協調者（Duet）。協調者先審：能依計畫的判斷原則或既有決定決定的，直接回覆 session 讓它繼續，並寫進計畫的「決定紀錄」。
-- 重要的或協調者決定不了的（改對外行為、資料不可逆、推翻既有決定、需求不清），先累積，等一個密集工作階段結束後一次問使用者，附建議選項。不固定時間問。等答案時，讓該 session 先做不依賴答案的部分，或改推其他議題；所有進行中的工作都卡在同一題時才提早問。
-- 合併 `main`、發版、部署、對外動作一律由使用者決定。
+- session 在判斷原則內自己決定，不停下；停下通知協調者（Duet）時，協調者先審：能依計畫的判斷原則或既有決定決定的，直接回覆讓它繼續，並寫進計畫的「決定紀錄」。
+- 重要的或協調者決定不了的（改對外行為、資料不可逆、推翻既有決定、需求不清），先累積，等一個密集工作階段結束後一次問使用者，附建議選項。工作階段結束的彙整分「代決」與「待 Ann 決定」兩段，另列未合併分支（`rules/progress.md`、`rules/claude-cloud.md`）。不固定時間問。等答案時，讓該 session 先做不依賴答案的部分，或改推其他議題；所有進行中的工作都卡在同一題時才提早問。
+- 合併 `main`、發版、部署、對外發送一律由 Ann 決定。
 - session 沒開 PR 或檢查沒過，協調者直接請它補，不先問使用者。
 
 ## 推進

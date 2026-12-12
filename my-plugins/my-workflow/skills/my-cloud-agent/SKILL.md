@@ -44,7 +44,8 @@ graph TD
 完成標準：怎樣算做完
 驗證：它自己要跑的指令或檢查
 判斷原則：小選擇怎麼選（照計畫的判斷原則）
-停下條件：只在 rules/planning.md 的五種情況停；停下時通知協調者（Duet 頻道名）
+分支與進度：工作分支名、進度檔路徑（rules/progress.md）
+停下條件：只在 rules/planning.md「執行中什麼時候停」列的情況停；停下時通知協調者（Duet 頻道名）
 交付：commit 並 push 到哪個分支；是否開 PR
 回報：改了哪些檔、驗證結果、沒做成的事
 ```
@@ -61,10 +62,11 @@ graph TD
 
 ## 交付
 
-- 分支以**目前 session 或專案規定的分支**為準；沒有規定才用 `develop`。熱修復用使用者指定的分支。
+- 開工從最新的 `develop`（專案另有規定以規定為準）開工作分支；熱修復用使用者指定的分支。測試與審查都過，session 自己合併回 `develop` 並刪分支，`main` 由 Ann 決定（`rules/git.md`）。
 - 預設推分支並開 draft PR，PR 說明附驗證指令與輸出；計畫或使用者說不開才不開。
 - 派發前主線本機的改動先推；本機有未推送的改動時，只派不改同份程式的任務。
 - 禁止 force push 到 `main`、`develop`、`release/*`。不提交 secrets。
+- 雲端檢查不用 GitHub Actions：環境準備腳本加 session 自跑檢查，另開 session 做 AI 審查，沒過退回原 session 修（Claude 雲端細節見 `rules/claude-cloud.md`）。
 - 不確定是不是雲端就當本地，commit 與 push 照 `rules/git.md`。
 
 ## 雲端環境與冷啟動

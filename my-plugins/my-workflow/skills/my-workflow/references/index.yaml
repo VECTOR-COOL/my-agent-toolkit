@@ -64,6 +64,14 @@ rules:
     file: rules/planning.md
     when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
     keywords: [計畫, 細部計畫, 執行計畫, 訪談, 待決定, 一次問完, 少打斷, 何時停, 判斷原則, 分批, 平行派工, plan mode]
+  - name: progress
+    file: rules/progress.md
+    when: 開工、停下、換手、平行派工前：進度檔登記、讀未合併分支避免重工、交接寫明做到哪與下一步、結束回報分代決與待 Ann 決定
+    keywords: [進度檔, PROGRESS, 交接, 換手, 不重工, 登記, 做到哪, 下一步, 未合併分支, 彙整, 代決, 待決定, 平行不改同檔]
+  - name: claude-cloud
+    file: rules/claude-cloud.md
+    when: 僅 Claude 雲端（有 mcp__hearthbot__ 或 claude-code-remote 工具才讀，其他平台略過）：Duet 派工、session 互傳 send_message、停下通知與代決彙整、不用 GitHub Actions 的雲端檢查與 AI 審查
+    keywords: [Duet, 協調者, 派工, send_message, 頻道, 代決, 彙整, hearthbot, claude-code-remote, 雲端檢查, 環境準備腳本, AI 審查, GitHub Actions]
   - name: git
     file: rules/git.md
     when: commit、push、branch、merge、rebase、發版、tag、解衝突
