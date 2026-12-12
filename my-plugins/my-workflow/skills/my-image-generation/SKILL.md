@@ -1,8 +1,6 @@
 ---
 name: my-image-generation
 description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再依圖的類型交給本機 Codex CLI 或 Antigravity CLI（agy）生成、兩者互相備援，或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
-metadata:
-  version: "1.3.0"
 ---
 
 # 圖片生成（補 Claude 不能產圖的那一塊）
@@ -24,6 +22,14 @@ graph TD
 ```
 
 **一次要多張圖**（一篇文章的配圖、系列圖、多方案）：流程一樣，但改讀 [`references/batch-and-article.md`](references/batch-and-article.md)，用分鏡表取代第 2、3 步的單張確認，第 5 步用批次腳本。
+
+## 執行位置：一律 Ann 電腦的本地 session（Codex 訂閱）
+
+點陣圖一律由 **Ann 電腦（ANN-Strix-G）上的本地 Claude Code session** 跑 Codex CLI 產生（她有 Codex 訂閱）。雲端環境不安裝、不登入 Codex，也不改走雲端網頁途徑冒充。
+
+- 在雲端 session、Duet 或主 session 碰到產圖需求：先提示 Ann 改用本地 session，或由 Duet／主 session 開本地 session 來產（做法見 `rules/claude-cloud.md`「產圖」），再照下面流程做。
+- 已在本地 session（有 `codex` 指令、能登入）：照流程直接做。
+- 沒有本地 session 可開時：停下回報、等 Ann 決定，不在雲端裝 Codex、不要求登入。
 
 ## 0. 先判斷要不要外部生圖
 

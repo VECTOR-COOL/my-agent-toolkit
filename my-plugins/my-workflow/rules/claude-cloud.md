@@ -52,6 +52,15 @@ Code 結束一個工作階段（或 Duet 結束一輪密集工作）時，`send_
 
 「代決」在上、一件一行加理由；「待 Ann 決定」在下。沒有就寫「無」。
 
+## 產圖：開本地 session 跑 Codex
+
+Ann 原話：「我需要產圖的時候，請提示我使用本地端 session，或者是由你來開啟，或者是由主 session 來開啟本地 session…用 Codex 來產生圖片。」
+
+- 產圖（點陣圖：插畫、照片、海報等）**一律用 Ann 電腦（ANN-Strix-G）上的本地 Claude Code session 跑 Codex CLI**；她有 Codex 訂閱。流程與腳本見 skill `my-image-generation`。
+- **雲端環境不安裝、不登入 Codex**，也不要求 Ann 在雲端登入；環境準備腳本與 `update_environment` 都不加 Codex。
+- 碰到產圖需求：Duet 或主 session 開本地 session 來產（Duet 無法開時，提示 Ann 自己用本地 session）；雲端 Code session 用 `send_message` 請 Duet／主 session 開，不自己硬做。
+- 本地 session 要能用 Codex（已安裝並登入）；沒有時回報要 Ann 處理，不在雲端繞路。
+
 ## 雲端檢查：不用 GitHub Actions
 
 - **環境準備腳本**：repo 的雲端環境設定腳本裝好依賴，讓 session 能跑 lint 與測試（設定方式見 `read_documentation` 的 `environment.setup_script`；改環境要使用者批准）。
