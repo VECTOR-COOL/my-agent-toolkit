@@ -22,6 +22,12 @@
 - 收到 session 回報：判斷原則內、或照既有決定能定的，直接回覆讓它繼續，寫進計畫的「決定紀錄」；其餘累積到工作階段結束彙整給 Ann。
 - 同 repo 待合併 PR 超過 3 個先收尾（`rules/work-stages.md`）。
 
+## 做完收工：回報主 session 封存
+
+- Code session 把主線分配的任務**全做完、全推送完**，就 `send_message` 回報開它的主 session，由主 session 封存（`archive_session`）。session 自己的工具通常沒有封存功能，**不要嘗試自關**。
+- 主 session 關不了（例如沒有 `archive_session` 工具），就回報 Claude Duet 的「claude-開發工作流程」頻道，由 Duet 關。
+- **不算做完、不關**：還有待使用者決定的事，或有未推送、未提交的改動。
+
 ## 工作階段結束：在該專案 Duet 頻道發彙整
 
 Code 結束一個工作階段（或 Duet 結束一輪密集工作）時，`send_message` 發彙整，格式固定：
