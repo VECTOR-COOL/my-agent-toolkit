@@ -59,7 +59,8 @@ Ann 原話：「我需要產圖的時候，請提示我使用本地端 session�
 - 產圖（點陣圖：插畫、照片、海報等）**一律用 Ann 電腦（ANN-Strix-G）上的本地 Claude Code session 跑 Codex CLI**；她有 Codex 訂閱。流程與腳本見 skill `my-image-generation`。
 - **雲端環境不安裝、不登入 Codex**，也不要求 Ann 在雲端登入；環境準備腳本與 `update_environment` 都不加 Codex。
 - 碰到產圖需求：Duet 或主 session 開本地 session 來產（Duet 無法開時，提示 Ann 自己用本地 session）；雲端 Code session 用 `send_message` 請 Duet／主 session 開，不自己硬做。
-- 本地 session 要能用 Codex（已安裝並登入）；沒有時回報要 Ann 處理，不在雲端繞路。
+- 開工先偵測環境（`my-image-generation`「執行位置」）。在雲端：停下提示「這個工作要改在本地 session 執行」並寫明缺什麼環境；在本地但缺 `codex`、未登入或其他必要環境：停下逐項列出缺哪一項。不在雲端繞路。
+- 停下時把「此任務要在本地 session 執行」寫進該 repo 進度檔（`rules/progress.md`），之後同任務不在雲端重試；不寫 Mem0。
 
 ## 雲端檢查：不用 GitHub Actions
 
