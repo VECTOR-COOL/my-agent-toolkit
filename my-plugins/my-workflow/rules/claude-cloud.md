@@ -67,4 +67,4 @@ Ann 原話：「我需要產圖的時候，請提示我使用本地端 session�
 - **環境準備腳本**：repo 的雲端環境設定腳本裝好依賴，讓 session 能跑 lint 與測試（設定方式見 `read_documentation` 的 `environment.setup_script`；改環境要使用者批准）。
 - **session 自跑**：開 PR 前跑 lint 與相關測試；收尾跑全部測試（`rules/wrap-up.md`）。附指令與輸出重點。
 - **AI 審查**：另開一個雲端 session 審這個分支（`my-review`、`my-cloud-agent`），審查 session 不改檔。沒過就把具體缺失退回**原 session** 修，修完重審；同一項最多退 2 次，仍不過停下通知 Duet。
-- 測試與審查都過，才由 session 合併回 `develop` 並刪工作分支（`rules/git.md`）；`main` 由 Ann 決定。
+- 測試與審查都過，才由 session 合併回 `develop` 並刪工作分支（`rules/git.md`）；遠端分支刪不掉（403）就照 `rules/git.md`「合併後刪遠端分支」改用 Composio 刪；`main` 由 Ann 決定。
