@@ -19,6 +19,7 @@
 - **同步**：開工前和 push 前都先拉最新（`git pull --rebase`，只重排自己未推送的 commit）。
 - **一次一邊**：同一分支一次只在一邊改。本機和雲端換手前，先 commit 並 push（`rules/progress.md`、`rules/dual-session.md`）。
 - **收尾**：測試和 AI 審查（`my-review`）都過，session 自己合併回 `develop`（`--no-ff`）並刪工作分支（遠端與本機）。
+- **合併後刪遠端分支**：工作分支合進 `develop` 後就刪掉遠端分支。雲端 session 刪分支被 403 擋時，改用 Composio GitHub（`GITHUB_DELETE_A_REFERENCE`）刪；刪前先用 compare（`develop...分支`）確認 `ahead_by=0`，不是 0 就不刪、回報協調者（2026-12-14，Ann 按卡同意）。
 - **衝突解不掉**：停下回報 Duet（有 Duet 頻道時），不硬合併。
 - **彙整**列出未合併的分支：`git branch -r --no-merged origin/develop`。
 - **`main` 由 Ann 決定**：session 不自行合併、不推 `main`，除非 Ann 明說（「發版」「release」即明說，見下節）。
