@@ -38,6 +38,6 @@ Ann 說「發版」或「release」＝把 `develop` 合進 `main`（`--no-ff`）
 
 - **commit**：**每次修改後自動 commit**，不等整批做完，本機與雲端都一樣。commit 前跑機敏與暫存檢查，比照 `my-commit-all-and-push` 步驟 1（只帶自己的檔；`.env`、金鑰、token、私鑰、`scripts/tmp/`、`.log` 不提交；發現機敏資訊就中止並通知）。專案有檢查腳本（如 `check-release.mjs`）要先過。
 - **push**：commit 後直接 push **工作分支**，**不推 `main`**；被拒（遠端有新 commit）就 `git pull --rebase` 再推。
-- **PR**：審查（`my-review`）沒有「必須修改」、測試通過、沒有衝突就合併。
+- **PR**：審查（`my-review`）沒有「必須修改」、測試通過、沒有衝突就合併。Ann 同意的 PR（按卡片或原話）審查過就自動合併進 `develop`，不再問她（2026-12-14 原話：「我同意的 PR 審查過了就自動合併」）；`main` 仍照「發版」。
 - **任務分支**：合併後併回 `develop`（專案沒有 `develop` 才是 `main`），並刪分支；`main` 見上。
 - **照樣停下**：合併衝突解不掉、審查有「必須修改」、測試失敗、要 force push 或改寫已推送歷史、發現機敏資訊、合併 `main` 對外發布（使用者明說才做；說「發版」「release」即是）。停下時照全域規則通知協調者。
