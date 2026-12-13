@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-12` · 版本：`v1.22.3` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-14` · 版本：`v1.22.3` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.22.3`（未發版，同版累積）：全域規則加「要 Ann 同意或回答一律給選擇卡」——一張卡一個決定、建議放第一附理由、按同意即執行不再追問、等待時其他工作照常；無卡片工具改用選項式提問（如 `AskUserQuestion`）並通知協調者；`claude-cloud.md` 呼應。不放寬「一定等 Ann」。
 - `1.22.3`：產圖開工先檢查環境——在雲端或本地缺 codex／登入就停下提示缺什麼，並把「此任務要在本地執行」記進進度檔（不寫 Mem0）。
 - `1.22.3`（2026-12-12，已發版）：精簡 SessionStart 注入（global／入口 SKILL／index.yaml），規則不減；19425→16979 bytes（11463→9859 字元）。
 - `1.22.2`（2026-12-12，已發版）：`my-image-generation` 從 `my-skills/workflow/` 搬進 plugin `skills/`（原位置刪除，單一來源；plugin 整個資料夾隨 marketplace 發，雲端與桌機都帶得到），移除 SKILL.md 的 `metadata.version`，`index.yaml` 補 when／keywords；`claude-cloud.md` 加「產圖」——一律 Ann 電腦（ANN-Strix-G）本地 session 跑 Codex，雲端不裝、不登入 Codex，skill 內呼應。版號依 Ann 指定用 patch（新增 skill 依 RELEASE.md 本應 minor）。
