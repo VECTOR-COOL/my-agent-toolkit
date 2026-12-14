@@ -20,7 +20,7 @@ metadata:                 # 只用這兩個鍵；沒有或 {} 時當 {weight: 1,
 categories: [work]        # 平台自己加的分類，不是權重也不當層級
 ```
 
-一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`created_at`、`metadata`。不要為了補這些欄再取單筆。搜尋分數不是權重。
+一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`metadata`。不要為了補這些欄再取單筆。搜尋分數不是權重。
 
 不要寫 `expiration_date`。它只讓搜尋隱藏，資料仍佔儲存，也會讓這筆以後查不到、因而刪不掉。遺忘是刪除該筆 Mem0。
 
@@ -45,7 +45,7 @@ categories: [work]        # 平台自己加的分類，不是權重也不當層�
 | 一般 ChatGPT | `gpt` | 不帶 | 不帶 |
 | 一般 Claude | `claude` | 不帶 | 不帶 |
 
-全域只認 `app_id=global`，查法見 backends.md `mem0_search_global`。工具拒絕空的 `user_id`／`agent_id` 時，停止並說明。不要改填別的 id 來冒充全域或私人。
+全域只認 `app_id=global`，查法見 backends.md `mem0_search_global`。寫私人時工具拒絕空的 `user_id`／`agent_id`，停止並說明。不要改填別的 id 來冒充全域或私人。
 
 ## Agent 記憶庫（Notion）
 

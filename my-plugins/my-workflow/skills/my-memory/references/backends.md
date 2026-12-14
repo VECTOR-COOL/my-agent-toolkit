@@ -61,9 +61,9 @@ mem0_search_global:
   query: "<原話> <同義詞1> <同義詞2>"
   filters: {app_id: global}
   top_k: 5
-  fields: [id, memory, app_id, created_at, metadata]
+  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata]
 # 一般與全域都要時合成一次，不分兩次搜：
-# filters: {OR: [{user_id: claude}, {app_id: global}]}
+# filters: {OR: [{user_id: <依身份>}, {app_id: global}]}
 ```
 
 - Mem0 MCP 沒有 filters 搜尋時，用它能帶 `app_id` 的搜尋；連 `app_id` 都帶不了就停下來問，不把整庫當全域。
