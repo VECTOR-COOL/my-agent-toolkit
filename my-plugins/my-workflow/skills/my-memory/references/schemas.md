@@ -13,14 +13,15 @@ id: mem_abc123            # 更新、刪除用這把
 memory: "[長期] 公司在台北 #公司地址 #辦公室 #address → notion:general|claude||company.address https://www.notion.so/..."
 user_id: claude           # 沒有就當這筆不帶 user
 agent_id: null            # 沒有就當這筆不帶 agent
-created_at: 2026-10-01T08:00:00Z   # 存放起點；沒有就不做遺忘
-metadata:                 # 只用這兩個鍵；沒有或 {} 時當 {weight: 1, tier: short}
+created_at: 2026-10-01T08:00:00Z   # 存放起點
+updated_at: 2026-11-20T08:00:00Z   # 最後一次更新（命中加權、合併、降權）；排程用它算閒置天數，沒有就用 created_at
+metadata:                 # 新寫只用這兩個鍵；舊筆若有其他鍵（如 scope）更新時照原樣保留；沒有或 {} 時當 {weight: 1, tier: short}
   weight: 3               # 整數；舊值 normal 當 1、high 當 3
   tier: long              # short | mid | long；long 是長期索引，完整值在 Notion
 categories: [work]        # 平台自己加的分類，不是權重也不當層級
 ```
 
-一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`metadata`（filters 搜尋加 `score`）。不要為了補這些欄再取單筆。搜尋分數不是權重。
+一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`updated_at`、`metadata`（filters 搜尋加 `score`）。不要為了補這些欄再取單筆。搜尋分數不是權重。
 
 不要寫 `expiration_date`。它只讓搜尋隱藏，資料仍佔儲存，也會讓這筆以後查不到、因而刪不掉。遺忘是刪除該筆 Mem0。
 
@@ -31,7 +32,11 @@ categories: [work]        # 平台自己加的分類，不是權重也不當層�
 - 每個 Notion 頁面只對一筆索引，不重複。
 - 寫入用 `infer=false` 保留原句；`weight` 沿用升級前的值或 `3`。索引筆不加權、不遺忘。
 
-舊的 `read_count` 不要再加。加權與遺忘的閥值屬於獨立 skill `my-memory-consolidate`。
+舊的 `read_count` 不要再加，命中次數直接加在 `weight`（規則見 backends.md「命中加權」）。遺忘與升長期的閥值屬於獨立 skill `my-memory-consolidate`。
+
+**core**：就是 `tier=long` 的長期索引，查詢先查它（backends.md「先查 core」）。不另加 `core`、`priority` 之類的鍵。
+
+更新 `metadata` 會整包覆蓋：把讀到的整個 `metadata` 送回，只改要改的鍵。排程或手動改時送完讀回確認；命中加權只看更新回應，不讀回。
 
 新增若工具沒有 `metadata` 欄，先寫正文，再用該筆 `id` 更新 `metadata`。不要為了塞 metadata 另開一筆。
 
