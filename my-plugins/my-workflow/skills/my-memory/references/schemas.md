@@ -37,15 +37,15 @@ categories: [work]        # 平台自己加的分類，不是權重也不當層�
 
 身份怎麼帶：
 
-| 範圍 | `user_id` | `agent_id` |
-|------|-----------|------------|
-| 私人 | 不帶 | 不帶 |
-| 全域 | 不帶 | 不帶 |
-| 一般 Grok Bot | `xiaoan` | 該 bot 的 UUID |
-| 一般 ChatGPT | `gpt` | 不帶 |
-| 一般 Claude | `claude` | 不帶 |
+| 範圍 | `user_id` | `agent_id` | `app_id` |
+|------|-----------|------------|----------|
+| 私人 | 不帶 | 不帶 | 不帶 |
+| 全域 | 不帶 | 不帶 | `global` |
+| 一般 Grok Bot | `xiaoan` | 該 bot 的 UUID | 不帶 |
+| 一般 ChatGPT | `gpt` | 不帶 | 不帶 |
+| 一般 Claude | `claude` | 不帶 | 不帶 |
 
-工具拒絕空的 `user_id`／`agent_id` 時，停止並說明。不要改填別的 id 來冒充全域或私人。
+全域只認 `app_id=global`，查法見 backends.md `mem0_search_global`。工具拒絕空的 `user_id`／`agent_id` 時，停止並說明。不要改填別的 id 來冒充全域或私人。
 
 ## Agent 記憶庫（Notion）
 

@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- `1.22.3`（未發版，同版累積）：`my-memory` 全域記憶改用 `app_id=global`——寫入帶 `app_id=global`、不帶 user／agent；查全域改用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS` filters `{app_id: global}`（`MEM0_PERFORM_SEMANTIC_SEARCH_ON_MEMORIES` 必帶 user／agent／run，查不到全域）；一般與全域合成 `OR` 一次搜。各平台一般身份不變。只改文件，不動既有記憶（2026-12-14 實查 global 119 筆；另有 15 筆 `app_id=763957`、無身份的 2026-11-16 PHP 筆記，不算全域，待 Ann 決定）。
 - `1.22.3`（未發版，同版累積）：全域規則加「要 Ann 同意或回答一律給選擇卡」——一張卡一個決定、建議放第一附理由、按同意即執行不再追問、等待時其他工作照常；無卡片工具改用選項式提問（如 `AskUserQuestion`）並通知協調者；`claude-cloud.md` 呼應。不放寬「一定等 Ann」。同日補：Ann 同意的 PR 審查過就自動合併進 `develop`（`global.md`、`git.md`「不問就做」）；`main` 仍照發版。
 - `1.22.3`（未發版，同版累積）：`git.md` 加「合併後刪遠端分支」——合進 `develop` 後刪遠端分支；雲端被 403 擋改用 Composio `GITHUB_DELETE_A_REFERENCE`，刪前確認 `ahead_by=0`；`claude-cloud.md` 呼應。
 - `1.22.3`：產圖開工先檢查環境——在雲端或本地缺 codex／登入就停下提示缺什麼，並把「此任務要在本地執行」記進進度檔（不寫 Mem0）。

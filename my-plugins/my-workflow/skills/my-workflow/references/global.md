@@ -35,7 +35,7 @@
 - **查**：使用者要求回想，或這一步依賴對話外的舊偏好、決策，或問到本人、公司、團隊的既有資訊（地址、聯絡方式、統編、偏好、先前決定）而對話與專案檔案沒有答案時，先載入 `my-memory`。順序：Mem0 語意搜一次（短、中、長期索引同時命中），命中長期索引到 Notion 讀完整值；不夠再用 Notion 結構化過濾；查不到才說不知道。自己答得了就不查，不每則訊息搜。
 - **整理**：不在對話中做（去重、升中期、遺忘），由排程 agent 跑獨立 skill `my-memory-consolidate`（另行安裝）；升長期建議須使用者確認。
 - **寫**：使用者說「記住」或指定層級才寫，先說寫進哪層；不伺機寫。穩定身分事實（公司地址、統編、聯絡方式、固定偏好與原則）或「永久記住」，確認後直接寫 Notion 並在 Mem0 留索引；其餘先進短期。升長期與使用者指定的改或刪，先顯示並取得同意。禁存完整對話、閒聊、推測，以及密碼、token、金鑰、付款資料。
-- **身份**：你是 Claude。一般短期 Mem0 帶 `user_id=claude`、不設 `agent_id`；私人與全域不帶 user。細節 [`claude.md`](../../my-memory/references/claude.md)。
+- **身份**：你是 Claude。一般短期 Mem0 帶 `user_id=claude`、不設 `agent_id`；私人不帶 user；全域帶 `app_id=global`、不帶 user，查全域用 filters `{app_id: global}`。細節 [`claude.md`](../../my-memory/references/claude.md)。
 - 連不上記憶後端時依 `rules/tools.md` 回報，不假裝查過。
 
 ## 載入其他規則與 skill
