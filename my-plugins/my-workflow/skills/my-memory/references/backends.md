@@ -50,7 +50,7 @@ mem0_search:
   query: "<原話> <同義詞1> <同義詞2>"   # 合成一句
   top_k: 5                            # 通常 5～10
   user_id: <依身份>                    # 一般才帶；全域改用下方 mem0_search_global
-  fields: [id, memory, user_id, agent_id, created_at, metadata]
+  fields: [id, memory, user_id, agent_id, created_at, updated_at, metadata]
 ```
 
 全域查法：Composio 的 `MEM0_PERFORM_SEMANTIC_SEARCH_ON_MEMORIES` 必須帶 `user_id`／`agent_id`／`run_id` 其一，查不到全域，改用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS`：
@@ -63,7 +63,7 @@ mem0_search_global:
   top_k: 5
   rerank: true        # 重新排序，相關的排前面
   threshold: 0.5      # 擋不掉重排後低分，判讀看 score（見下）
-  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata, score]
+  fields: [id, memory, user_id, agent_id, app_id, created_at, updated_at, metadata, score]
 # 一般與全域都要時合成一次，不分兩次搜（rerank、threshold 照帶）：
 # filters: {OR: [{user_id: <依身份>}, {app_id: global}]}
 ```
@@ -80,7 +80,7 @@ mem0_search_core:     # 第一次
   top_k: 5
   rerank: true
   threshold: 0.5
-  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata, score]
+  fields: [id, memory, user_id, agent_id, app_id, created_at, updated_at, metadata, score]
   filters: {AND: [{app_id: global}, {metadata: {tier: long}}]}
 # 一般與全域都要時：
 # filters: {AND: [{OR: [{user_id: <依身份>}, {app_id: global}]}, {metadata: {tier: long}}]}

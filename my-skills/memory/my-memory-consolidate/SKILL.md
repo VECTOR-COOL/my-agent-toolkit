@@ -15,10 +15,11 @@ graph TD
   Fetch --> Skip[略過 tier=long 索引筆與憑證類]
   Skip --> Group[同一事實分組]
   Group --> Idle{閒置滿 30 天?}
-  Idle -->|是| Low{權重 ≤ 1?}
+  Idle -->|是| Low{整組最大權重 ≤ 1?}
   Low -->|否| Decay[每筆權重 -1]
-  Low -->|是| Record[寫可還原紀錄並讀回]
-  Record --> Forget[刪除整組]
+  Low -->|是| Record{可還原紀錄寫成且讀回相符?}
+  Record -->|是| Forget[刪除整組]
+  Record -->|否| NoDel[不刪，回報原因]
   Idle -->|否| Dup{有重複?}
   Dup -->|是| Merge[合併、標成中期、重算權重]
   Dup -->|否| Fill[單筆：只補缺漏]
@@ -28,6 +29,7 @@ graph TD
   High -->|否| Keep[留在 Mem0]
   Decay --> Report[回報]
   Forget --> Report
+  NoDel --> Report
   Propose --> Report
   Keep --> Report
 ```
@@ -43,7 +45,7 @@ graph TD
 | `created_at` | 掃描接續點；合併時保留最舊的一筆；沒有 `updated_at` 時代替它 |
 | `updated_at` | 計算閒置天數，用同組最新的一筆 |
 | `metadata.weight` | 整數。沒有，或舊值 `normal` 當 `1`；舊值 `high` 當 `3` |
-| `metadata.tier` | `short`、`mid` 或 `long`。沒有當 `short`；**`long` 是長期索引筆，一律不碰** |
+| `metadata.tier` | `short`、`mid` 或 `long`。沒有當 `short`，但正文開頭是 `[長期]` 的當 `long`；**`long` 是長期索引筆，一律不碰** |
 | `metadata.scope` | 範圍（若有）。分組時與身份一起比對 |
 
 分組鍵：`scope`＋`user_id`＋`agent_id`＋同一事實（看語意）。
@@ -61,7 +63,7 @@ graph TD
 
 1. 取回一批（見額度）。略過 `tier=long` 與憑證、token、金鑰、付款資料類（不加權、不合併、不升層）。
 2. 分組。
-3. **閒置降權與遺忘**：算每組閒置天數（同組最新的 `updated_at`，沒有用 `created_at`；都沒有就跳過）。滿 30 天：`weight` > 1 → 每筆 `weight -1`（送完整 metadata，一次只降一級）；`weight` ≤ 1 → 先把整組寫進可還原紀錄（格式與位置見 rules）並讀回筆數相符，再批次刪除整組 id，不先問。紀錄沒寫成就不刪。
+3. **閒置降權與遺忘**：算每組閒置天數（同組最新的 `updated_at`，沒有用 `created_at`；都沒有就跳過）。滿 30 天，用整組最大 `weight` 判斷：> 1 → 每筆 `weight -1`（送完整 metadata，一次只降一級）；≤ 1 → 先把整組寫進可還原紀錄（格式與位置見 rules）並讀回筆數相符，再批次刪除整組 id，不先問。紀錄沒寫成就不刪。
 4. **合併**：未閒置的組若有多筆同一事實，合成一句寫回保留筆（用最舊的 `created_at` 那筆，年紀不歸零），`tier` 設 `mid`，`weight` 設為 `max(原權重) + 被合併掉的筆數`（重複寫入代表重要）。保留筆更新成功後，才批次刪除同組其餘 id；更新沒成功不要刪。單筆沒有重複的，只在 `weight`／`tier` 缺漏時補上 `weight=1`、`tier=short`。
 5. **升長期建議**：合併後，或單筆因對話命中加權已到 `weight` ≥ 3 → 蒸餾成一句去敏的穩定事實，**只列入回報的建議清單，不自行寫入長期庫、不刪 Mem0**。排程 agent 沒有人可以確認，由使用者看過回報、同意後再寫長期庫並刪對應 Mem0。還在改的任務狀態最多升中期。
 6. 回報（見下）。
