@@ -13,14 +13,15 @@ id: mem_abc123            # 更新、刪除用這把
 memory: "[長期] 公司在台北 #公司地址 #辦公室 #address → notion:general|claude||company.address https://www.notion.so/..."
 user_id: claude           # 沒有就當這筆不帶 user
 agent_id: null            # 沒有就當這筆不帶 agent
-created_at: 2026-10-01T08:00:00Z   # 存放起點；沒有就不做遺忘
+created_at: 2026-10-01T08:00:00Z   # 存放起點
+updated_at: 2026-11-20T08:00:00Z   # 最後一次更新（命中加權、合併、降權）；排程用它算閒置天數，沒有就用 created_at
 metadata:                 # 新寫只用這兩個鍵；舊筆若有其他鍵（如 scope）更新時照原樣保留；沒有或 {} 時當 {weight: 1, tier: short}
   weight: 3               # 整數；舊值 normal 當 1、high 當 3
   tier: long              # short | mid | long；long 是長期索引，完整值在 Notion
 categories: [work]        # 平台自己加的分類，不是權重也不當層級
 ```
 
-一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`metadata`（filters 搜尋加 `score`）。不要為了補這些欄再取單筆。搜尋分數不是權重。
+一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`updated_at`、`metadata`（filters 搜尋加 `score`）。不要為了補這些欄再取單筆。搜尋分數不是權重。
 
 不要寫 `expiration_date`。它只讓搜尋隱藏，資料仍佔儲存，也會讓這筆以後查不到、因而刪不掉。遺忘是刪除該筆 Mem0。
 
