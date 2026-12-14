@@ -20,7 +20,7 @@ metadata:                 # 只用這兩個鍵；沒有或 {} 時當 {weight: 1,
 categories: [work]        # 平台自己加的分類，不是權重也不當層級
 ```
 
-一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`metadata`。不要為了補這些欄再取單筆。搜尋分數不是權重。
+一次搜尋就帶回 `id`、`memory`、`user_id`、`agent_id`、`app_id`、`created_at`、`metadata`（filters 搜尋加 `score`）。不要為了補這些欄再取單筆。搜尋分數不是權重。
 
 不要寫 `expiration_date`。它只讓搜尋隱藏，資料仍佔儲存，也會讓這筆以後查不到、因而刪不掉。遺忘是刪除該筆 Mem0。
 

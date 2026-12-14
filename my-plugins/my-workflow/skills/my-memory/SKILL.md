@@ -54,7 +54,7 @@ graph TD
 
 **方法**：
 
-1. Mem0 語意搜一次，參數照 [backends.md](references/backends.md)：一般用 `mem0_search`（帶上表身份）；全域用 `mem0_search_global`（filters `app_id=global`）；兩者都要就用 `OR` 合成一次。Composio 用別名選帳。只查一次，不為整理再搜或逐筆補讀。
+1. Mem0 語意搜一次，參數照 [backends.md](references/backends.md)：一般用 `mem0_search`（帶上表身份）；全域用 `mem0_search_global`（filters `app_id=global`）；兩者都要就用 `OR` 合成一次；filters 搜尋帶 `rerank: true`，重排後 `score` 都 < 0.5 算沒命中，跳到第 4 步。Composio 用別名選帳。只查一次，不為整理再搜或逐筆補讀。
 2. 命中 `tier=long`：用索引的隔離鍵到 Agent 記憶庫讀那頁 `目前值`。找不到或 `狀態` 不是 `有效`，回報不一致，問使用者刪索引還是恢復頁面。
 3. 命中短期或中期：照常回答，不整理。
 4. 沒命中或不夠：Agent 記憶庫照 backends.md 的 `notion_filter` 過濾，不整庫拉。查到而 Mem0 沒索引的頁面補一筆。
