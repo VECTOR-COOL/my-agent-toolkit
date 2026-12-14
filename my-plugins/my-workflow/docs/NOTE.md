@@ -2,11 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-14` · 版本：`v1.22.4` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-14` · 版本：`v1.22.5` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
-- 未發版（`develop`，版號沿用 `1.22.4`，發版時再定）：`my-memory` filters 搜尋（全域與合併 `OR`）預設帶 `rerank: true`、`threshold: 0.5`；實測 `threshold` 擋不掉重排後的低分結果，改成看 `score`：都 < 0.5 算沒命中，直接轉 Notion，不降門檻重搜；`keyword_search` 中文無效，不當退路。一般搜尋（`mem0_search`）維持不 rerank。
+- `1.22.5`（2026-12-14，已發版）：`my-memory` filters 搜尋（全域與合併 `OR`）預設帶 `rerank: true`、`threshold: 0.5`；實測 `threshold` 擋不掉重排後的低分結果，改成看 `score`：都 < 0.5 算沒命中，直接轉 Notion，不降門檻重搜；`keyword_search` 中文無效，不當退路。一般搜尋（`mem0_search`）維持不 rerank。
 - `1.22.4`（2026-12-14，已發版）：`my-memory` 全域記憶改用 `app_id=global`——寫入帶 `app_id=global`、不帶 user／agent；查全域改用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS` filters `{app_id: global}`（`MEM0_PERFORM_SEMANTIC_SEARCH_ON_MEMORIES` 必帶 user／agent／run，查不到全域）；一般與全域合成 `OR` 一次搜。各平台一般身份不變。只改文件，不動既有記憶（2026-12-14 實查 global 119 筆；另有 15 筆 `app_id=763957`、無身份的 2026-11-16 PHP 筆記，不算全域，待 Ann 決定）。
 - `1.22.4`（2026-12-14，已發版）：全域規則加「要 Ann 同意或回答一律給選擇卡」——一張卡一個決定、建議放第一附理由、按同意即執行不再追問、等待時其他工作照常；無卡片工具改用選項式提問（如 `AskUserQuestion`）並通知協調者；`claude-cloud.md` 呼應。不放寬「一定等 Ann」。同日補：Ann 同意的 PR 審查過就自動合併進 `develop`（`global.md`、`git.md`「不問就做」）；`main` 仍照發版。
 - `1.22.4`（2026-12-14，已發版）：`git.md` 加「合併後刪遠端分支」——合進 `develop` 後刪遠端分支；雲端被 403 擋改用 Composio `GITHUB_DELETE_A_REFERENCE`，刪前確認 `ahead_by=0`；`claude-cloud.md` 呼應。
