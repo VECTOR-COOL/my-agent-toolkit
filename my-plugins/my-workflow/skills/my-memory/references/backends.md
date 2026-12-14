@@ -10,7 +10,7 @@
 |------|--------|------|
 | **Agent 記憶庫** | 永久記憶完整值 | [Agent 記憶庫](https://app.notion.com/p/74fc3fcecfc04102a62b75c314bcd132)；`collection://b32ed069-fadc-4cf3-9c64-4a2e5a8255e7` |
 | **Mem0 `私人記憶`** | 短、中期私人事務與私人長期索引 | Composio 別名，勿硬編碼 ID。不帶 user |
-| **Mem0 `團隊記憶`** | 短、中期全域與一般及其長期索引 | 先 Composio；無則 Mem0 MCP。全域不帶 user；一般才帶身份 |
+| **Mem0 `團隊記憶`** | 短、中期全域與一般及其長期索引 | 先 Composio；無則 Mem0 MCP。全域帶 `app_id=global`、不帶 user；一般才帶身份 |
 | **Notion Memory** | Notion 個人摘要，不是永久記憶或私人庫 | `notion-memory-search`；先讀 `notion://docs/memory`；沒工具就跳過 |
 
 組織知識庫（SOP、研究全文）走 `my-notion` + 專案 `notion.knowledge_db`，不與 Agent 記憶庫混用。
@@ -39,7 +39,7 @@ notion_filter:
 2. **Mem0 MCP**：Composio 沒接上、要重新登入或失敗時，先說 Composio 失敗，再在 MCP 目錄找 `mem0` namespace（或含 search／add／update／delete memory 的工具），先讀 schema 再呼叫。
 3. 皆無或失敗 → 說哪條失敗。短期就回報無法使用，不改寫進永久庫。
 
-**空間與身份**：`私人記憶`＝短期私人（與 Grok Bot 同庫）；`團隊記憶`＝全域與一般，只靠帶不帶身份分開。跨庫先問。語意搜尋優先；只用不猜的正式工具與參數；不靜默切 scope。
+**空間與身份**：`私人記憶`＝短期私人（與 Grok Bot 同庫）；`團隊記憶`＝全域與一般：全域靠 `app_id=global`，一般靠 `user_id`（Grok Bot 加 `agent_id`）分開。跨庫先問。語意搜尋優先；只用不猜的正式工具與參數；不靜默切 scope。
 
 **配額與速度**（免費方案，額度以 [Mem0 定價頁](https://mem0.ai/pricing) 為準，**需確認**）：
 
@@ -49,9 +49,25 @@ notion_filter:
 mem0_search:
   query: "<原話> <同義詞1> <同義詞2>"   # 合成一句
   top_k: 5                            # 通常 5～10
-  user_id: <依身份>                    # 私人、全域不帶
+  user_id: <依身份>                    # 一般才帶；全域改用下方 mem0_search_global
   fields: [id, memory, user_id, agent_id, created_at, metadata]
 ```
+
+全域查法：Composio 的 `MEM0_PERFORM_SEMANTIC_SEARCH_ON_MEMORIES` 必須帶 `user_id`／`agent_id`／`run_id` 其一，查不到全域，改用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS`：
+
+```yaml
+mem0_search_global:
+  tool: MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS
+  query: "<原話> <同義詞1> <同義詞2>"
+  filters: {app_id: global}
+  top_k: 5
+  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata]
+# 一般與全域都要時合成一次，不分兩次搜：
+# filters: {OR: [{user_id: <依身份>}, {app_id: global}]}
+```
+
+- Mem0 MCP 沒有 filters 搜尋時，用它能帶 `app_id` 的搜尋；連 `app_id` 都帶不了就停下來問，不把整庫當全域。
+- 寫全域：`MEM0_ADD_NEW_MEMORY_RECORDS` 帶 `app_id=global`，不帶 `user_id`、`agent_id`（新增工具至少要一個 id，`app_id` 就是全域那一個）。
 - 回答自足就不搜；同一對話沿用前次結果。
 - 寫入批次：同組 metadata 更新一次、重複 id 一次批次刪；不為「確認寫成」再搜。
 - 儲存靠遺忘與去重壓低；長期只留索引不留複本。命中率靠索引正文的摘要與關鍵字（schemas.md），不靠多搜。

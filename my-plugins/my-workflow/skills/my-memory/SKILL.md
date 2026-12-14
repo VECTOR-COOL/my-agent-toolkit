@@ -1,6 +1,6 @@
 ---
 name: my-memory
-description: 先判斷短、中、永久。查記憶先 Mem0 語意搜一次，命中長期索引就到 Notion 讀完整值，沒命中再用 Notion 結構化過濾。整理（去重、升中期、遺忘）不在對話中做，由排程 agent 跑獨立 skill my-memory-consolidate（另行安裝）；升長期建議須使用者確認，長期完整值在 Notion、Mem0 留索引（tier=long）；穩定身分事實或使用者說永久記住可直達長期。寫入用 infer，不為去重另搜。私人與全域不帶 user；一般 Mem0 只有 Grok Bot 分 agent 與 user，Claude 與 ChatGPT 各用一個共用 user_id。升長期與指定改刪須確認，禁止憑證。使用者問自己、公司、團隊的既有資訊（公司地址、聯絡方式、偏好、先前決定）而對話裡沒有答案時，也先載入本 skill 查記憶。
+description: 先判斷短、中、永久。查記憶先 Mem0 語意搜一次，命中長期索引就到 Notion 讀完整值，沒命中再用 Notion 結構化過濾。整理（去重、升中期、遺忘）不在對話中做，由排程 agent 跑獨立 skill my-memory-consolidate（另行安裝）；升長期建議須使用者確認，長期完整值在 Notion、Mem0 留索引（tier=long）；穩定身分事實或使用者說永久記住可直達長期。寫入用 infer，不為去重另搜。私人不帶 user；全域帶 app_id=global、不帶 user 與 agent，查全域用 filters 搜尋；一般 Mem0 只有 Grok Bot 分 agent 與 user，Claude 與 ChatGPT 各用一個共用 user_id。升長期與指定改刪須確認，禁止憑證。使用者問自己、公司、團隊的既有資訊（公司地址、聯絡方式、偏好、先前決定）而對話裡沒有答案時，也先載入本 skill 查記憶。
 ---
 
 # 外部記憶管理
@@ -21,7 +21,7 @@ graph TD
   N --> Idx[Mem0 tier long 索引]
   M --> S{範圍}
   S -->|私人| P[私人記憶 不帶 user]
-  S -->|全域| G[團隊記憶 不帶 user]
+  S -->|全域| G[團隊記憶 app_id global]
   S -->|一般| C{客戶端}
   C -->|Grok Bot| GA[xiaoan 加該 bot UUID]
   C -->|ChatGPT| GPT[user_id 為 gpt]
@@ -41,12 +41,12 @@ graph TD
 | 範圍 | 庫 | 誰 | 怎麼帶 |
 |------|----|----|--------|
 | 私人 | `私人記憶` | 全部 | 不帶 user、不帶 agent |
-| 全域 | `團隊記憶` | 全部 | 不帶 user、不帶 agent |
+| 全域 | `團隊記憶` | 全部 | `app_id=global`，不帶 user、不帶 agent |
 | 一般 | `團隊記憶` | Grok Bot | `user_id=xiaoan` 與該 bot 的 UUID（未填留佔位） |
 | 一般 | `團隊記憶` | ChatGPT | `user_id=gpt`，所有 session 共用，不設 `agent_id` |
 | 一般 | `團隊記憶` | Claude | `user_id=claude`，所有環境共用，不設 `agent_id` |
 
-其他客戶端沒有 `user_id` 就先問，不仿造、不按 session 換。整理進永久時把同一組 `scope`、`user_id`、`agent_id` 抄進 Agent 記憶庫。讀全域若無法只留「沒有 user 也沒有 agent」的紀錄，停下來問，不把整庫當全域；讀一般一定帶身份。工具硬要身份欄時停下來問。
+其他客戶端沒有 `user_id` 就先問，不仿造、不按 session 換。整理進永久時把同一組 `scope`、`user_id`、`agent_id` 抄進 Agent 記憶庫。讀全域一律用 `app_id=global` 過濾（backends.md 的 `mem0_search_global`），不把整庫當全域；讀一般一定帶身份。其他 `app_id` 或沒有任何身份的舊紀錄不算全域，要併進來先問，不自己搬或刪。寫私人時工具硬要身份欄就停下來問。
 
 ## 讀取
 
@@ -54,7 +54,7 @@ graph TD
 
 **方法**：
 
-1. Mem0 語意搜一次，參數照 [backends.md](references/backends.md) 的 `mem0_search`；帶上表身份；Composio 用別名選帳。只查一次，不為整理再搜或逐筆補讀。
+1. Mem0 語意搜一次，參數照 [backends.md](references/backends.md)：一般用 `mem0_search`（帶上表身份）；全域用 `mem0_search_global`（filters `app_id=global`）；兩者都要就用 `OR` 合成一次。Composio 用別名選帳。只查一次，不為整理再搜或逐筆補讀。
 2. 命中 `tier=long`：用索引的隔離鍵到 Agent 記憶庫讀那頁 `目前值`。找不到或 `狀態` 不是 `有效`，回報不一致，問使用者刪索引還是恢復頁面。
 3. 命中短期或中期：照常回答，不整理。
 4. 沒命中或不夠：Agent 記憶庫照 backends.md 的 `notion_filter` 過濾，不整庫拉。查到而 Mem0 沒索引的頁面補一筆。
