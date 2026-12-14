@@ -1,6 +1,6 @@
 ---
 name: my-memory
-description: 先判斷短、中、永久。查記憶先 Mem0 語意搜一次，命中長期索引就到 Notion 讀完整值，沒命中再用 Notion 結構化過濾。整理（去重、升中期、遺忘）不在對話中做，由排程 agent 跑獨立 skill my-memory-consolidate（另行安裝）；升長期建議須使用者確認，長期完整值在 Notion、Mem0 留索引（tier=long）；穩定身分事實或使用者說永久記住可直達長期。寫入用 infer，不為去重另搜。私人不帶 user；全域帶 app_id=global、不帶 user 與 agent，查全域用 filters 搜尋；一般 Mem0 只有 Grok Bot 分 agent 與 user，Claude 與 ChatGPT 各用一個共用 user_id。升長期與指定改刪須確認，禁止憑證。使用者問自己、公司、團隊的既有資訊（公司地址、聯絡方式、偏好、先前決定）而對話裡沒有答案時，也先載入本 skill 查記憶。
+description: 先判斷短、中、永久。查記憶先 Mem0 查 core（長期索引），沒命中再搜全部，命中長期索引就到 Notion 讀完整值，沒命中再用 Notion 結構化過濾。對話中只做命中加權（用上的短中期筆 weight+1）；整理（去重、升中期、遺忘）不在對話中做，由排程 agent 跑獨立 skill my-memory-consolidate（另行安裝）；升長期建議須使用者確認，長期完整值在 Notion、Mem0 留索引（tier=long）；穩定身分事實或使用者說永久記住可直達長期。寫入用 infer，不為去重另搜。私人不帶 user；全域帶 app_id=global、不帶 user 與 agent，查全域用 filters 搜尋；一般 Mem0 只有 Grok Bot 分 agent 與 user，Claude 與 ChatGPT 各用一個共用 user_id。升長期與指定改刪須確認，禁止憑證。使用者問自己、公司、團隊的既有資訊（公司地址、聯絡方式、偏好、先前決定）而對話裡沒有答案時，也先載入本 skill 查記憶。
 ---
 
 # 外部記憶管理
@@ -54,9 +54,9 @@ graph TD
 
 **方法**：
 
-1. Mem0 語意搜一次，參數照 [backends.md](references/backends.md)：一般用 `mem0_search`（帶上表身份）；全域用 `mem0_search_global`（filters `app_id=global`）；兩者都要就用 `OR` 合成一次；filters 搜尋帶 `rerank: true`，重排後 `score` 都 < 0.5 算沒命中，跳到第 4 步。Composio 用別名選帳。只查一次，不為整理再搜或逐筆補讀。
+1. Mem0 語意搜，參數照 [backends.md](references/backends.md)：一般用 `mem0_search`（帶上表身份）；全域用 `mem0_search_global`（filters `app_id=global`）；兩者都要就用 `OR` 合成一次；filters 搜尋帶 `rerank: true`，先只查 core（`tier=long`），重排後 `score` 都 < 0.5 才拿掉 `tier` 條件再查一次，仍都 < 0.5 算沒命中，跳到第 4 步。Composio 用別名選帳。最多兩次，不為整理再搜或逐筆補讀。
 2. 命中 `tier=long`：用索引的隔離鍵到 Agent 記憶庫讀那頁 `目前值`。找不到或 `狀態` 不是 `有效`，回報不一致，問使用者刪索引還是恢復頁面。
-3. 命中短期或中期：照常回答，不整理。
+3. 命中短期或中期：照常回答，不整理；真的用進回答的筆 `weight +1`（同一對話每筆最多一次，送完整 metadata，見 backends.md「命中加權」）。
 4. 沒命中或不夠：Agent 記憶庫照 backends.md 的 `notion_filter` 過濾，不整庫拉。查到而 Mem0 沒索引的頁面補一筆。
 5. 沒有工具或 MCP 失敗：說哪個後端、什麼失敗；不貼 token；不改讀別種充數。
 
