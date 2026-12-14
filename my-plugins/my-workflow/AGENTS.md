@@ -1,6 +1,6 @@
 # my-workflow — 開發準則
 
-> **版本**：`1.22.6`（[`pack.yaml`](pack.yaml)）
+> **版本**：`1.22.7`（[`pack.yaml`](pack.yaml)）
 > 版本標籤 6 處同號（manifest **不寫 version**，market 以 commit 自動更新），清單與流程見 [`docs/RELEASE.md`](docs/RELEASE.md)；用 `scripts/check-release.mjs` 檢查。
 
 給**開發這個 plugin 的人與 Agent**。使用者怎麼安裝、各平台支援程度見 [`README.md`](README.md)。
@@ -55,7 +55,7 @@ Claude Code plugin **無法提供 rules**（plugin 內 `CLAUDE.md` 不載入）�
 - 新增 skill 或 plugin 設定先寫通用格式（Agent Skills、agent-plugins），再視需要加供應商專用檔引用它。`SKILL.md` frontmatter 只用通用欄位，不放單一供應商才認得的欄位；某供應商需要特殊設定時放它自己的檔。
 - 新 skill：建 `skills/<name>/SKILL.md`，在 `index.yaml` 補 `when`、`keywords`，更新 README 元件表。新規則：建 `rules/<name>.md`，在 `index.yaml` 的 `rules` 區補。
 - 版本標籤以 `pack.yaml` 為準。`.claude-plugin/plugin.json`、`plugin.json` **不寫 `version`**（會凍結自動更新）；各 `SKILL.md` 不手寫 `version`。
-- 常駐規則寫成事實陳述（官方建議注入內容不用命令式）；改規則只改對應檔。
+- 常駐規則寫成事實陳述（官方建議注入內容不用命令式）；改規則只改對應檔。新增或修改規則前先查 `global.md`、`rules/`、各 skill 有沒有同義條文，有就併進舊條文，不新增重複條；條文越少越好（2026-12-14 Ann：「不要寫太多密密麻麻的規則，重複的併在同一條」）。
 - skill 之間用相對連結；`rules/`、`references/` 在 plugin 根，從 `skills/<name>/` 用 `../../`。
 - 金鑰、token、`.env` 不進 repo。MCP 優先 OAuth；必須用金鑰時走 `userConfig`（`sensitive: true`）或使用者端設定。
 - 腳本用 `.mjs`，要有 `--help`、非零失敗碼，預設不覆寫既有檔。
