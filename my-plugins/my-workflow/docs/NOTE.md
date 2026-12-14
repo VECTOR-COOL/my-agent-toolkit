@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- `develop` 未發版（2026-12-14，Ann 按卡採用週報兩方案）：`progress.md` 結束回報加收尾白名單（例行雜事直接做、列代決，待決定只放一定等 Ann 的事）；`AGENTS.md` 改規則前先查重併入舊條；`git.md` my-workflow 改動合 `develop` 後不主動問發版，改週一週報問一次。
 - `1.22.6`（2026-12-14，已發版）：`my-memory` 先查 core——core 就是 `tier=long` 長期索引（不另加鍵），filters 搜尋先加 `{metadata: {tier: long}}`，都 < 0.5 才拿掉再搜全部（每題最多兩次）。對話中加「命中加權」：短中期筆真的用進回答才 `weight +1`，同一對話每筆最多一次，送完整 metadata（實測更新會整包覆蓋）；`my-memory-consolidate` 認得命中加權到 3 的單筆，列升長期建議。同日資料面：Notion Agent 記憶庫新增 10 列固定規則、修 10 列舊隔離鍵；Mem0 全域長期索引 31 筆。另加「主動記錄習慣」：Ann 自己講出的工作習慣與偏好不必說記住，主動記進全域短期（`infer=false`、一行告知，私事不記）；`my-memory-consolidate` 遺忘改看閒置（`updated_at`）：短中期閒置滿 30 天降一級，權重 ≤ 1 再閒置 30 天先寫可還原紀錄再刪，`tier=long` 不降不忘。同日清掉全域 48 筆 10 月狀態快照（已備份）。
 - `1.22.5`（2026-12-14，已發版）：`my-memory` filters 搜尋（全域與合併 `OR`）預設帶 `rerank: true`、`threshold: 0.5`；實測 `threshold` 擋不掉重排後的低分結果，改成看 `score`：都 < 0.5 算沒命中，直接轉 Notion，不降門檻重搜；`keyword_search` 中文無效，不當退路。一般搜尋（`mem0_search`）維持不 rerank。
 - `1.22.4`（2026-12-14，已發版）：`my-memory` 全域記憶改用 `app_id=global`——寫入帶 `app_id=global`、不帶 user／agent；查全域改用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS` filters `{app_id: global}`（`MEM0_PERFORM_SEMANTIC_SEARCH_ON_MEMORIES` 必帶 user／agent／run，查不到全域）；一般與全域合成 `OR` 一次搜。各平台一般身份不變。只改文件，不動既有記憶（2026-12-14 實查 global 119 筆；另有 15 筆 `app_id=763957`、無身份的 2026-11-16 PHP 筆記，不算全域，待 Ann 決定）。

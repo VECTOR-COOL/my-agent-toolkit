@@ -29,7 +29,7 @@
 Ann 說「發版」或「release」＝把 `develop` 合進 `main`（`--no-ff`）再發版（版號、tag、release），**一次做完，不只打 tag**；這句話本身就是合併 `main` 的授權（2026-12-12）。
 
 - 照專案發版流程逐步做（my-workflow：`docs/RELEASE.md`、`my-plugin-release`）；專案有 tag、release 步驟就一併做。
-- **沒說發版就同一版**：Ann 沒說「發版」「release」，新工作都繼續累積在目前開發中的同一版（`develop`），不自行升版號、不開 `release/*` 分支、不打 tag（2026-12-14）。
+- **沒說發版就同一版**：Ann 沒說「發版」「release」，新工作都繼續累積在目前開發中的同一版（`develop`），不自行升版號、不開 `release/*` 分支、不打 tag（2026-12-14）。my-workflow 自身的改動合進 `develop` 後不主動問要不要發版，由每週一工作流週報問一次；Ann 主動說「發版」照舊立刻發（2026-12-14）。
 - `develop` 上有不想發的變更，先在發版前說明、由 Ann 決定。
 - 做完核對遠端 `main` 已是新版、沒有未推送改動，再回報。
 
