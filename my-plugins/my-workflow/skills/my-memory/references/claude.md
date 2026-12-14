@@ -15,7 +15,7 @@
 | 後端 | 何時用 | 範圍 |
 |------|--------|------|
 | Mem0 `私人記憶` | 短期私人事務 | 不帶 user；不設 `agent_id` |
-| Mem0 `團隊記憶` | 短期全域 | 不帶 user、不帶 agent。排除不了帶身份的紀錄就先問 |
+| Mem0 `團隊記憶` | 短期全域 | 寫入帶 `app_id=global`，不帶 user、不帶 agent。查用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS`，filters `{app_id: global}`（見 backends.md `mem0_search_global`） |
 | Mem0 `團隊記憶` | 短期一般 | 一定帶 `user_id=claude`；所有 session 與環境共用；不設 `agent_id` |
 | Agent 記憶庫 | 永久記憶的完整值 | 整理時 `scope=general`、`user_id=claude`、`agent_id` 留空 |
 | Mem0（同上兩庫） | 永久記憶的索引 | `tier=long`，一句摘要＋Notion 指向；身份跟該筆原本的範圍 |
@@ -29,7 +29,7 @@
 ## 何時讀
 
 1. 有明確目的：回想、任務依賴對話外的舊偏好，或問到本人、公司、團隊的既有資訊。
-2. 先 Mem0 語意搜一次；命中長期索引就到 Agent 記憶庫讀完整值。沒命中再用 Agent 記憶庫結構化過濾。
+2. 先 Mem0 語意搜一次：一般帶 `user_id=claude`，要連全域就 filters `{OR: [{user_id: claude}, {app_id: global}]}` 一次搜；命中長期索引就到 Agent 記憶庫讀完整值。沒命中再用 Agent 記憶庫結構化過濾。
 3. 不要每則訊息都搜尋。
 
 ## 何時寫

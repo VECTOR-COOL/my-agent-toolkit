@@ -19,6 +19,7 @@
 - **同步**：開工前和 push 前都先拉最新（`git pull --rebase`，只重排自己未推送的 commit）。
 - **一次一邊**：同一分支一次只在一邊改。本機和雲端換手前，先 commit 並 push（`rules/progress.md`、`rules/dual-session.md`）。
 - **收尾**：測試和 AI 審查（`my-review`）都過，session 自己合併回 `develop`（`--no-ff`）並刪工作分支（遠端與本機）。
+- **合併後刪遠端分支**：工作分支合進 `develop` 後就刪掉遠端分支。雲端 session 刪分支被 403 擋時，改用 Composio GitHub（`GITHUB_DELETE_A_REFERENCE`）刪；刪前先用 compare（`develop...分支`）確認 `ahead_by=0`，不是 0 就不刪、回報協調者（2026-12-14，Ann 按卡同意）。
 - **衝突解不掉**：停下回報 Duet（有 Duet 頻道時），不硬合併。
 - **彙整**列出未合併的分支：`git branch -r --no-merged origin/develop`。
 - **`main` 由 Ann 決定**：session 不自行合併、不推 `main`，除非 Ann 明說（「發版」「release」即明說，見下節）。
@@ -28,6 +29,7 @@
 Ann 說「發版」或「release」＝把 `develop` 合進 `main`（`--no-ff`）再發版（版號、tag、release），**一次做完，不只打 tag**；這句話本身就是合併 `main` 的授權（2026-12-12）。
 
 - 照專案發版流程逐步做（my-workflow：`docs/RELEASE.md`、`my-plugin-release`）；專案有 tag、release 步驟就一併做。
+- **沒說發版就同一版**：Ann 沒說「發版」「release」，新工作都繼續累積在目前開發中的同一版（`develop`），不自行升版號、不開 `release/*` 分支、不打 tag（2026-12-14）。
 - `develop` 上有不想發的變更，先在發版前說明、由 Ann 決定。
 - 做完核對遠端 `main` 已是新版、沒有未推送改動，再回報。
 
@@ -37,6 +39,6 @@ Ann 說「發版」或「release」＝把 `develop` 合進 `main`（`--no-ff`）
 
 - **commit**：**每次修改後自動 commit**，不等整批做完，本機與雲端都一樣。commit 前跑機敏與暫存檢查，比照 `my-commit-all-and-push` 步驟 1（只帶自己的檔；`.env`、金鑰、token、私鑰、`scripts/tmp/`、`.log` 不提交；發現機敏資訊就中止並通知）。專案有檢查腳本（如 `check-release.mjs`）要先過。
 - **push**：commit 後直接 push **工作分支**，**不推 `main`**；被拒（遠端有新 commit）就 `git pull --rebase` 再推。
-- **PR**：審查（`my-review`）沒有「必須修改」、測試通過、沒有衝突就合併。
+- **PR**：審查（`my-review`）沒有「必須修改」、測試通過、沒有衝突就合併。Ann 同意的 PR（按卡片或原話）審查過就自動合併進 `develop`，不再問她（2026-12-14 原話：「我同意的 PR 審查過了就自動合併」）；`main` 仍照「發版」。
 - **任務分支**：合併後併回 `develop`（專案沒有 `develop` 才是 `main`），並刪分支；`main` 見上。
 - **照樣停下**：合併衝突解不掉、審查有「必須修改」、測試失敗、要 force push 或改寫已推送歷史、發現機敏資訊、合併 `main` 對外發布（使用者明說才做；說「發版」「release」即是）。停下時照全域規則通知協調者。
