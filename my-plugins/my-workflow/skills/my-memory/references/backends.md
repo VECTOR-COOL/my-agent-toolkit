@@ -50,7 +50,7 @@ mem0_search:
   query: "<原話> <同義詞1> <同義詞2>"   # 合成一句
   top_k: 5                            # 通常 5～10
   user_id: <依身份>                    # 一般才帶；全域改用下方 mem0_search_global
-  fields: [id, memory, user_id, agent_id, created_at, metadata]
+  fields: [id, memory, user_id, agent_id, created_at, updated_at, metadata]
 ```
 
 全域查法：Composio 的 `MEM0_PERFORM_SEMANTIC_SEARCH_ON_MEMORIES` 必須帶 `user_id`／`agent_id`／`run_id` 其一，查不到全域，改用 `MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS`：
@@ -63,7 +63,7 @@ mem0_search_global:
   top_k: 5
   rerank: true        # 重新排序，相關的排前面
   threshold: 0.5      # 擋不掉重排後低分，判讀看 score（見下）
-  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata, score]
+  fields: [id, memory, user_id, agent_id, app_id, created_at, updated_at, metadata, score]
 # 一般與全域都要時合成一次，不分兩次搜（rerank、threshold 照帶）：
 # filters: {OR: [{user_id: <依身份>}, {app_id: global}]}
 ```
@@ -80,7 +80,7 @@ mem0_search_core:     # 第一次
   top_k: 5
   rerank: true
   threshold: 0.5
-  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata, score]
+  fields: [id, memory, user_id, agent_id, app_id, created_at, updated_at, metadata, score]
   filters: {AND: [{app_id: global}, {metadata: {tier: long}}]}
 # 一般與全域都要時：
 # filters: {AND: [{OR: [{user_id: <依身份>}, {app_id: global}]}, {metadata: {tier: long}}]}
@@ -101,7 +101,7 @@ metadata 條件要寫成巢狀 `{metadata: {tier: long}}`；`metadata.tier` 這�
 
 **寫改刪**：短期 `infer=true`，由 Mem0 擋完全相同的句子；同一對話已有同一事實的 id 就更新，否則直接新增。單一耐久事實寫完要驗證。使用者指定的改或刪先顯示並取得同意。推測不當事實。去重、合併、遺忘由排程 agent 的 `my-memory-consolidate` 做；對話中只做命中加權（見下）。
 
-**整理計數**：`metadata` 格式見 [schemas.md](schemas.md)；`long` 不加權、不遺忘、不合併；存放時間用 `created_at`，沒有就不遺忘。新增工具若沒有 metadata 欄，寫入成功後再更新，不另開一筆。去重、合併、遺忘由排程做，對話中只做下面這一種：
+**整理計數**：`metadata` 格式見 [schemas.md](schemas.md)；`long` 不加權、不遺忘、不合併；多久沒用看 `updated_at`（命中加權、合併、降權都會更新它），沒有就用 `created_at`，兩個都沒有就不遺忘。新增工具若沒有 metadata 欄，寫入成功後再更新，不另開一筆。去重、合併、遺忘由排程做，對話中只做下面這一種：
 
 **命中加權**（對話中唯一的 metadata 寫入）：短期或中期的筆**真的用進回答**才 `weight +1`；只是搜到、沒用上不加。同一筆同一段對話最多 +1；決定用了哪幾筆後，同一輪、送出回答前一次批次更新，不為加權再搜。`long` 不加。舊值照 schemas.md 換算（`normal` 當 1、`high` 當 3）再 +1。
 
