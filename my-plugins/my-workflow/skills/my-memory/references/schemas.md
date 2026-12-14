@@ -31,7 +31,11 @@ categories: [work]        # 平台自己加的分類，不是權重也不當層�
 - 每個 Notion 頁面只對一筆索引，不重複。
 - 寫入用 `infer=false` 保留原句；`weight` 沿用升級前的值或 `3`。索引筆不加權、不遺忘。
 
-舊的 `read_count` 不要再加。加權與遺忘的閥值屬於獨立 skill `my-memory-consolidate`。
+舊的 `read_count` 不要再加，命中次數直接加在 `weight`（規則見 backends.md「命中加權」）。遺忘與升長期的閥值屬於獨立 skill `my-memory-consolidate`。
+
+**core**：就是 `tier=long` 的長期索引，查詢先查它（backends.md「先查 core」）。不另加 `core`、`priority` 之類的鍵。
+
+更新 `metadata` 會整包覆蓋：改其中一個鍵也要把 `weight`、`tier` 一起送，送完讀回確認。
 
 新增若工具沒有 `metadata` 欄，先寫正文，再用該筆 `id` 更新 `metadata`。不要為了塞 metadata 另開一筆。
 

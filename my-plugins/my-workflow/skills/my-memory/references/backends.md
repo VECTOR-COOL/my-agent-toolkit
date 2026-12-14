@@ -43,7 +43,7 @@ notion_filter:
 
 **配額與速度**（免費方案，額度以 [Mem0 定價頁](https://mem0.ai/pricing) 為準，**需確認**）：
 
-- 每題只搜一次，不拆多次、不逐筆補讀、不列整庫。一般搜尋（`mem0_search`）不 `rerank`；filters 搜尋（全域與合併）要帶，見下（rerank 是否另計額度，需確認）：
+- 每題最多搜兩次：先查 core（長期索引），沒命中才查全部；不拆多次、不逐筆補讀、不列整庫。一般搜尋（`mem0_search`）不 `rerank`；filters 搜尋（全域與合併）要帶，見下（rerank 是否另計額度，需確認）：
 
 ```yaml
 mem0_search:
@@ -68,6 +68,17 @@ mem0_search_global:
 # filters: {OR: [{user_id: <依身份>}, {app_id: global}]}
 ```
 
+**先查 core**：core 就是長期索引（`tier=long`，不另加鍵），放固定規則、公司資料與 Ann 的習慣。filters 搜尋先只查 core，命中就到 Notion 讀完整值；都 < 0.5 才拿掉 `tier` 條件再搜一次全部，仍沒命中就轉 `notion_filter`。
+
+```yaml
+mem0_search_core:     # 第一次；rerank、threshold、fields 同 mem0_search_global
+  filters: {AND: [{app_id: global}, {metadata: {tier: long}}]}
+# 一般與全域都要時：
+# filters: {AND: [{OR: [{user_id: <依身份>}, {app_id: global}]}, {metadata: {tier: long}}]}
+```
+
+metadata 條件要寫成巢狀 `{metadata: {tier: long}}`；`metadata.tier` 這種點號鍵會被拒（2026-12-14 實測）。
+
 **怎麼判讀**（2026-12-14 實測）：
 
 - 看重排後的 `score`：≥ 0.5 才算命中；全部 < 0.5 當沒命中，直接轉 Agent 記憶庫 `notion_filter`，不降門檻重搜，也不改用 `keyword_search`（中文無效）。
@@ -81,4 +92,10 @@ mem0_search_global:
 
 **寫改刪**：短期 `infer=true`，由 Mem0 擋完全相同的句子；同一對話已有同一事實的 id 就更新，否則直接新增。單一耐久事實寫完要驗證。使用者指定的改或刪先顯示並取得同意。推測不當事實。去重、加權、遺忘由排程 agent 的 `my-memory-consolidate` 做。
 
-**整理計數**（排程維護，對話中只讀不改）：`metadata` 格式見 [schemas.md](schemas.md)；`long` 不加權、不遺忘、不合併；存放時間用 `created_at`，沒有就不遺忘。新增工具若沒有 metadata 欄，寫入成功後再更新，不另開一筆。
+**整理計數**：`metadata` 格式見 [schemas.md](schemas.md)；`long` 不加權、不遺忘、不合併；存放時間用 `created_at`，沒有就不遺忘。新增工具若沒有 metadata 欄，寫入成功後再更新，不另開一筆。去重、合併、遺忘由排程做，對話中只做下面這一種：
+
+**命中加權**（對話中唯一的 metadata 寫入）：短期或中期的筆**真的用進回答**才 `weight +1`；只是搜到、沒用上不加。同一筆同一段對話最多 +1；同一對話要加的筆，回答完一起更新，不為加權再搜。`long` 不加。
+
+- 更新 metadata 會**整包覆蓋**（2026-12-14 實測：只送 `{weight: 4}`，`tier` 就不見了），一定送完整物件：`{weight: <原值+1>, tier: <原值，沒有就 short>}`。
+- 加到 `weight` ≥ 3 不在對話中升長期；由排程 `my-memory-consolidate` 列進升長期建議，Ann 同意才寫。
+- 加權失敗不影響回答，也不重試；排程或下次命中會再加。
