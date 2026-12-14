@@ -29,7 +29,7 @@
 ## 何時讀
 
 1. 有明確目的：回想、任務依賴對話外的舊偏好，或問到本人、公司、團隊的既有資訊。
-2. 先 Mem0 語意搜一次：一般帶 `user_id=claude`，要連全域就 filters `{OR: [{user_id: claude}, {app_id: global}]}` 一次搜；命中長期索引就到 Agent 記憶庫讀完整值。沒命中再用 Agent 記憶庫結構化過濾。
+2. 先 Mem0 語意搜一次：一般帶 `user_id=claude`，要連全域就 filters `{OR: [{user_id: claude}, {app_id: global}]}` 一次搜，帶 `rerank: true`（重排後 `score` 都 < 0.5 算沒命中）；命中長期索引就到 Agent 記憶庫讀完整值。沒命中再用 Agent 記憶庫結構化過濾。
 3. 不要每則訊息都搜尋。
 
 ## 何時寫
