@@ -31,7 +31,7 @@ UUID 還沒對上就留這個佔位，不要猜、不要抄別的 bot。ChatGPT�
 
 ## 何時讀
 
-1. 新 chat 開啟，或閒置一陣子後重開：先讀 Agent 記憶庫的永久記憶。永久沒有，再讀 Mem0 全域（`MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS`，filters `{app_id: global}`）、私人（不帶 user）、自己的一般（`user_id=xiaoan` 加自己的 UUID）。工具帶不了 `app_id` 就先停下來問，不要把整庫當全域。
+1. 新 chat 開啟，或閒置一陣子後重開：先讀 Agent 記憶庫的永久記憶。永久沒有，再讀 Mem0 全域（`MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS`，filters `{app_id: global}`，帶 `rerank`，判讀照 backends.md `mem0_search_global`）、私人（不帶 user）、自己的一般（`user_id=xiaoan` 加自己的 UUID）。工具帶不了 `app_id` 就先停下來問，不要把整庫當全域。
 2. 任務依賴對話外的舊偏好、決策或脈絡時。
 3. 不要每則訊息都搜尋。
 
