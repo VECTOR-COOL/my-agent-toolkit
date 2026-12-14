@@ -14,7 +14,7 @@ memory: "[長期] 公司在台北 #公司地址 #辦公室 #address → notion:g
 user_id: claude           # 沒有就當這筆不帶 user
 agent_id: null            # 沒有就當這筆不帶 agent
 created_at: 2026-10-01T08:00:00Z   # 存放起點；沒有就不做遺忘
-metadata:                 # 只用這兩個鍵；沒有或 {} 時當 {weight: 1, tier: short}
+metadata:                 # 新寫只用這兩個鍵；舊筆若有其他鍵（如 scope）更新時照原樣保留；沒有或 {} 時當 {weight: 1, tier: short}
   weight: 3               # 整數；舊值 normal 當 1、high 當 3
   tier: long              # short | mid | long；long 是長期索引，完整值在 Notion
 categories: [work]        # 平台自己加的分類，不是權重也不當層級
@@ -35,7 +35,7 @@ categories: [work]        # 平台自己加的分類，不是權重也不當層�
 
 **core**：就是 `tier=long` 的長期索引，查詢先查它（backends.md「先查 core」）。不另加 `core`、`priority` 之類的鍵。
 
-更新 `metadata` 會整包覆蓋：改其中一個鍵也要把 `weight`、`tier` 一起送，送完讀回確認。
+更新 `metadata` 會整包覆蓋：把讀到的整個 `metadata` 送回，只改要改的鍵。排程或手動改時送完讀回確認；命中加權只看更新回應，不讀回。
 
 新增若工具沒有 `metadata` 欄，先寫正文，再用該筆 `id` 更新 `metadata`。不要為了塞 metadata 另開一筆。
 

@@ -43,7 +43,7 @@ notion_filter:
 
 **配額與速度**（免費方案，額度以 [Mem0 定價頁](https://mem0.ai/pricing) 為準，**需確認**）：
 
-- 每題最多搜兩次：先查 core（長期索引），沒命中才查全部；不拆多次、不逐筆補讀、不列整庫。一般搜尋（`mem0_search`）不 `rerank`；filters 搜尋（全域與合併）要帶，見下（rerank 是否另計額度，需確認）：
+- 每題最多搜兩次（先 core 再全部，見下）；不把一題拆成多個 query、不逐筆補讀、不列整庫。一般搜尋（`mem0_search`）不 `rerank`；filters 搜尋（全域與合併）要帶，見下（rerank 是否另計額度，需確認）：
 
 ```yaml
 mem0_search:
@@ -68,10 +68,19 @@ mem0_search_global:
 # filters: {OR: [{user_id: <依身份>}, {app_id: global}]}
 ```
 
-**先查 core**：core 就是長期索引（`tier=long`，不另加鍵），放固定規則、公司資料與 Ann 的習慣。filters 搜尋先只查 core，命中就到 Notion 讀完整值；都 < 0.5 才拿掉 `tier` 條件再搜一次全部，仍沒命中就轉 `notion_filter`。
+**先查 core**：core 就是長期索引（`tier=long`，不另加鍵），放固定規則、公司資料與 Ann 的習慣。filters 搜尋（全域，或一般＋全域 `OR`）先只查 core，命中就到 Notion 讀完整值；都 < 0.5，或命中但內文答不了題，才拿掉 `tier` 條件用 `mem0_search_global` 再搜一次全部，仍沒命中就轉 `notion_filter`。
+
+- 只查一般身份（`mem0_search`，不 rerank、沒有 `score`）：不分 core，照舊搜一次。
+- 已先讀 Agent 記憶庫永久記憶的客戶端（ChatGPT、Codex、Grok Bot、ai-team 角色）：Notion 已涵蓋 core，跳過這步，直接搜全部一次。
 
 ```yaml
-mem0_search_core:     # 第一次；rerank、threshold、fields 同 mem0_search_global
+mem0_search_core:     # 第一次
+  tool: MEM0_SEARCH_MEMORIES_WITH_QUERY_FILTERS
+  query: "<原話> <同義詞1> <同義詞2>"
+  top_k: 5
+  rerank: true
+  threshold: 0.5
+  fields: [id, memory, user_id, agent_id, app_id, created_at, metadata, score]
   filters: {AND: [{app_id: global}, {metadata: {tier: long}}]}
 # 一般與全域都要時：
 # filters: {AND: [{OR: [{user_id: <依身份>}, {app_id: global}]}, {metadata: {tier: long}}]}
@@ -81,7 +90,7 @@ metadata 條件要寫成巢狀 `{metadata: {tier: long}}`；`metadata.tier` 這�
 
 **怎麼判讀**（2026-12-14 實測）：
 
-- 看重排後的 `score`：≥ 0.5 才算命中；全部 < 0.5 當沒命中，直接轉 Agent 記憶庫 `notion_filter`，不降門檻重搜，也不改用 `keyword_search`（中文無效）。
+- 看重排後的 `score`：≥ 0.5 才算命中。core 那次全部 < 0.5 就搜全部；全部那次仍都 < 0.5 才轉 Agent 記憶庫 `notion_filter`。不降門檻重搜、不搜第三次，也不改用 `keyword_search`（中文無效）。
 - 分數只判斷有沒有命中，不是權重；命中後仍讀內文確認真的回答了問題。一般搜尋（不 rerank）只憑內文判斷。
 
 - Mem0 MCP 沒有 filters 搜尋時，用它能帶 `app_id` 的搜尋；連 `app_id` 都帶不了就停下來問，不把整庫當全域。
@@ -90,12 +99,12 @@ metadata 條件要寫成巢狀 `{metadata: {tier: long}}`；`metadata.tier` 這�
 - 寫入批次：同組 metadata 更新一次、重複 id 一次批次刪；不為「確認寫成」再搜。
 - 儲存靠遺忘與去重壓低；長期只留索引不留複本。命中率靠索引正文的摘要與關鍵字（schemas.md），不靠多搜。
 
-**寫改刪**：短期 `infer=true`，由 Mem0 擋完全相同的句子；同一對話已有同一事實的 id 就更新，否則直接新增。單一耐久事實寫完要驗證。使用者指定的改或刪先顯示並取得同意。推測不當事實。去重、加權、遺忘由排程 agent 的 `my-memory-consolidate` 做。
+**寫改刪**：短期 `infer=true`，由 Mem0 擋完全相同的句子；同一對話已有同一事實的 id 就更新，否則直接新增。單一耐久事實寫完要驗證。使用者指定的改或刪先顯示並取得同意。推測不當事實。去重、合併、遺忘由排程 agent 的 `my-memory-consolidate` 做；對話中只做命中加權（見下）。
 
 **整理計數**：`metadata` 格式見 [schemas.md](schemas.md)；`long` 不加權、不遺忘、不合併；存放時間用 `created_at`，沒有就不遺忘。新增工具若沒有 metadata 欄，寫入成功後再更新，不另開一筆。去重、合併、遺忘由排程做，對話中只做下面這一種：
 
-**命中加權**（對話中唯一的 metadata 寫入）：短期或中期的筆**真的用進回答**才 `weight +1`；只是搜到、沒用上不加。同一筆同一段對話最多 +1；同一對話要加的筆，回答完一起更新，不為加權再搜。`long` 不加。
+**命中加權**（對話中唯一的 metadata 寫入）：短期或中期的筆**真的用進回答**才 `weight +1`；只是搜到、沒用上不加。同一筆同一段對話最多 +1；決定用了哪幾筆後，同一輪、送出回答前一次批次更新，不為加權再搜。`long` 不加。舊值照 schemas.md 換算（`normal` 當 1、`high` 當 3）再 +1。
 
-- 更新 metadata 會**整包覆蓋**（2026-12-14 實測：只送 `{weight: 4}`，`tier` 就不見了），一定送完整物件：`{weight: <原值+1>, tier: <原值，沒有就 short>}`。
+- 更新 metadata 會**整包覆蓋**（2026-12-14 實測：只送 `{weight: 4}`，`tier` 就不見了），一定把搜尋讀到的整個 `metadata` 送回，只改 `weight`（`tier` 缺就補 `short`，其他鍵照原樣）。只看更新回應，不讀回。
 - 加到 `weight` ≥ 3 不在對話中升長期；由排程 `my-memory-consolidate` 列進升長期建議，Ann 同意才寫。
-- 加權失敗不影響回答，也不重試；排程或下次命中會再加。
+- 加權失敗不影響回答，也不重試；下次命中再加，排程不補。
