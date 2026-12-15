@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wordpress-connector",
+  "description": "提供 WordPress REST API 設定指引及 OpenAPI 規格。連接 GPT Actions 後可驗證身分、搜尋與讀取已發布的文章和頁面。",
+  "author": { "name": "VECTOR LTD" },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/wordpress-connector/SKILL.md",
+      "interface": {
+        "displayName": "WordPress REST 連接器",
+        "shortDescription": "唯讀查詢 WordPress 文章與頁面",
+        "developerName": "VECTOR LTD",
+        "category": "Productivity"
+      }
+    }
+  }
+}

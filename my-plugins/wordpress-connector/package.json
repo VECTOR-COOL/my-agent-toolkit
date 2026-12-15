@@ -1,0 +1,21 @@
+{
+  "name": "wordpress-connector",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/rest.mjs",
+    "test": "node --test",
+    "bundle": "node scripts/bundle.mjs",
+    "mcp": "node src/server.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "version": "0.1.0"
+}
