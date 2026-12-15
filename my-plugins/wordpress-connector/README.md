@@ -14,8 +14,8 @@ node scripts/install-codex.mjs
 
 在同一台電腦以同一個 Codex 設定目錄開新對話，輸入「用 wordpress-rest 驗證連線並列出最近五篇文章」。Codex 用 stdio 啟動本機程序，程序直接呼叫 WordPress REST API，不監聽 HTTP 連接埠。可用 `codex mcp get wordpress-rest` 核對設定。註冊只適用該 Codex 環境，不會跨電腦同步。雲端主機還需要網站的網路存取權。
 
-- `--site https://example.org` 預填網址，`--dry-run` 唯讀檢查，`--force` 重新設定此安裝程式建立的連線。
-- `--register-only --site https://example.org` 僅註冊工具，不儲存帳密或測試網站。之後正常執行安裝程式即可完成設定。
+- 網址由你指定。可在提示時輸入，或傳入 `--site https://example.org/blog` 預填網址。兩種啟動檔都接受相同參數。`--dry-run` 唯讀檢查，`--force` 重新設定此安裝程式建立的連線。
+- `--register-only` 僅註冊或更新工具，保留現有連線。初次註冊可略過網址，或用 `--site` 預填下次互動設定時的網址。`--register-only --force` 可清除尚未填寫帳密的預填網址，已有帳密時仍會保留原設定。
 - 設定檔在 `$CODEX_HOME/wordpress-rest/connection.json`，預設為使用者家目錄的 `.codex/wordpress-rest/connection.json`。帳密以明文保存在本機，Unix 檔案權限為 0600，Windows 使用個人資料夾的存取權。只在可信任的個人環境使用，勿分享設定目錄，勿將其放進版本庫。
 - 移除時先在 WordPress 撤銷專用密碼，執行 `codex mcp remove wordpress-rest`，再移除個人設定目錄中的 `wordpress-rest` 資料夾。
 - 已以 Linux Codex CLI、模擬站點驗證。Windows、macOS、桌面版和真實站點未驗證。
