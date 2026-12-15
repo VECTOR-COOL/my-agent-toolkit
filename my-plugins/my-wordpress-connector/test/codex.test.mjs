@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -58,7 +58,7 @@ test('Codex installer rejects plaintext command arguments before any setup', t =
 test('Codex registration accepts an optional site and never retargets saved credentials',
   { skip: process.platform === 'win32' }, t => {
     const dir = temp(t);
-    const settings = join(dir, 'wordpress-rest', 'connection.json');
+    const settings = join(dir, 'my-wordpress-rest', 'connection.json');
     const registration = join(dir, 'registration');
     writeFileSync(join(dir, 'npm'), '#!/bin/sh\nexit 0\n', { mode: 0o700 });
     writeFileSync(join(dir, 'codex'), `#!/bin/sh
@@ -87,4 +87,52 @@ esac
     assert.equal(install('--force', '--site', 'https://two.test').status, 1);
     assert.equal(readFileSync(registration, 'utf8'), before);
     assert.deepEqual(read(), saved);
+  });
+
+test('Codex migrates only its own old registration after the new one is verified',
+  { skip: process.platform === 'win32' }, t => {
+    const dir = temp(t);
+    const legacyRoot = join(dir, 'wordpress-rest');
+    mkdirSync(legacyRoot);
+    const settings = join(legacyRoot, 'connection.json');
+    const original = JSON.stringify({ site: 'https://one.test', username: 'demo', password: 'abcd efgh' });
+    writeFileSync(settings, original);
+    const old = { name: 'wordpress-rest', enabled: true, transport: {
+      type: 'stdio', args: [join(legacyRoot, 'runtime-Ab1234', 'src', 'codex.mjs'), settings],
+    } };
+    const config = join(dir, 'servers.json');
+    const servers = () => JSON.parse(readFileSync(config, 'utf8'));
+    writeFileSync(join(dir, 'npm'), '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+    writeFileSync(join(dir, 'codex'), `#!/usr/bin/env node
+const fs = require('node:fs');
+const file = process.env.CODEX_HOME + '/servers.json';
+let entries = JSON.parse(fs.readFileSync(file));
+const [, , , command, name, , , entry, settings] = process.argv;
+if (command === 'list') console.log(JSON.stringify(entries));
+else if (command === 'get') console.log(JSON.stringify(entries.find(e => e.name === name)));
+else {
+  entries = entries.filter(e => e.name !== name);
+  if (command === 'add') entries.push({name,enabled:!process.env.FAIL_INSTALL,
+    transport:{type:'stdio',args:[entry,settings]}});
+  else if (command !== 'remove') process.exit(1);
+  fs.writeFileSync(file, JSON.stringify(entries));
+}
+`, { mode: 0o700 });
+    const install = (fail = '') => spawnSync(process.execPath, ['scripts/install-codex.mjs', '--register-only'],
+      { encoding: 'utf8', env: { ...process.env, CODEX_HOME: dir, PATH: dir + ':' + process.env.PATH, FAIL_INSTALL: fail } });
+    writeFileSync(config, JSON.stringify([old]));
+    assert.equal(install('yes').status, 1);
+    assert.deepEqual(servers()[0], old);
+    for (let i = 0; i < 2; i++) {
+      assert.equal(install().status, 0);
+      assert.deepEqual(servers().map(s => s.name), ['my-wordpress-rest']);
+      assert.equal(servers()[0].transport.args[1], settings);
+      assert.equal(readFileSync(settings, 'utf8'), original);
+    }
+    old.transport.args[0] = join(dir, 'unrelated.mjs');
+    writeFileSync(config, JSON.stringify([old]));
+    assert.equal(install().status, 0);
+    assert.deepEqual(servers()[0], old);
+    assert.equal(servers()[1].transport.args[1], join(dir, 'my-wordpress-rest', 'connection.json'));
+    assert.equal(readFileSync(settings, 'utf8'), original);
   });

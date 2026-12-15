@@ -1,4 +1,4 @@
 {
-  "name": "wordpress-connector",
+  "name": "my-wordpress-connector",
   "description": "透過 WordPress REST API 驗證連線、搜尋與讀取已發布的文章和頁面。"
 }

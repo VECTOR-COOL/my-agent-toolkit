@@ -1,5 +1,5 @@
 {
-  "name": "wordpress-connector",
+  "name": "my-wordpress-connector",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,5 +17,5 @@
     "express": "^5.3.0",
     "zod": "^4.6.7"
   },
-  "version": "0.3.0"
+  "version": "1.0.0"
 }

@@ -14,10 +14,10 @@
       "category": "Productivity"
     },
     {
-      "name": "wordpress-connector",
+      "name": "my-wordpress-connector",
       "source": {
         "source": "local",
-        "path": "./my-plugins/wordpress-connector"
+        "path": "./my-plugins/my-wordpress-connector"
       },
       "policy": {
         "installation": "AVAILABLE",
