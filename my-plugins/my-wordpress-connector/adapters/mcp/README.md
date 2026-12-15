@@ -15,11 +15,11 @@ npm ci --ignore-scripts
 ```json
 {
   "mcpServers": {
-    "wordpress": {
+    "my-wordpress-rest": {
       "command": "node",
       "args": [
         "--env-file=/absolute/private/wordpress.env",
-        "/absolute/my-agent-toolkit/my-plugins/wordpress-connector/src/server.mjs"
+        "/absolute/my-agent-toolkit/my-plugins/my-wordpress-connector/src/server.mjs"
       ]
     }
   }
@@ -85,4 +85,4 @@ npm run bundle -- --dry-run
 npm run bundle
 ```
 
-測試用模擬 WordPress 和本機 MCP，無須真實帳密。打包命令會在新的 `dist/bundle-*` 目錄安裝鎖定的依賴，透過 npm 執行 MCPB CLI，產出 `wordpress-connector.mcpb`。只分享安裝包。未簽章的安裝包是否可匯入取決於用戶端政策。
+測試用模擬 WordPress 和本機 MCP，無須真實帳密。打包命令會在新的 `dist/bundle-*` 目錄安裝鎖定的依賴，透過 npm 執行 MCPB CLI，產出 `my-wordpress-connector.mcpb`。只分享安裝包。未簽章的安裝包是否可匯入取決於用戶端政策。
