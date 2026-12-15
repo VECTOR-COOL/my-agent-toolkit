@@ -4,22 +4,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { checkPath, isProjectMarker } from './paths.mjs';
+import { analyzeProject } from './project-analysis.mjs';
 
 const HELP = `用法：node scan.mjs <目錄> [選項]
 
 唯讀盤點，不移動、不刪除、不輸出檔案內容。
 
 選項：
-  --out <檔案>          另存完整 JSON 盤點結果（檔案已存在則失敗，除非加 --force）
-  --force               允許覆寫 --out 指定的檔案
+  --out <檔案>          另存完整 JSON 盤點結果（限掃描目錄外的新檔）
+  --force               允許覆寫 --out 指定的普通檔案（拒絕連結）
   --exclude <名稱,...>  略過的子資料夾名稱（預設：垃圾桶,待確認,_整理紀錄；根目錄本身一律掃描）
-  --dupes               找完全相同的重複檔（大小 → 頭尾 64KB 雜湊 → 全檔 SHA-256）
+  --project             專案資料分類、版本關聯與重複檔複核（包含 --dupes）
+  --dupes               找完全相同的重複檔（略過空檔與疑似敏感檔名）
   --max-hash-mb <數字>  全檔雜湊的單檔上限 MB（預設 1024，超過只標「未全檔驗證」）
   --recent-years <數字> 幾年內修改算「近期」（預設 2）
   --list <數字>         每個旗標最多列幾筆（預設 30）
   -h, --help            顯示說明
 
-結束碼：0 成功、1 執行失敗、2 參數錯誤`;
+結束碼：0 成功、1 執行失敗或專案盤點不完整、2 參數錯誤`;
 
 const IS_WIN = process.platform === 'win32';
 const JUNK_NAMES = new Set(['thumbs.db', 'ehthumbs.db', '.ds_store']);
@@ -29,10 +32,8 @@ const DOC_EXT = new Set(['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.csv', '.ppt
 const INSTALLER_EXT = new Set(['.exe', '.msi', '.dmg', '.pkg', '.apk', '.iso']);
 const ARCHIVE_EXT = new Set(['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz', '.bz2', '.xz']);
 const PERSONAL_MEDIA_EXT = new Set(['.jpg', '.jpeg', '.heic', '.png', '.mp4', '.mov', '.m4v', '.3gp', '.raw', '.cr2', '.nef', '.arw', '.dng']);
-const SENSITIVE_RE = /(password|passwd|密碼|帳密|帳號|credential|secret|token|api[_-]?key|^\.env|\.env$|id_rsa|\.pem$|\.pfx$|\.p12$|google-services\.json$|wp-config\.php$|\.kdbx$)/i;
-const PROJECT_MARKERS = new Set(['.git', 'package.json', 'composer.json', 'pyproject.toml', 'requirements.txt', 'go.mod', 'cargo.toml', 'wp-config.php']);
-const PROJECT_MARKER_EXT = ['.sln', '.csproj'];
-const CLOUD_RE = /^(onedrive.*|dropbox.*|google drive|googledrive|我的雲端硬碟|icloud ?drive|box)$/i;
+const SENSITIVE_RE = /(password|passwd|密碼|帳密|帳號|私鑰|金鑰|credential|secret|token|api[_-]?key|^\.env|\.env$|id_(?:rsa|dsa|ed25519|ecdsa)|\.(?:pem|ppk|key|pfx|p12|kdbx)$|google-services\.json$|wp-config\.php$)/i;
+const CLOUD_RE = /^(onedrive.*|dropbox.*|google drive|googledrive|我的雲端硬碟|共用雲端硬碟|shared drives|icloud ?drive|box)$/i;
 
 function lp(p) {
   const abs = path.resolve(p);
@@ -55,6 +56,7 @@ function parseArgs(argv) {
     else if (a === '--force') opts.force = true;
     else if (a === '--exclude') opts.exclude = next().split(',').map(s => s.trim()).filter(Boolean);
     else if (a === '--dupes') opts.dupes = true;
+    else if (a === '--project') opts.project = opts.dupes = true;
     else if (a === '--max-hash-mb') opts.maxHashMb = Number(next());
     else if (a === '--recent-years') opts.recentYears = Number(next());
     else if (a === '--list') opts.list = Number(next());
@@ -75,34 +77,71 @@ function fmtBytes(n) {
   return `${(n / 1024).toFixed(1)} KB`;
 }
 
-function hashPartial(file, size) {
-  const chunk = 64 * 1024;
-  const fd = fs.openSync(lp(file), 'r');
+function checkOutput(root, out, force) {
+  const dest = path.resolve(out);
+  checkPath(dest);
+  const realRoot = fs.realpathSync.native(lp(root));
+  const parent = fs.realpathSync.native(lp(path.dirname(dest)));
+  const rel = path.relative(realRoot, parent);
+  if (!path.isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + path.sep)) {
+    throw new Error('盤點結果必須存放在掃描目錄以外');
+  }
+  const st = fs.lstatSync(lp(dest), { throwIfNoEntry: false });
+  if (st && (!force || !st.isFile() || st.nlink !== 1)) throw new Error('輸出檔已存在或不是獨立普通檔案');
+  return st;
+}
+
+// 新檔獨佔建立。覆寫時先確認開啟的是原本獨立的檔案，再截短。
+function writeReport(result, out, original) {
+  const data = JSON.stringify(result, null, 2);
+  const st = checkOutput(result.root, out, !!original);
+  if (original && (!st || st.dev !== original.dev || st.ino !== original.ino)) throw new Error('輸出檔已被替換');
+  const fd = fs.openSync(lp(out), st ? 'r+' : 'wx', 0o600);
   try {
-    const h = crypto.createHash('sha256');
-    const head = Buffer.alloc(Math.min(chunk, size));
-    fs.readSync(fd, head, 0, head.length, 0);
-    h.update(head);
-    if (size > chunk) {
-      const tailLen = Math.min(chunk, size - chunk);
-      const tail = Buffer.alloc(tailLen);
-      fs.readSync(fd, tail, 0, tailLen, size - tailLen);
-      h.update(tail);
+    if (st) {
+      const now = fs.fstatSync(fd);
+      if (now.dev !== st.dev || now.ino !== st.ino || now.nlink !== 1) throw new Error('輸出檔已被替換');
+      fs.ftruncateSync(fd);
     }
-    return h.digest('hex');
+    fs.writeFileSync(fd, data);
   } finally {
     fs.closeSync(fd);
   }
 }
 
-function hashFull(file) {
-  return new Promise((resolve, reject) => {
+const buffer = Buffer.allocUnsafe(128 * 1024);
+function hashFile(file, partial) {
+  const { full, size, dev, ino, ctimeMs } = file;
+  checkPath(full);
+  const fd = fs.openSync(lp(full), 'r');
+  const check = () => {
+    const st = fs.fstatSync(fd);
+    if (!st.isFile() || st.dev !== dev || st.ino !== ino || st.size !== size || st.ctimeMs !== ctimeMs) {
+      throw new Error('盤點期間檔案異動');
+    }
+  };
+  try {
+    check();
     const h = crypto.createHash('sha256');
-    fs.createReadStream(lp(file))
-      .on('data', d => h.update(d))
-      .on('end', () => resolve(h.digest('hex')))
-      .on('error', reject);
-  });
+    const read = (offset, end) => {
+      while (offset < end) {
+        const n = fs.readSync(fd, buffer, 0, Math.min(end - offset, buffer.length), offset);
+        if (n === 0) throw new Error('檔案讀取不完整');
+        h.update(buffer.subarray(0, n));
+        offset += n;
+      }
+    };
+    if (partial && size > buffer.length) {
+      read(0, 65536);
+      read(size - 65536, size);
+    } else {
+      read(0, size);
+    }
+    check();
+    return h.digest('hex');
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 function cloudWarning(root) {
@@ -130,6 +169,7 @@ async function main() {
   }
 
   const root = path.resolve(opts.root);
+  checkPath(root);
   let rootStat;
   try {
     rootStat = fs.lstatSync(lp(root));
@@ -141,10 +181,7 @@ async function main() {
     console.error(`不是一般資料夾（可能是檔案或連結）：${root}`);
     process.exit(1);
   }
-  if (opts.out && fs.existsSync(opts.out) && !opts.force) {
-    console.error(`輸出檔已存在：${opts.out}（加 --force 才覆寫）`);
-    process.exit(1);
-  }
+  const outputStat = opts.out && checkOutput(root, opts.out, opts.force);
 
   const excludeSet = new Set(opts.exclude.map(s => s.toLowerCase()));
   const recentCut = Date.now() - opts.recentYears * 365.25 * 24 * 3600 * 1000;
@@ -154,7 +191,7 @@ async function main() {
     totals: { files: 0, dirs: 0, bytes: 0 },
     extCounts: {},
     years: {},
-    topItems: {},
+    topItems: Object.create(null),
     flags: { junk: [], emptyFiles: [], systemKeep: [], sensitiveName: [], documents: [], recent: [], installers: [], archives: [], personalMedia: 0 },
     units: { projectRoots: [], htmlBundles: [], archivePairs: [] },
     links: [],
@@ -167,11 +204,12 @@ async function main() {
   if (cw) result.warnings.push(`${cw}：先暫停同步，並確認檔案已下載到本機（非僅雲端佔位檔），再搬移`);
 
   const files = [];
-  const stack = [root];
+  const stack = [{ dir: root, code: false, sensitive: SENSITIVE_RE.test(path.basename(root)) }];
   while (stack.length) {
-    const dir = stack.pop();
+    const { dir, code, sensitive } = stack.pop();
     let entries;
     try {
+      checkPath(dir);
       entries = fs.readdirSync(lp(dir), { withFileTypes: true });
     } catch (err) {
       result.errors.push({ path: path.relative(root, dir) || '.', error: err.code || err.message });
@@ -179,14 +217,13 @@ async function main() {
     }
     const relDir = path.relative(root, dir);
     const names = new Set(entries.map(e => e.name.toLowerCase()));
-    const insideProject = result.units.projectRoots.some(r => relDir.startsWith(r + path.sep));
-    if (relDir && !insideProject && [...names].some(n => PROJECT_MARKERS.has(n) || PROJECT_MARKER_EXT.some(x => n.endsWith(x)))) {
-      result.units.projectRoots.push(relDir);
-    }
+    const insideProject = code || entries.some(e => isProjectMarker(e.name));
+    if (insideProject && !code) result.units.projectRoots.push(relDir || '.');
     for (const e of entries) {
       const full = path.join(dir, e.name);
       const rel = path.relative(root, full);
       const lower = e.name.toLowerCase();
+      const isSensitive = sensitive || SENSITIVE_RE.test(e.name);
       let st;
       try {
         st = fs.lstatSync(lp(full));
@@ -207,12 +244,12 @@ async function main() {
         result.totals.dirs++;
         if (JUNK_DIRS.has(lower)) result.flags.junk.push(rel + path.sep);
         const base = e.name.replace(/(\.files|_files)$/i, '');
-        if (base !== e.name && [...names].some(n => n === `${base}.htm`.toLowerCase() || n === `${base}.html`.toLowerCase())) {
+        if (base !== e.name && (names.has(`${base}.htm`.toLowerCase()) || names.has(`${base}.html`.toLowerCase()))) {
           result.units.htmlBundles.push(path.join(relDir, base));
         }
         if ([...ARCHIVE_EXT].some(x => names.has(`${lower}${x}`))) result.units.archivePairs.push(rel);
         if (!result.topItems[top]) result.topItems[top] = { type: 'dir', files: 0, bytes: 0, minYear: 9999, maxYear: 0 };
-        stack.push(full);
+        stack.push({ dir: full, code: insideProject, sensitive: isSensitive });
         continue;
       }
       if (!st.isFile()) continue;
@@ -230,22 +267,29 @@ async function main() {
       t.maxYear = Math.max(t.maxYear, year);
 
       const item = { path: rel, bytes: st.size, mtime: st.mtime.toISOString().slice(0, 10) };
+      const junk = JUNK_NAMES.has(lower) || /^~\$/.test(e.name) || /^~wrl.*\.tmp$/i.test(e.name) || ext === '.tmp';
+      const document = DOC_EXT.has(ext) && !junk;
       if (SYSTEM_KEEP.has(lower)) result.flags.systemKeep.push(item);
-      else if (JUNK_NAMES.has(lower) || /^~\$/.test(e.name) || /^~wrl.*\.tmp$/i.test(e.name) || ext === '.tmp') result.flags.junk.push(rel);
+      else if (junk) result.flags.junk.push(rel);
       else if (st.size === 0) result.flags.emptyFiles.push(rel);
-      if (SENSITIVE_RE.test(e.name)) result.flags.sensitiveName.push(item);
-      if (DOC_EXT.has(ext) && !/^~\$/.test(e.name)) result.flags.documents.push(item);
+      if (isSensitive) result.flags.sensitiveName.push(item);
+      if (document) result.flags.documents.push(item);
       if (st.mtimeMs >= recentCut) result.flags.recent.push(item);
       if (INSTALLER_EXT.has(ext)) result.flags.installers.push(item);
       if (ARCHIVE_EXT.has(ext)) result.flags.archives.push(item);
       if (PERSONAL_MEDIA_EXT.has(ext)) result.flags.personalMedia++;
-      if (st.size > 0) files.push({ full, rel, size: st.size });
+      if (opts.dupes) files.push({
+        full, rel, size: st.size, dev: st.dev, ino: st.ino, ctimeMs: st.ctimeMs,
+        document, code: insideProject, sensitive: isSensitive, media: PERSONAL_MEDIA_EXT.has(ext),
+        archive: ARCHIVE_EXT.has(ext), hardlink: st.nlink > 1, special: !st.size || junk || SYSTEM_KEEP.has(lower),
+      });
     }
   }
 
   if (opts.dupes) {
     const bySize = new Map();
     for (const f of files) {
+      if (!f.size || f.sensitive) continue;
       if (!bySize.has(f.size)) bySize.set(f.size, []);
       bySize.get(f.size).push(f);
     }
@@ -255,14 +299,14 @@ async function main() {
       const byPartial = new Map();
       for (const f of group) {
         try {
-          const k = hashPartial(f.full, size);
+          const k = hashFile(f, true);
           if (!byPartial.has(k)) byPartial.set(k, []);
           byPartial.get(k).push(f);
         } catch (err) {
           result.errors.push({ path: f.rel, error: `雜湊失敗 ${err.code || err.message}` });
         }
       }
-      for (const pg of byPartial.values()) {
+      for (const [partial, pg] of byPartial) {
         if (pg.length < 2) continue;
         if (size > maxHash) {
           result.duplicates.push({ bytes: size, verified: false, note: '超過全檔雜湊上限，只比對大小與頭尾', paths: pg.map(f => f.rel) });
@@ -271,7 +315,7 @@ async function main() {
         const byFull = new Map();
         for (const f of pg) {
           try {
-            const k = await hashFull(f.full);
+            const k = size <= buffer.length ? partial : hashFile(f, false);
             if (!byFull.has(k)) byFull.set(k, []);
             byFull.get(k).push(f);
           } catch (err) {
@@ -286,6 +330,8 @@ async function main() {
     result.duplicates.sort((a, b) => b.bytes * b.paths.length - a.bytes * a.paths.length);
   }
 
+  if (opts.project) result.project = analyzeProject(result, files);
+
   // ---- 文字摘要 ----
   const L = opts.list;
   const out = [];
@@ -296,10 +342,13 @@ async function main() {
   out.push(`主要副檔名：${topExt.map(([k, v]) => `${k} ${v}`).join('、')}`);
   out.push(`修改年份分布：${Object.entries(result.years).sort().map(([y, n]) => `${y}:${n}`).join(' ')}`);
   out.push('\n頂層項目（依大小）：');
-  for (const [name, t] of Object.entries(result.topItems).sort((a, b) => b[1].bytes - a[1].bytes)) {
+  const topItems = Object.entries(result.topItems).sort((a, b) => b[1].bytes - a[1].bytes);
+  for (const [name, t] of topItems.slice(0, L)) {
     const yr = t.files ? `${t.minYear}~${t.maxYear}` : '空';
     out.push(`  ${t.type === 'dir' ? '[夾]' : '[檔]'} ${name} | ${t.files} 檔 | ${fmtBytes(t.bytes)} | ${yr}`);
   }
+  if (topItems.length > L) out.push(`  …另 ${topItems.length - L} 筆`);
+  const sample = paths => paths.slice(0, L).join(' | ') + (paths.length > L ? ` …另 ${paths.length - L} 筆` : '');
   const section = (title, arr, fmt = x => (typeof x === 'string' ? x : `${x.path}（${fmtBytes(x.bytes)}，${x.mtime}）`)) => {
     if (!arr.length) return;
     out.push(`\n${title}：${arr.length} 筆`);
@@ -318,8 +367,17 @@ async function main() {
   section('0 位元組空檔', result.flags.emptyFiles);
   section('系統檔（desktop.ini，隨資料夾移動，不單獨處理）', result.flags.systemKeep);
   if (result.flags.personalMedia) out.push(`\n照片／影片類：${result.flags.personalMedia} 檔（可能是不可取代的個人資料，預設保留）`);
+  if (opts.project) {
+    const { categories, series, summary } = result.project;
+    out.push('\n專案分類建議：' + Object.entries(categories).map(([k, n]) => `${k} ${n} 檔`).join('、'));
+    section('疑似同系列（各版本、格式皆保留）', series, s => sample(s.paths));
+    out.push(`全檔相同 ${summary.verifiedGroups} 組，含保護 ${summary.protectedGroups} 組、待選主本 ${summary.candidateGroups} 組（副本 ${fmtBytes(summary.duplicateBytes)}，隔離不釋放空間）。未驗證 ${summary.unverifiedGroups} 組。`);
+  }
   if (opts.dupes) {
-    section('重複檔群組（SHA-256 全檔相同；需指定保留哪一份）', result.duplicates, d => `${fmtBytes(d.bytes)} × ${d.paths.length}${d.verified ? '' : '（未全檔驗證）'}：${d.paths.join(' | ')}`);
+    section('相同或疑似重複檔（空檔、疑似敏感檔未雜湊）', result.duplicates, d => {
+      const status = !d.verified ? '未全檔驗證' : d.review === 'protected' ? '全檔相同，保護：' + d.reasons.join('、') : '全檔相同，待確認主本';
+      return `${fmtBytes(d.bytes)} × ${d.paths.length}（${status}）：${sample(d.paths)}`;
+    });
   }
   section('連結／junction（未跟隨，不搬）', result.links);
   section('已略過的資料夾', result.excluded);
@@ -327,8 +385,12 @@ async function main() {
   console.log(out.join('\n'));
 
   if (opts.out) {
-    fs.writeFileSync(opts.out, JSON.stringify(result, null, 2));
+    writeReport(result, opts.out, outputStat);
     console.log(`\n完整結果：${path.resolve(opts.out)}`);
+  }
+  if (opts.project && result.errors.length) {
+    console.error('盤點不完整，請排除讀取錯誤後重掃，暫停去重。');
+    process.exitCode = 1;
   }
 }
 
