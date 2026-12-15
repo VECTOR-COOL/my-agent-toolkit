@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連接 WordPress · Codex</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f2f5f8;color:#162438;font:15px/1.55 system-ui,"Noto Sans CJK TC",sans-serif;padding:20px}
+main{width:min(100%,460px);background:white;border:1px solid #dfe5eb;border-radius:22px;padding:30px 32px;box-shadow:0 14px 40px #1835540d,0 2px 5px #18355406}
+header,footer,.field,.notice{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between}
+.brand{display:grid;place-items:center;background:#106b99;color:white;border:2px solid white;outline:2px solid #106b99;width:39px;height:39px;border-radius:50%;font:34px/1 Georgia,serif}
+.badge{color:#116555;background:#e9f7f2;display:flex;gap:6px;align-items:center;font-size:13px;border-radius:20px;padding:5px 11px}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.badge svg{width:15px;height:15px}
+h1{font-size:24px;letter-spacing:-.5px;margin:18px 0 4px}
+p{margin:0;color:#52637a;font-size:14px;overflow-wrap:anywhere}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 7px}
+.field{border:1px solid #c7d0db;border-radius:10px;padding:0 13px;color:#66768a}
+.field:focus-within{border-color:#116ca4;box-shadow:0 0 0 3px #167db31b}
+input,button{font:inherit}
+input{width:100%;min-width:0;height:44px;outline:none;border:none;padding:0;color:#132542;background:transparent}
+input::placeholder{color:#768498;font-size:14px}
+small{display:block;font-size:13px;color:#52637a;margin-top:7px}
+.notice{padding:13px 0 0;margin:16px 0 20px;border-top:1px solid #e4eaf0;font-size:13px;color:#52637a;align-items:flex-start}
+.notice svg{margin-top:2px;width:16px;height:16px}
+button{border-radius:10px;font-weight:600;border:1px solid #ced7e1;padding:10px 20px;cursor:pointer;background:white;color:#283c52}
+button:focus-visible{outline:3px solid #6dbbed;outline-offset:2px}
+button:hover{background:#f4f6f9}
+button:disabled{opacity:.6;cursor:default}
+#submit{flex:1;background:#096a9d;color:white;border-color:transparent}
+#submit:hover{background:#065782}
+#cancel{flex:.48}
+#show{display:grid;place-items:center;padding:10px;margin-right:-10px;color:#53667e;border:none}
+#show[aria-pressed=true]{color:#0671af;background:#e6f3fc}
+#alert{font-size:14px;color:#a02b21;margin:0 0 15px}
+#alert:empty{display:none}
+@media(max-width:490px){body{padding:10px}main{padding:24px 19px}h1{font-size:22px}}
+</style>
+<script src="/connect.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<span class="brand" aria-hidden="true">W</span>
+<span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg>唯讀存取</span>
+</header>
+<h1>連接 WordPress</h1>
+<p id="info" role="status">讓 Codex 搜尋及讀取已發布的文章與頁面。</p>
+<form method="post" hidden>
+<label for="site">網站網址</label>
+<div class="field">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+<input type="url" id="site" autocomplete="url" placeholder="https://example.com" required spellcheck="false">
+</div>
+<label for="username">WordPress 帳號</label>
+<div class="field">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></svg>
+<input id="username" autocomplete="username" placeholder="輸入使用者名稱" required spellcheck="false" autocapitalize="off">
+</div>
+<label for="password">應用程式密碼</label>
+<div class="field">
+<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
+<input type="password" id="password" autocomplete="off" placeholder="可直接貼上含空格的密碼" required aria-describedby="hint" spellcheck="false">
+<button id="show" type="button" aria-label="顯示密碼" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<small id="hint">可在 WordPress「使用者 → 個人資料」建立應用程式密碼。</small>
+<div class="notice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>請確認網址正確。驗證成功後，帳密會以明文儲存在這台電腦的 Codex 個人設定檔。</div>
+<div id="alert" role="alert"></div>
+<footer><button type="button" id="cancel">取消</button><button type="submit" id="submit">連線</button></footer>
+</form>
+<noscript>請啟用 JavaScript 後重新連線。</noscript>
+</main>
+</body>
+</html>

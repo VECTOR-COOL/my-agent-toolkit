@@ -31,8 +31,14 @@ test('Codex stdio exposes read-only tools before setup and uses only the configu
     command: process.execPath, args: ['--import', mock, 'src/codex.mjs', config],
   }));
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(x => x.name).sort(), ['fetch', 'search', 'wordpress_verify_connection']);
-  assert.ok(tools.every(x => x.annotations.readOnlyHint));
+  const reads = tools.filter(x => x.annotations.readOnlyHint);
+  assert.deepEqual(reads.map(x => x.name).sort(), ['fetch', 'search', 'wordpress_verify_connection']);
+  const connect = tools.find(x => x.name === 'wordpress_connect');
+  assert.equal(connect.annotations.readOnlyHint, false);
+  assert.deepEqual(connect.inputSchema.properties, {});
+  const unsupported = await client.callTool({ name: 'wordpress_connect', arguments: {} });
+  assert.equal(unsupported.isError, true);
+  assert.match(unsupported.content[0].text, /不支援授權視窗/);
   const verify = () => client.callTool({ name: 'wordpress_verify_connection', arguments: {} });
   assert.match((await verify()).content[0].text, /尚未設定帳密/);
   writeFileSync(config, JSON.stringify({ site: 'https://example.test/blog', username: 'demo', password: 'abcd efgh' }));
@@ -64,7 +70,7 @@ case "$2" in
   *) exit 1 ;;
 esac
 `, { mode: 0o700 });
-    const install = (...args) => spawnSync('./scripts/install-codex.command', ['--register-only', ...args],
+    const install = (...args) => spawnSync('./scripts/install-codex.command', args.length ? ['--register-only', ...args] : [],
       { encoding: 'utf8', env: { ...process.env, CODEX_HOME: dir, PATH: dir + ':' + process.env.PATH } });
     const read = () => JSON.parse(readFileSync(settings, 'utf8'));
     assert.equal(install().status, 0);
