@@ -14,7 +14,7 @@ const windows = process.platform === 'win32';
 const help = `node scripts/install-codex.mjs [--site https://example.org] [--dry-run] [--force]
   預設在終端機輸入三項資料，驗證成功後註冊 Codex stdio 工具。
   --site              預填 WordPress 網址
-  --register-only     只註冊工具，需指定 --site，不輸入或驗證帳密
+  --register-only     只註冊或更新工具，網址可略過，不輸入或驗證帳密
   --dry-run           檢查 Codex 和安裝位置，不寫入或連線
   --force             重新設定本程式已註冊的連線
   --help              顯示說明`;
@@ -69,8 +69,7 @@ async function install() {
     force: { type: 'boolean' }, 'dry-run': { type: 'boolean' }, 'register-only': { type: 'boolean' },
   } });
   if (values.help) return console.log(help);
-  const site = values.site ? siteUrl(values.site) : undefined;
-  if (values['register-only'] && !site) throw new WordPressError('只註冊時需指定 --site。');
+  const site = values.site === undefined ? undefined : siteUrl(values.site);
   let current;
   try {
     current = JSON.parse(run('codex', ['mcp', 'list', '--json'])).find(entry => entry.name === name);
@@ -81,12 +80,19 @@ async function install() {
     throw new WordPressError('已有其他 wordpress-rest 連接器，未覆寫。');
   }
   if (values['dry-run']) return console.log({ name, site, root, registered: !!current });
-  if (existsSync(settings)) {
-    if (values['register-only']) throw new WordPressError('已有設定，未覆寫。');
-    const existing = JSON.parse(readFileSync(settings, 'utf8'));
-    if (existing.password && !values.force) throw new WordPressError('已有連線資料。如要更換請加 --force。');
+  const existing = existsSync(settings) ? JSON.parse(readFileSync(settings, 'utf8')) : undefined;
+  let config;
+  if (values['register-only']) {
+    // Never associate saved credentials with a new destination during an upgrade.
+    if (!existing || (values.force && Object.keys(existing).every(key => key === 'site'))) {
+      config = { site };
+    } else if (site && site !== existing.site) {
+      throw new WordPressError('已有設定，未變更網址。請使用 --force 互動設定並重新驗證。');
+    }
+  } else {
+    if (existing?.password && !values.force) throw new WordPressError('已有連線資料。如要更換請加 --force。');
+    config = await prompt(site ?? (existing?.site && !existing.password ? siteUrl(existing.site) : undefined));
   }
-  const config = values['register-only'] ? { site } : await prompt(site);
   mkdirSync(root, { recursive: true, mode: 0o700 });
   const runtime = mkdtempSync(join(root, 'runtime-'));
   mkdirSync(join(runtime, 'src'));
@@ -106,9 +112,11 @@ async function install() {
   if (!installed.enabled || installed.transport.args[0] !== entry || installed.transport.args[1] !== settings) {
     throw new WordPressError('Codex 註冊結果不符，未儲存帳密。');
   }
-  const pending = join(runtime, 'connection.tmp');
-  writeFileSync(pending, JSON.stringify(config), { mode: 0o600, flag: 'wx' });
-  renameSync(pending, settings);
+  if (config) {
+    const pending = join(runtime, 'connection.tmp');
+    writeFileSync(pending, JSON.stringify(config), { mode: 0o600, flag: 'wx' });
+    renameSync(pending, settings);
+  }
   console.log(values['register-only'] ? '已註冊工具，尚未驗證 WordPress。' : 'WordPress 驗證成功，已註冊 wordpress-rest。');
   console.log('請在此電腦的 Codex 開啟新對話，要求使用 wordpress-rest 驗證連線。');
 }
