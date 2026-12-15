@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -24,7 +24,7 @@ test('Codex stdio exposes read-only tools before setup and uses only the configu
       return Response.json({ id: 9, name: 'Demo' });
     };
   `);
-  writeFileSync(config, JSON.stringify({ site: 'https://example.test/blog' }));
+  writeFileSync(config, '{}');
   const client = new Client({ name: 'codex-check', version: '1' });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({
@@ -48,3 +48,37 @@ test('Codex installer rejects plaintext command arguments before any setup', t =
   assert.equal(result.status, 1);
   assert.doesNotMatch(result.stderr + result.stdout, /fake-test-input/);
 });
+
+test('Codex registration accepts an optional site and never retargets saved credentials',
+  { skip: process.platform === 'win32' }, t => {
+    const dir = temp(t);
+    const settings = join(dir, 'wordpress-rest', 'connection.json');
+    const registration = join(dir, 'registration');
+    writeFileSync(join(dir, 'npm'), '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+    writeFileSync(join(dir, 'codex'), `#!/bin/sh
+case "$2" in
+  list) echo '[]' ;;
+  add) printf '%s\\n' "$6" "$7" > "$CODEX_HOME/registration" ;;
+  get) { read -r entry; read -r settings; } < "$CODEX_HOME/registration"
+       printf '{"enabled":true,"transport":{"args":["%s","%s"]}}' "$entry" "$settings" ;;
+  *) exit 1 ;;
+esac
+`, { mode: 0o700 });
+    const install = (...args) => spawnSync('./scripts/install-codex.command', ['--register-only', ...args],
+      { encoding: 'utf8', env: { ...process.env, CODEX_HOME: dir, PATH: dir + ':' + process.env.PATH } });
+    const read = () => JSON.parse(readFileSync(settings, 'utf8'));
+    assert.equal(install().status, 0);
+    assert.deepEqual(read(), {});
+    assert.equal(install('--force', '--site', 'https://example.test/blog/wp-json/').status, 0);
+    assert.deepEqual(read(), { site: 'https://example.test/blog' });
+    assert.equal(install('--force').status, 0);
+    assert.deepEqual(read(), {});
+    const saved = { site: 'https://one.test', username: 'demo', password: 'abcd efgh' };
+    writeFileSync(settings, JSON.stringify(saved));
+    assert.equal(install('--force').status, 0);
+    assert.deepEqual(read(), saved);
+    const before = readFileSync(registration, 'utf8');
+    assert.equal(install('--force', '--site', 'https://two.test').status, 1);
+    assert.equal(readFileSync(registration, 'utf8'), before);
+    assert.deepEqual(read(), saved);
+  });
