@@ -4,7 +4,17 @@
 
 ## Codex 直接安裝
 
-在執行 Codex 的電腦上準備 Node.js 22.13 以上、npm 和 Codex CLI，確認終端機可執行 `codex mcp list`。Windows 可開啟 `scripts/install-codex.cmd`，macOS 可開啟 `scripts/install-codex.command`，也可以從本目錄執行一次下列指令。
+### 連線時輸入
+
+本機需安裝 Node.js 22.13 以上、npm 和 Codex CLI。Windows 雙擊 `scripts/install-codex.cmd`，macOS 開啟 `scripts/install-codex.command`，或執行 `node scripts/install-codex.mjs --register-only`。直接開啟啟動檔只會註冊或更新工具並保留現有設定。
+
+開新對話要求「連接 WordPress」，Codex 透過 `wordpress_connect` 發出授權視窗請求。允許開啟後，在同一張表單輸入網站網址、帳號與應用程式密碼（保留空格），按「連線」。成功才儲存，失敗可直接修改。換站時需重新填寫帳密。請勿在對話輸入密碼。
+
+視窗使用 MCP URL elicitation。連接器只在授權期間監聽 `127.0.0.1` 的隨機連接埠，成功、取消或五分鐘後關閉。瀏覽器必須能存取同一台電腦的回送位址。雲端 Codex 和使用者瀏覽器在不同電腦時，無法直接用這個本機視窗。已測試 Linux Codex app-server 的授權請求及 Chromium 模擬站點，原生用戶端顯示方式未驗證。
+
+### 安裝時輸入
+
+在執行 Codex 的電腦上準備 Node.js 22.13 以上、npm 和 Codex CLI，確認終端機可執行 `codex mcp list`。如需在終端機立即設定帳密，從本目錄執行下列指令。
 
 ```sh
 node scripts/install-codex.mjs
@@ -12,7 +22,7 @@ node scripts/install-codex.mjs
 
 依提示輸入 HTTPS 網站網址、WordPress 帳號、應用程式密碼（可含空格，終端機隱藏輸入）。安裝程式向指定網站驗證登入，安裝鎖定的相依套件並透過 `codex mcp add` 註冊 `wordpress-rest`。驗證失敗時不會取代原連線。無需設定 GPT Actions 或部署 Site。
 
-在同一台電腦以同一個 Codex 設定目錄開新對話，輸入「用 wordpress-rest 驗證連線並列出最近五篇文章」。Codex 用 stdio 啟動本機程序，程序直接呼叫 WordPress REST API，不監聽 HTTP 連接埠。可用 `codex mcp get wordpress-rest` 核對設定。註冊只適用該 Codex 環境，不會跨電腦同步。雲端主機還需要網站的網路存取權。
+在同一台電腦以同一個 Codex 設定目錄開新對話，輸入「用 wordpress-rest 驗證連線並列出最近五篇文章」。Codex 用 stdio 啟動本機程序，程序直接呼叫 WordPress REST API。可用 `codex mcp get wordpress-rest` 核對設定。註冊只適用該 Codex 環境，不會跨電腦同步。雲端主機還需要網站的網路存取權。
 
 - 網址由你指定。可在提示時輸入，或傳入 `--site https://example.org/blog` 預填網址。兩種啟動檔都接受相同參數。`--dry-run` 唯讀檢查，`--force` 重新設定此安裝程式建立的連線。
 - `--register-only` 僅註冊或更新工具，保留現有連線。初次註冊可略過網址，或用 `--site` 預填下次互動設定時的網址。`--register-only --force` 可清除尚未填寫帳密的預填網址，已有帳密時仍會保留原設定。
