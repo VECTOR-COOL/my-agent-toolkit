@@ -51,7 +51,7 @@
 |------|------|----------|
 | [`my-agent-plugin-creator`](./my-skills/workflow/my-agent-plugin-creator/SKILL.md) | 依開放標準建立、遷移或驗證可攜 Agent Plugin。 | v1.1.0 |
 | [`my-memory-consolidate`](./my-skills/memory/my-memory-consolidate/SKILL.md) | 排程整理 Mem0：有界掃描、去重合併、升中期、刪除低權重且存放滿 30 天的筆，升長期只列建議。給排程 agent 用，與 my-memory 搭配但不依賴它。 | 未發布 |
-| [`my-clean-windows-storage`](./my-skills/workflow/my-clean-windows-storage/SKILL.md) | 安全掃描、分類並清理 Windows 磁碟可釋放空間（須先授權再刪）。 | v1.1.0 |
+| [`my-clean-windows-storage`](./my-skills/workflow/my-clean-windows-storage/SKILL.md) | 唯讀盤點 Windows 快取與 Docker 新舊磁碟，核對專案及備份，分批授權清理並逐槽實測。 | v1.1.0 |
 
 ## 安裝
 
