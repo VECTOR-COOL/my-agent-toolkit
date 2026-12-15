@@ -11,8 +11,8 @@
       "description": "VECTOR LTD 私人工作流：常駐規則、記憶、審查、PRD、文件與提交等 skills，附 Composio MCP。"
     },
     {
-      "name": "wordpress-connector",
-      "source": "./my-plugins/wordpress-connector",
+      "name": "my-wordpress-connector",
+      "source": "./my-plugins/my-wordpress-connector",
       "description": "直連 WordPress REST API，驗證帳號、搜尋及讀取已發布文章與頁面。"
     },
     {

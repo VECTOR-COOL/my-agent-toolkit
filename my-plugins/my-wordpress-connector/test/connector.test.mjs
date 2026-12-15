@@ -85,7 +85,7 @@ test('failed login cannot fall back to anonymous search or leak upstream errors'
 
 test('stdio launches from the portable MCP manifest and advertises read-only tools', async t => {
   const { default: config } = await import('../adapters/mcp/mcp.json', { with: { type: 'json' } });
-  const { command, args } = config.mcpServers.wordpress;
+  const { command, args } = config.mcpServers['my-wordpress-rest'];
   const client = new Client({ name: 'test', version: '1' });
   const transport = new StdioClientTransport({
     command, args: args.map(arg => arg.replace('${PLUGIN_ROOT}', process.cwd())),
@@ -169,7 +169,7 @@ test('OAuth discovery, login, isolation, Streamable HTTP, rotation and revocatio
   const init = await send('/mcp', rpc('initialize', {
     protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' },
   }), bearer(a.access_token));
-  assert.equal(init.json().result.serverInfo.name, 'wordpress-connector');
+  assert.equal(init.json().result.serverInfo.name, 'my-wordpress-connector');
   for (const [grant, name] of [[a, username], [b, 'second']]) {
     const response = await call(grant.access_token, 'wordpress_verify_connection');
     assert.equal(response.json().result.structuredContent.name, name);

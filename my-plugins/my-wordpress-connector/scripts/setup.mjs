@@ -18,7 +18,7 @@ if (process.argv.includes('--help')) {
   delete spec.components.responses;
 
   // Inline the same validation functions used by the REST client. No file:// fetch required.
-  const instructions = source('../skills/wordpress-connector/SKILL.md').split('## 唯讀操作')[1].trim();
+  const instructions = source('../skills/my-wordpress-connector/SKILL.md').split('## 唯讀操作')[1].trim();
   const html = source('./setup.template.html')
     .replace('/* instructions */', () => JSON.stringify(instructions).replaceAll('<', '\\u003c'))
     .replace('/* credentials */', () => source('../src/credentials.mjs').replace(/^export /gm, ''))

@@ -15,7 +15,7 @@
 
 ## 連接器
 
-[WordPress REST 連接器](./my-plugins/wordpress-connector/README.md) 透過 [OpenAPI 3.1](./my-plugins/wordpress-connector/openapi.json) 直接呼叫 WordPress，無須架設 MCP Server。填入網站網址、帳號和應用程式密碼（可含空格），即可驗證身分、搜尋和讀取已發布的文章與頁面。支援匯入 OpenAPI 的 Agent 可參考安裝說明，MCP 為選配。
+[my-wordpress-connector](./my-plugins/my-wordpress-connector/README.md) 透過 [OpenAPI 3.1](./my-plugins/my-wordpress-connector/openapi.json) 直接呼叫 WordPress，無須架設 MCP Server。填入網站網址、帳號和應用程式密碼（可含空格），即可驗證身分、搜尋和讀取已發布的文章與頁面。支援匯入 OpenAPI 的 Agent 可參考安裝說明，MCP 為選配。
 
 ## 技能目錄
 
@@ -60,7 +60,7 @@
 
 ## 安裝
 
-以下是 my-workflow 的安裝方式。WordPress 請依[獨立連接器說明](./my-plugins/wordpress-connector/README.md)設定。
+以下是 my-workflow 的安裝方式。WordPress 請依[獨立連接器說明](./my-plugins/my-wordpress-connector/README.md)設定。
 
 一份內容（`my-plugins/my-workflow`），各平台只多一份定義檔指到它。**規則不靠本機腳本**，網頁與雲端版也能用：入口 skill 自帶全域規則，有 hook 的平台開對話注入，沒有 hook 的平台載入 skill 時自己讀。
 

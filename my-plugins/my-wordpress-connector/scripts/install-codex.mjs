@@ -1,15 +1,28 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 import { parseArgs } from 'node:util';
 import { wordpress, WordPressError, siteUrl } from '../src/wordpress.mjs';
 
-const name = 'wordpress-rest';
-const root = resolve(process.env.CODEX_HOME || join(homedir(), '.codex'), name);
-const settings = join(root, 'connection.json');
+const name = 'my-wordpress-rest';
+const legacyName = 'wordpress-rest';
+const home = resolve(process.env.CODEX_HOME || join(homedir(), '.codex'));
+const root = join(home, name);
+const legacySettings = join(home, legacyName, 'connection.json');
+
+// Match only registrations created by this installer, not unrelated servers
+// that happen to use the same name.
+function ownsRegistration(entry, directory, settings) {
+  const transport = entry?.transport;
+  if (transport?.type !== 'stdio' || transport.args?.length !== 2 ||
+      transport.args[1] !== settings || typeof transport.args[0] !== 'string') return false;
+  const runtime = dirname(dirname(transport.args[0]));
+  return dirname(runtime) === directory && /^runtime-[a-zA-Z0-9]{6}$/.test(basename(runtime)) &&
+    transport.args[0] === join(runtime, 'src', 'codex.mjs');
+}
 const windows = process.platform === 'win32';
 const help = `node scripts/install-codex.mjs [--site https://example.org] [--dry-run] [--force]
   預設在終端機輸入三項資料，驗證成功後註冊 Codex stdio 工具。
@@ -70,14 +83,20 @@ async function install() {
   } });
   if (values.help) return console.log(help);
   const site = values.site === undefined ? undefined : siteUrl(values.site);
-  let current;
+  let entries;
   try {
-    current = JSON.parse(run('codex', ['mcp', 'list', '--json'])).find(entry => entry.name === name);
+    entries = JSON.parse(run('codex', ['mcp', 'list', '--json']));
   } catch {
     throw new WordPressError('無法讀取 codex mcp list，請確認已安裝 Codex CLI 並可在終端機執行。');
   }
-  if (current && (current.transport?.type !== 'stdio' || current.transport.args?.[1] !== settings)) {
-    throw new WordPressError('已有其他 wordpress-rest 連接器，未覆寫。');
+  const current = entries.find(entry => entry.name === name);
+  const legacy = entries.find(entry => entry.name === legacyName);
+  const migrating = ownsRegistration(legacy, join(home, legacyName), legacySettings);
+  // Keep a single credentials file across upgrades. Fresh installs use the new directory.
+  const settings = ownsRegistration(current, root, legacySettings) || (!current && migrating)
+    ? legacySettings : join(root, 'connection.json');
+  if (current && !ownsRegistration(current, root, settings)) {
+    throw new WordPressError('已有其他 my-wordpress-rest 連接器，未覆寫。');
   }
   if (values['dry-run']) return console.log({ name, site, root, registered: !!current });
   const existing = existsSync(settings) ? JSON.parse(readFileSync(settings, 'utf8')) : undefined;
@@ -118,10 +137,16 @@ async function install() {
     writeFileSync(pending, JSON.stringify(config), { mode: 0o600, flag: 'wx' });
     renameSync(pending, settings);
   }
-  console.log(values['register-only'] ? '已註冊工具，尚未驗證 WordPress。' : 'WordPress 驗證成功，已註冊 wordpress-rest。');
+  if (migrating && settings === legacySettings) {
+    const previous = JSON.parse(run('codex', ['mcp', 'get', legacyName, '--json']));
+    if (ownsRegistration(previous, join(home, legacyName), legacySettings)) {
+      run('codex', ['mcp', 'remove', legacyName]);
+    }
+  }
+  console.log(values['register-only'] ? '已註冊工具，尚未驗證 WordPress。' : 'WordPress 驗證成功，已註冊 my-wordpress-rest。');
   console.log(values['register-only'] && !existing?.password
     ? '請在此電腦的 Codex 開啟新對話，要求「連接 WordPress」，依授權視窗提示輸入。'
-    : '請在此電腦的 Codex 開啟新對話，要求使用 wordpress-rest 驗證連線。');
+    : '請在此電腦的 Codex 開啟新對話，要求使用 my-wordpress-rest 驗證連線。');
 }
 
 install().catch(error => {
