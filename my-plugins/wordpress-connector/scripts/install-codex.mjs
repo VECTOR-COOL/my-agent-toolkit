@@ -97,6 +97,7 @@ async function install() {
   const runtime = mkdtempSync(join(root, 'runtime-'));
   mkdirSync(join(runtime, 'src'));
   for (const file of ['package.json', 'package-lock.json', 'src/codex.mjs',
+    'src/connect.mjs', 'src/connect.html', 'src/connect.js',
     'src/credentials.mjs', 'src/wordpress.mjs', 'src/tools.mjs']) {
     copyFileSync(new URL('../' + file, import.meta.url), join(runtime, file));
   }
@@ -118,7 +119,9 @@ async function install() {
     renameSync(pending, settings);
   }
   console.log(values['register-only'] ? '已註冊工具，尚未驗證 WordPress。' : 'WordPress 驗證成功，已註冊 wordpress-rest。');
-  console.log('請在此電腦的 Codex 開啟新對話，要求使用 wordpress-rest 驗證連線。');
+  console.log(values['register-only'] && !existing?.password
+    ? '請在此電腦的 Codex 開啟新對話，要求「連接 WordPress」，依授權視窗提示輸入。'
+    : '請在此電腦的 Codex 開啟新對話，要求使用 wordpress-rest 驗證連線。');
 }
 
 install().catch(error => {
