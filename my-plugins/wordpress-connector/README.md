@@ -2,7 +2,25 @@
 
 透過 [OpenAPI 3.1](openapi.json) 直接呼叫 WordPress REST API。可驗證身分、搜尋和讀取已發布的文章與頁面。使用 OpenAPI 只需要現有的 WordPress HTTPS 網站與相容用戶端，無須架設 MCP Server、安裝 WordPress 外掛或執行 Node.js。
 
-## 快速設定
+## Codex 直接安裝
+
+在執行 Codex 的電腦上準備 Node.js 22.13 以上、npm 和 Codex CLI，確認終端機可執行 `codex mcp list`。Windows 可開啟 `scripts/install-codex.cmd`，macOS 可開啟 `scripts/install-codex.command`，也可以從本目錄執行一次下列指令。
+
+```sh
+node scripts/install-codex.mjs
+```
+
+依提示輸入 HTTPS 網站網址、WordPress 帳號、應用程式密碼（可含空格，終端機隱藏輸入）。安裝程式向指定網站驗證登入，安裝鎖定的相依套件並透過 `codex mcp add` 註冊 `wordpress-rest`。驗證失敗時不會取代原連線。無需設定 GPT Actions 或部署 Site。
+
+在同一台電腦以同一個 Codex 設定目錄開新對話，輸入「用 wordpress-rest 驗證連線並列出最近五篇文章」。Codex 用 stdio 啟動本機程序，程序直接呼叫 WordPress REST API，不監聽 HTTP 連接埠。可用 `codex mcp get wordpress-rest` 核對設定。註冊只適用該 Codex 環境，不會跨電腦同步。雲端主機還需要網站的網路存取權。
+
+- `--site https://example.org` 預填網址，`--dry-run` 唯讀檢查，`--force` 重新設定此安裝程式建立的連線。
+- `--register-only --site https://example.org` 僅註冊工具，不儲存帳密或測試網站。之後正常執行安裝程式即可完成設定。
+- 設定檔在 `$CODEX_HOME/wordpress-rest/connection.json`，預設為使用者家目錄的 `.codex/wordpress-rest/connection.json`。帳密以明文保存在本機，Unix 檔案權限為 0600，Windows 使用個人資料夾的存取權。只在可信任的個人環境使用，勿分享設定目錄，勿將其放進版本庫。
+- 移除時先在 WordPress 撤銷專用密碼，執行 `codex mcp remove wordpress-rest`，再移除個人設定目錄中的 `wordpress-rest` 資料夾。
+- 已以 Linux Codex CLI、模擬站點驗證。Windows、macOS、桌面版和真實站點未驗證。
+
+## OpenAPI 快速設定
 
 1. 在 WordPress 後台「使用者 → 個人資料 → 應用程式密碼」為這個連接器建立專用密碼。建議使用最低權限的專用帳號，每個用戶端各建一組。
 2. 解壓 REST 安裝包，在自己的瀏覽器開啟 `wordpress-setup.html`。輸入下列三個欄位。設定頁離線運算，沒有連線測試或帳密儲存功能。
