@@ -151,3 +151,19 @@ test('不同專案目錄、歷史資料及有相同內容的跨格式檔全數�
     assert.ok(duplicates.some(g => g.reasons.includes(reason)));
   }
 });
+
+test('盤點輸出內容輪廓與整理方法建議', t => {
+  const { file, scan } = fixture(t);
+  for (let i = 0; i < 25; i++) file(`IMG_${i}.jpg`, 'p' + i);
+  file('深/一/二/三/四.txt', 'deep');
+  file('app/package.json', '{}');
+  const { profile, advice, stdout } = scan();
+  assert.equal(profile.rootFiles, 25);
+  assert.equal(profile.kinds.media, 25);
+  assert.equal(profile.kinds.code, 1);
+  assert.equal(profile.deepFiles, 1);
+  assert.equal(profile.topDirs, 2);
+  assert.equal(advice.suggestions[0].method, 'date-archive');
+  assert.ok(advice.suggestions.some(s => s.method === 'inbox-triage'));
+  assert.match(stdout, /建議整理方法/);
+});

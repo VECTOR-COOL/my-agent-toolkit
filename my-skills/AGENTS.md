@@ -35,7 +35,7 @@ my-skills/<分類>/<skill 名>/
 | `frontend/` | 前端 | `frontend-development`、`frontend-wordpress-headless-project`、`headpress-frontend-dev` |
 | `lovable/` | Lovable 平台專屬 | `lovable-legacy-to-ssr-migration` |
 | `memory/` | 記憶維運（給排程 agent 用） | `my-memory-consolidate` |
-| `workflow/` | 通用工作流工具 | `my-agent-plugin-creator`、[`my-clean-windows-storage`](workflow/my-clean-windows-storage/SKILL.md)（Windows 快取與 Docker 磁碟清理）、[`my-folder-organize`](workflow/my-folder-organize/SKILL.md)（本機與專案目錄分類、版本辨識、批次去重、隔離與還原） |
+| `workflow/` | 通用工作流工具 | `my-agent-plugin-creator`、[`my-clean-windows-storage`](workflow/my-clean-windows-storage/SKILL.md)（Windows 快取與 Docker 磁碟清理）、[`my-folder-organize`](workflow/my-folder-organize/SKILL.md)（整理方法建議、依日期歸檔、專案分類、版本辨識、批次去重、隔離與還原） |
 
 新分類只在現有分類都不合適時才建，名稱用小寫英文。
 

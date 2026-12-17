@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// 唯讀盤點目錄：統計、年份分布、風險旗標、成組單位、重複檔（大小 → 頭尾雜湊 → 全檔 SHA-256）。
+// 唯讀盤點目錄：統計、年份分布、內容輪廓與整理方法建議、風險旗標、成組單位、重複檔（大小 → 頭尾雜湊 → 全檔 SHA-256）。
 // 只讀檔案屬性與雜湊，不輸出任何檔案內容。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { checkPath, isProjectMarker } from './paths.mjs';
 import { analyzeProject } from './project-analysis.mjs';
+import { adviseMethods } from './method-advisor.mjs';
 
 const HELP = `用法：node scan.mjs <目錄> [選項]
 
@@ -203,6 +204,7 @@ async function main() {
   const cw = cloudWarning(root);
   if (cw) result.warnings.push(`${cw}：先暫停同步，並確認檔案已下載到本機（非僅雲端佔位檔），再搬移`);
 
+  const shape = { rootFiles: 0, maxDepth: 0, deepFiles: 0, longPaths: 0, kinds: { code: 0, media: 0, document: 0, installer: 0, archive: 0, other: 0 } };
   const files = [];
   const stack = [{ dir: root, code: false, sensitive: SENSITIVE_RE.test(path.basename(root)) }];
   while (stack.length) {
@@ -266,6 +268,15 @@ async function main() {
       t.minYear = Math.min(t.minYear, year);
       t.maxYear = Math.max(t.maxYear, year);
 
+      const depth = rel.split(path.sep).length;
+      if (depth === 1) shape.rootFiles++;
+      shape.maxDepth = Math.max(shape.maxDepth, depth);
+      if (depth > 4) shape.deepFiles++;
+      if (full.length > 200) shape.longPaths++;
+      const kind = insideProject ? 'code' : PERSONAL_MEDIA_EXT.has(ext) ? 'media' : DOC_EXT.has(ext) ? 'document'
+        : INSTALLER_EXT.has(ext) ? 'installer' : ARCHIVE_EXT.has(ext) ? 'archive' : 'other';
+      shape.kinds[kind]++;
+
       const item = { path: rel, bytes: st.size, mtime: st.mtime.toISOString().slice(0, 10) };
       const junk = JUNK_NAMES.has(lower) || /^~\$/.test(e.name) || /^~wrl.*\.tmp$/i.test(e.name) || ext === '.tmp';
       const document = DOC_EXT.has(ext) && !junk;
@@ -285,6 +296,13 @@ async function main() {
       });
     }
   }
+
+  const topNames = Object.entries(result.topItems).filter(([, t]) => t.type === 'dir').map(([n]) => n);
+  result.profile = {
+    ...shape, files: result.totals.files, topDirs: topNames.length, topNames, rootName: path.basename(root),
+    projectRootIsSelf: result.units.projectRoots.includes('.'),
+  };
+  result.advice = adviseMethods(result.profile);
 
   if (opts.dupes) {
     const bySize = new Map();
@@ -341,6 +359,11 @@ async function main() {
   const topExt = Object.entries(result.extCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
   out.push(`主要副檔名：${topExt.map(([k, v]) => `${k} ${v}`).join('、')}`);
   out.push(`修改年份分布：${Object.entries(result.years).sort().map(([y, n]) => `${y}:${n}`).join(' ')}`);
+  const k = result.profile.kinds;
+  out.push(`內容輪廓：根目錄散檔 ${result.profile.rootFiles}、頂層資料夾 ${result.profile.topDirs}、最深 ${result.profile.maxDepth} 層｜程式 ${k.code}、照片影片 ${k.media}、文件 ${k.document}、安裝檔 ${k.installer}、壓縮檔 ${k.archive}、其他 ${k.other}`);
+  out.push('建議整理方法（依序參考，由使用者決定）：');
+  for (const s of result.advice.suggestions) out.push(`  - ${s.method}｜${s.label}｜依據：${s.why}`);
+  for (const n of result.advice.notes) out.push(`  ⚠ ${n}`);
   out.push('\n頂層項目（依大小）：');
   const topItems = Object.entries(result.topItems).sort((a, b) => b[1].bytes - a[1].bytes);
   for (const [name, t] of topItems.slice(0, L)) {
