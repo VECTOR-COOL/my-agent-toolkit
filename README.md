@@ -56,7 +56,7 @@
 | [`my-agent-plugin-creator`](./my-skills/workflow/my-agent-plugin-creator/SKILL.md) | 依開放標準建立、遷移或驗證可攜 Agent Plugin。 | v1.1.0 |
 | [`my-memory-consolidate`](./my-skills/memory/my-memory-consolidate/SKILL.md) | 排程整理 Mem0：有界掃描、去重合併、升中期、刪除低權重且存放滿 30 天的筆，升長期只列建議。給排程 agent 用，與 my-memory 搭配但不依賴它。 | 未發布 |
 | [`my-clean-windows-storage`](./my-skills/workflow/my-clean-windows-storage/SKILL.md) | 唯讀盤點 Windows 快取與 Docker 新舊磁碟，核對專案及備份，分批授權清理並逐槽實測。 | v1.1.0 |
-| [`my-folder-organize`](./my-skills/workflow/my-folder-organize/SKILL.md) | 唯讀盤點指定本機目錄並依 ROT／PARA／隔離期垃圾桶規則安全歸檔，支援預演、SHA-256 去重與移動紀錄還原，絕不實際刪除。 | v1.22.7 |
+| [`my-folder-organize`](./my-skills/workflow/my-folder-organize/SKILL.md) | 唯讀盤點本機目錄並依內容建議整理方法（PARA、Johnny.Decimal、依案別、依日期、收件匣分流），照片可依 EXIF／檔名日期歸檔。辨識多版本，支援 SHA-256 批次去重、預演、隔離、紀錄還原與維護索引。 | v1.22.7 |
 
 ## 安裝
 
