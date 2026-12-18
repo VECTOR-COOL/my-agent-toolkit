@@ -29,11 +29,13 @@
 - Duet 依判斷原則審過：能代決的直接回覆；要使用者決定的，由 Duet 做成選擇卡問她（`global.md`「要 Ann 同意或回答一律給選擇卡」）。她按同意，Duet 把她的選擇傳回 session 直接執行，不再文字追問。
 - 沒有 `send_message` 工具時才照常在對話裡問。
 
-## 做完收工：回報主 session 封存
+## 做完收工：誰開的誰關，不留待命
 
-- Code session 把主線分配的任務**全做完、全推送完**，就 `send_message` 回報開它的主 session，由主 session 封存（`archive_session`）。session 自己的工具通常沒有封存功能，**不要嘗試自關**。
-- 主 session 關不了（例如沒有 `archive_session` 工具），就回報 Claude Duet 的「claude-開發工作流程」頻道，由 Duet 關。
-- **不算做完、不關**：還有待使用者決定的事，或有未推送、未提交的改動。
+- **自己開的 session 自己關**（2026-12-18 Ann）：主 session 或 Duet 用 `create_session` 開的 session，任務做完就 `archive_session` 關掉；收到它的完成回報當下就關，不等使用者開口、不留著待命。它改的東西已經在分支或 PR 上，關掉不影響後續。
+- Code session 把分配的任務**全做完、全推送完**，就 `send_message` 回報開它的那一方。自己不呼叫 `archive_session` 關自己：那會在回覆送出前砍掉容器，回報就傳不出去。
+- 開它的那一方關不了（沒有 `archive_session` 工具、已結束），就回報 Duet「claude-開發工作流程」頻道，由 Duet 關。
+- 主 session 自己也做完、只剩必須等使用者的事時，明說一次「沒有待辦了，可以關」請使用者關，不反覆問。
+- **不算做完、不關**：還有待使用者決定的事、未推送或未提交的改動、背景還在跑的工作（測試、建置、演練）。
 
 ## 工作階段結束：在該專案 Duet 頻道發彙整
 
@@ -68,3 +70,4 @@ Ann 原話：「我需要產圖的時候，請提示我使用本地端 session�
 - **session 自跑**：開 PR 前跑 lint 與相關測試；收尾跑全部測試（`rules/wrap-up.md`）。附指令與輸出重點。
 - **AI 審查**：另開一個雲端 session 審這個分支（`my-review`、`my-cloud-agent`），審查 session 不改檔。沒過就把具體缺失退回**原 session** 修，修完重審；同一項最多退 2 次，仍不過停下通知 Duet。
 - 測試與審查都過，才由 session 合併回 `develop` 並刪工作分支（`rules/git.md`）；遠端分支刪不掉（403）就照 `rules/git.md`「合併後刪遠端分支」改用 Composio 刪；`main` 由 Ann 決定。
+- **發版這一輪的交接**（2026-12-18 Ann）：做事的 session 開草稿 PR、描述附檢查紀錄（還有檢查在跑就在開頭寫「先別合併」）→ 審查 session 只讀不改，在**合併後的內容**上跑整合測試 → 全過就自己合進 `develop`，不回頭問 → 合 `main`、打 tag、發版等 Ann 原話，由跑整合測試的那個 session 接著做，做事的主 session 這時就可以關（見「做完收工」）。

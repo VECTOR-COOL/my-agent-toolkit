@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-14` · 版本：`v1.22.7` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-18` · 版本：`v1.22.7` · 分支：`claude/session-lifecycle-rules` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- 未發版（分支 `claude/session-lifecycle-rules`，2026-12-18 Ann 原話：「自己開的 session 做完任務之後自己關閉」「順便整理一下規則」）：`claude-cloud.md`「做完收工」改成**誰開的誰關**——自己 `create_session` 開的，收到完成回報當下就 `archive_session`，不等使用者、不留待命；Code session 不自關（會在回覆送出前砍掉容器）；主 session 做完只剩等使用者的事時，明說一次請使用者關；不算做完再加一項「背景還在跑的工作」。同節「雲端檢查」補發版這一輪的交接鏈（做事 session 開草稿 PR → 審查 session 在合併後內容上跑整合測試 → 全過自己合 `develop` → 合 `main`／tag／發版等 Ann，由跑整合測試的 session 接手）。整理對齊三處舊條文：`my-subagent`、`my-cloud-agent` 的 SKILL 與 `references/claude.md` 原本寫「封存要使用者確認」，改成自己開的做完就關、別人開的才要她同意。
 - `1.22.7`（2026-12-14，已發版；Ann 按卡採用週報兩方案）：`progress.md` 結束回報加收尾白名單（例行雜事直接做、列代決，待決定只放 `planning.md` 停下條件那類事）；`AGENTS.md` 改規則前先查重併入舊條；`git.md` my-workflow 改動合 `develop` 後不主動問發版，改週一週報問一次。
 - `1.22.6`（2026-12-14，已發版）：`my-memory` 先查 core——core 就是 `tier=long` 長期索引（不另加鍵），filters 搜尋先加 `{metadata: {tier: long}}`，都 < 0.5 才拿掉再搜全部（每題最多兩次）。對話中加「命中加權」：短中期筆真的用進回答才 `weight +1`，同一對話每筆最多一次，送完整 metadata（實測更新會整包覆蓋）；`my-memory-consolidate` 認得命中加權到 3 的單筆，列升長期建議。同日資料面：Notion Agent 記憶庫新增 10 列固定規則、修 10 列舊隔離鍵；Mem0 全域長期索引 31 筆。另加「主動記錄習慣」：Ann 自己講出的工作習慣與偏好不必說記住，主動記進全域短期（`infer=false`、一行告知，私事不記）；`my-memory-consolidate` 遺忘改看閒置（`updated_at`）：短中期閒置滿 30 天降一級，權重 ≤ 1 再閒置 30 天先寫可還原紀錄再刪，`tier=long` 不降不忘。同日清掉全域 48 筆 10 月狀態快照（已備份）。
 - `1.22.5`（2026-12-14，已發版）：`my-memory` filters 搜尋（全域與合併 `OR`）預設帶 `rerank: true`、`threshold: 0.5`；實測 `threshold` 擋不掉重排後的低分結果，改成看 `score`：都 < 0.5 算沒命中，直接轉 Notion，不降門檻重搜；`keyword_search` 中文無效，不當退路。一般搜尋（`mem0_search`）維持不 rerank。

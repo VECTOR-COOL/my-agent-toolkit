@@ -13,7 +13,7 @@
 | 查狀態 | `get_session` | 看 `status_bucket`；`status` 只會顯示 idle，分不出成敗 |
 | 看它做了什麼 | `list_events` | 只取對話與結果，避免雜訊 |
 | 停下來 | `interrupt_session` | 偏離方向時先停，再用 `send_message` 修正 |
-| 結束 | `archive_session` | 只在使用者確認做完後才封存 |
+| 結束 | `archive_session` | 自己開的 session 做完就關，不等使用者；別人的要她同意 |
 | 找 session、環境 | `list_sessions`（`mine: true`）、`list_environments` | 環境 id 只能用查到的，不要自己編 |
 | 稍後回來檢查 | `send_later` | 排一次自我提醒，取代輪詢 |
 
