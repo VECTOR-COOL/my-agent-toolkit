@@ -7,7 +7,7 @@
 ## 目前狀態
 
 - **工作流定案：主 session 調配子 session**（2026-12-19，Ann 口述，分支 `claude/workflow-main-session`）：`rules/dual-session.md` 改寫成這個模型，新增 `rules/preferences.md`。
-  - Ann **只對一個主 session**（本機，一條主分支）；子 session 由它調配，做完就關，不留一堆沒關的。
+  - Ann **只對一個主 session**（本機，一條主分支）；子 session 由它調配，做完回報後**由主 session 關掉**（子 session 不自己 `archive_session`，那會砍掉容器、回報丟失；和 PR #18 的「做完收工」一致），不留一堆沒關的。
   - 一條主分支為主，分工用子分支 `claude/<topic>-<子題>`（不能用 `/`，git 會撞到同名目錄）。
   - **積極並行**派給不同雲端子 session；同一任務只派一個、同一分支一次只在一邊改。
   - 子 session **自審自核 → 開 PR → 關閉 → 通知主 session**；主 session 依驗收清單驗收並合併。

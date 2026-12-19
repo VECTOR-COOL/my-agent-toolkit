@@ -7,7 +7,7 @@
 **Ann 只對一個主 session。** 其他 session 都由主 session 調配，她不必自己切來切去；session 一多會分散她的注意力，這套規則就是把注意力收回到一個地方。
 
 - 主 session 在**本機**，開、派、調配、驗收都由它決定。子 session 的回報只是回報。
-- **子 session 做完就關閉**：完成任務 → 通知主 session → 關掉。**不要留著一堆沒關的 session。**
+- **子 session 做完就關掉，但不是它自己關**：完成任務 → `send_message` 回報主 session → **由主 session 呼叫 `archive_session` 關掉**。子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了（`rules/claude-cloud.md`「做完收工」）。**不要留著一堆沒關的 session。**
 - **積極並行**：不相依的工作切開，同時派給不同的雲端子 session，不要一件一件排隊。
 - 子 session 有要問的回報給主 session，**只有主 session 問 Ann**。
 - 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機。
