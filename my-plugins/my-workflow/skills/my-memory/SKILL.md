@@ -52,6 +52,15 @@ graph TD
 
 **時機**：使用者要求回想，或這一步依賴對話外的舊偏好、決策；自己答得了不讀，不每則訊息搜。新對話要不要先讀，照當前客戶端那一份。
 
+**哪類問題去哪找**（記憶一律從 Mem0 開始，永久層命中再到 Notion 讀完整值）：
+
+| 問題 | 去哪 |
+|------|------|
+| Ann 或公司自己的固定資訊、偏好、原則（公司地址、統編、慣用做法） | Mem0 先查永久層（`tier=long`），命中到 Notion Agent 記憶庫讀完整值 |
+| 先前的決定、最近進行中的事、剛說過的習慣 | Mem0 短期與中期 |
+| 客戶、廠商、他人的聯絡資料（email、電話、職稱）與公司往來資料 | **不走記憶**，查 Notion「企業通訊錄」「公司資料庫」（`rules/tools.md`） |
+| 專案進度、任務狀態 | 不走記憶，看進度檔與 Linear（`rules/progress.md`） |
+
 **方法**：
 
 1. Mem0 語意搜，參數照 [backends.md](references/backends.md)：一般用 `mem0_search`（帶上表身份）；全域用 `mem0_search_global`（filters `app_id=global`）；兩者都要就用 `OR` 合成一次；filters 搜尋帶 `rerank: true`，先只查 core（`tier=long`），重排後 `score` 都 < 0.5 才拿掉 `tier` 條件再查一次，仍都 < 0.5 算沒命中，跳到第 4 步。Composio 用別名選帳。最多兩次，不為整理再搜或逐筆補讀。

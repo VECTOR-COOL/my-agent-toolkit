@@ -2,7 +2,7 @@
 # rules 的 file 相對於 plugin 根目錄，碰到 when 才讀；讀不到 rules/ 時以 global.md 為準。記憶規則在 skills/my-memory/rules/；整理是排程用的獨立 skill my-memory-consolidate（my-skills/memory/），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞。
 
-version: 1.23.0
+version: 1.24.0
 
 skills:
   - name: my-workflow
@@ -96,8 +96,12 @@ rules:
     keywords: [.mjs, scripts/tmp, JSONC, 清理暫存]
   - name: dual-session
     file: rules/dual-session.md
-    when: 僅 Claude Code（有 mcp__ccd_session__start_session 工具才讀，其他平台略過）：主對話開本機與雲端 session 分工開發、派發、等完成訊號、驗收
-    keywords: [雙 session, 本機 session, 本機＋雲端, 開 session, 雙環境]
+    when: 僅 Claude Code（有 mcp__ccd_session__start_session 工具才讀，其他平台略過）：主 session 開子 session 分工開發、並行派發、挑模型、等完成訊號、驗收與合併；跨 repo 跨專案的 session 傳話；每個版本一個目錄與 checklist
+    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 挑模型, 跨 repo, checklist]
+  - name: preferences
+    file: rules/preferences.md
+    when: 要照使用者的喜好做事、整理或回想她的習慣與偏好、她的做法偏離自己定下的規則時
+    keywords: [喜好, 習慣, 偏好, 督促, 提醒, ADHD, 白話, 提示卡]
   - name: schedule-task
     file: rules/schedule-task.md
     when: 使用者說「列入排程任務」「加入排程任務」或同義說法：在目標 repo 寫計畫、在 Notion 排程任務資料庫建一列待執行，交給 Claude 雲端排程自動接手
@@ -109,4 +113,4 @@ rules:
   - name: tools
     file: rules/tools.md
     when: 使用外部服務、App 或 MCP，或工具沒接上、要授權、連線失敗
-    keywords: [Composio, 授權連結, 重新登入, Notion, Linear]
+    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料]
