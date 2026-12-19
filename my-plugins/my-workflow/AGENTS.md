@@ -57,6 +57,7 @@ Claude Code plugin **無法提供 rules**（plugin 內 `CLAUDE.md` 不載入）�
 - 版本標籤以 `pack.yaml` 為準。`.claude-plugin/plugin.json`、`plugin.json` **不寫 `version`**（會凍結自動更新）；各 `SKILL.md` 不手寫 `version`。
 - 常駐規則寫成事實陳述（官方建議注入內容不用命令式）；改規則只改對應檔。新增或修改規則前先查 `global.md`、`rules/`、各 skill 有沒有同義條文，有就併進舊條文，不新增重複條；條文越少越好（2026-12-14 Ann：「不要寫太多密密麻麻的規則，重複的併在同一條」）。
 - skill 之間用相對連結；`rules/`、`references/` 在 plugin 根，從 `skills/<name>/` 用 `../../`。
+- 改入口 skill、`global.md`、注入或載入方式、或任何 Codex 相關 skill 時，**一併檢查並更新兩份客戶端全域檔**（Ann 電腦上，不在 repo）：Claude Code `~/.claude/CLAUDE.md`、Codex `~/.codex/AGENTS.md`。兩份只放保底重點並指向本 plugin，不複製規則；內容與本 plugin 對不上才改。換機器或路徑不在時，說明沒更新哪份。
 - 金鑰、token、`.env` 不進 repo。MCP 優先 OAuth；必須用金鑰時走 `userConfig`（`sensitive: true`）或使用者端設定。
 - 腳本用 `.mjs`，要有 `--help`、非零失敗碼，預設不覆寫既有檔。
 - 不帶入 WIP、`.playwright-mcp`、意外的 `*.min.js`。路徑大小寫與實際一致。

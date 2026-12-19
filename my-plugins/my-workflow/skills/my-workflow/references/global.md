@@ -21,6 +21,7 @@
 - 功能變更要有自動化測試並同步規格，未經驗證不算完成。
 - **分層停下**（細節 `rules/planning.md`「判斷原則」）：
   - 計畫階段問 Ann：需求模糊、缺資料、範圍、對外行為或畫面、花錢的選擇；一次問完，「待決定」清空才開工。需求不清或不符專案慣例就回計畫階段問，不自行假設。
+  - 大改動的新需求先 PRD（`my-create-prd`）、對談補齊缺口，再依 PRD 由較強模型擬含 checklist 的執行計畫；Ann 說明想法時不實作，依語意判斷何時動手（`rules/planning.md`「新需求」）。
   - 執行中自己決定：實作細節、命名、範圍內重構、測試修正、照慣例選工具；直接做，一行加理由記在 commit 或 PR。
   - 一定等 Ann：合併 `main`、發版、部署、對外發送、不可逆刪資料、超出範圍；證據矛盾、要本人授權時也停。
   - 沒說發版就同一版：Ann 沒明說「發版」「release」前，新工作都累積在目前開發中的同一版，不自行升版號、不開新 release 分支、不打 tag（2026-12-14）。
@@ -40,7 +41,7 @@
 
 ## 載入其他規則與 skill
 
-- 碰到情境才讀對應規則：`work-stages`（工作階段與分工）、`planning`（計畫與平行派工）、`progress`（進度檔與交接：開工、停下、換手、平行派工前讀）、`claude-cloud`（僅有 `mcp__hearthbot__` 或 claude-code-remote 工具時讀）、`git`、`code-review`、`wrap-up`（收尾）、`files-and-scripts`（腳本／臨時檔／設定檔）、`install`（安裝套件或第三方 skill）、`tools`（外部服務或 MCP）；都在 `rules/<名>.md`。
+- 碰到情境才讀對應規則：`work-stages`（工作階段與分工）、`planning`（計畫與平行派工）、`docs-layout`（PRD、計畫、規格、SOP 等文件放哪個目錄）、`progress`（進度檔與交接：開工、停下、換手、平行派工前讀）、`claude-cloud`（僅有 `mcp__hearthbot__` 或 claude-code-remote 工具時讀）、`git`、`code-review`、`wrap-up`（收尾）、`files-and-scripts`（腳本／臨時檔／設定檔）、`install`（安裝套件或第三方 skill）、`tools`（外部服務或 MCP）；都在 `rules/<名>.md`。
 - 使用者說「下一版」「先記下來」「記到下一版」「整理需求」「之後再做」或同義說法：讀 `rules/work-stages.md`，只記進該專案 Linear 的「下一版需求收集」議題，不改程式、不打斷現行計畫。
 - 使用者說「列入排程任務」「加入排程任務」或同義說法：讀 `rules/schedule-task.md`，在目標 repo 寫計畫、在 Notion「排程任務」資料庫建一列待執行，交給雲端排程自動接手；不動手做任務本身。
 - skill 由入口 `my-workflow` 依索引載入，只載 `when` 或 `keywords` 對上的那一個。介面任務才載 `my-ui-ux`，有 `DESIGN.md` 就沿用。

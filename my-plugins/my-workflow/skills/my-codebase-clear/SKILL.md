@@ -40,7 +40,7 @@ graph TD
 | 保護 | 說明 |
 |------|------|
 | 入口檔 | `AGENTS.md`、`README.md`、`CLAUDE.md` |
-| `docs/` 整個目錄 | 含 `NOTE.md`、`specs/`、`adr/`、`plans/`、`archived/`。過時文件由 `my-docs` 移到 `archived/`，這裡不刪 |
+| `docs/` 整個目錄 | 含 `NOTE.md`、`prd/`、`specs/`、`sop/`、`adr/`、`plans/`、`archived/`。過時文件由 `my-docs` 移到 `archived/`，這裡不刪 |
 | `scripts/` | 含 `pack-release.mjs`、`release.config.json`；只有 `scripts/tmp/` 內的內容可列 |
 | `dist/`、執行期 log 目錄本身 | 部署基準與程式會寫入的目錄；`dist/` 預設不列，log 目錄只列檔不列目錄 |
 | `.agents/`、`.claude/`、`.gitattributes`、`.gitignore` | agent 與版控設定 |

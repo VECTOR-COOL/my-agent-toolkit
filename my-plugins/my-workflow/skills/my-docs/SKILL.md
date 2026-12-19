@@ -38,34 +38,9 @@ graph TD
 
 ## docs/ 結構
 
-文件放哪、叫什麼名字，以這節為準（`my-codebase-init`、`my-create-prd`、`my-release-packaging` 都照這裡）。**`docs/` 由 `my-docs` 治理**：位置、命名、生命週期都在這裡定，其他 skill 只能照放，不另訂。
+文件放哪、叫什麼名字，以 [`rules/docs-layout.md`](../../rules/docs-layout.md) 為準（PRD、計畫、規格、SOP 等用目錄依類型區隔）。`my-codebase-init`、`my-create-prd`、`my-release-packaging` 都照那份，這裡不另訂。內容結構：`NOTE.md` 歸 `my-codebase-init`、`prd/` 歸 `my-create-prd`、`RELEASE_SPEC.md` 歸 `my-release-packaging`，其餘歸 `my-docs`。
 
-| 文件 | 誰建 |
-|------|------|
-| `NOTE.md` | `my-codebase-init`（內容結構歸它） |
-| `specs/prd-<主題>.md` | `my-create-prd`（內容結構歸它） |
-| `RELEASE_SPEC.md` | `my-release-packaging`（內容結構歸它） |
-| 其餘（`specs/`、`guides/`、`adr/`、`plans/`、`diagrams/`、`archived/`、`README.md` 索引） | `my-docs` |
-
-```text
-docs/
-├─ NOTE.md            交接紀錄（唯一一定有的檔）
-├─ README.md          文件索引（超過約 5 份文件才建）
-├─ specs/             技術規格、PRD     <主題>.md、prd-<主題>.md
-├─ guides/            操作指南、SOP     <主題>.md
-├─ adr/               架構決策          NNNN-<主題>.md（0001 起，不改號）
-├─ plans/             計畫              YYYY-MM-DD-<主題>.md
-├─ diagrams/          獨立圖檔          <主題>.mmd 等
-├─ archived/          廢棄文件          保留原檔名
-└─ RELEASE_SPEC.md    發佈規格（僅打包部署）
-```
-
-- **有才建**：子目錄有第一份文件才建，不建空目錄。
-- **一份一主題**；檔名英文小寫、用 `-` 連接（`NOTE.md`、`README.md`、`RELEASE_SPEC.md` 例外）。
-- 文件內的 mermaid 直接寫在文件裡；獨立維護的圖檔才放 `diagrams/`。
 - 計畫做完狀態改「已完成」，留在 `plans/`；ADR 不刪不改號，被取代改狀態並連到新的；其他過時文件移 `archived/`（見下方生命週期）。
-- 已有專案沿用既有 `docs/` 子目錄名，寫進 `AGENTS.md` 目錄架構即可，不強制搬。
-- `DESIGN.md`（`my-ui-ux`）照設計工具慣例放根目錄。
 
 ## 撰寫準則
 

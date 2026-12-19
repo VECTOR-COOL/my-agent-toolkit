@@ -38,7 +38,7 @@ graph TD
 ├─ LICENSE  CHANGELOG.md  .gitignore     ← 業界慣例的根目錄檔，照放
 ├─ docs/                                  ← 所有文件（內部結構見 my-docs「docs/ 結構」）
 │  ├─ NOTE.md            交接紀錄（一定有）
-│  └─ specs/ guides/ adr/ plans/ …        有才建
+│  └─ prd/ plans/ specs/ sop/ guides/ adr/ …        有才建
 ├─ scripts/                               ← 所有腳本與其設定
 │  ├─ pack-release.mjs   （僅打包部署）
 │  ├─ release.config.json

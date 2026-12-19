@@ -4,6 +4,23 @@ VECTOR LTD 私人工作流 plugin：常駐規則 + 17 個按需載入的 skills 
 
 **名詞**：本目錄是 **plugin 本體**；`my-agent-toolkit` 是放它的私有 repo，也是 marketplace 名稱。安裝 id：`my-workflow@my-agent-toolkit`。
 
+## 運作流程
+
+開對話時規則怎麼進來、任務怎麼分流到 skill：
+
+```mermaid
+graph TD
+  A["開新對話"] --> B{"平台有 hook？"}
+  B -->|"有：Claude Code、Codex"| C["SessionStart 注入<br>全域規則 + 入口 + 索引"]
+  B -->|"沒有：網頁、Cowork、ChatGPT、Gemini"| D["載入入口 skill my-workflow<br>自己讀 global.md"]
+  C --> E["依 index.yaml 的 when / keywords 分流"]
+  D --> E
+  E --> F["載入對上的一個 skill<br>記憶、審查、PRD、文件、提交…"]
+  E --> G["伺機載入 rules<br>工作階段、計畫、進度、Git…"]
+  F --> H["完成任務"]
+  G --> H
+```
+
 ## 支援
 
 一份內容，各平台一份薄定義檔指到它。**規則不靠本機腳本**：入口 skill 自帶 [`global.md`](skills/my-workflow/references/global.md)，有 hook 的平台開對話注入，沒有的載入入口 skill 時自己讀。
