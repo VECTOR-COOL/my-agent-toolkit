@@ -113,4 +113,4 @@ rules:
   - name: tools
     file: rules/tools.md
     when: 使用外部服務、App 或 MCP，或工具沒接上、要授權、連線失敗
-    keywords: [Composio, 授權連結, 重新登入, Notion, Linear]
+    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC]
