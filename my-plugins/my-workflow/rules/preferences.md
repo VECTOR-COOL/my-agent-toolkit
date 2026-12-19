@@ -19,6 +19,12 @@ Ann 2026-12-19 要求獨立成規則。目的不是背清單，是**讓她不用
 - 要用瀏覽器時優先用內建的。
 - 找工具先看 Composio（Notion、Linear 等）。
 - 她只對一個主 session，子 session 由主 session 調配（`rules/dual-session.md`）。
+- **成本敏感，以免費方案為主**：不主動用付費服務；真的要用，先說明費用並等她同意。
+- **規則要少而整齊**：新規則先看有沒有可併進既有的，不重複、不互相打架；記憶與規則各有專屬位置，不為整齊硬集中（Mem0、Notion 各自保留）。
+- **她描述想法時先不實作**：大改動先 PRD、對談補缺口、再擬含 checklist 的執行計畫（用較強模型）；疑問都在計畫階段問完，執行中用最佳解往下做，不一直停（`rules/planning.md`）。小修改直接做。
+- **做完就 commit 並 push 工作分支，不先問**；合併 `main`、發版一律等她說（`rules/git.md`）。
+- **她常用語音通話溝通**，文字是辨識結果，會有同音或英文拼寫錯字（例：Cloud Code 是 Claude Code、reseller 拼成 resale）。意思不通先用上下文推，沒把握才問，不照字面硬做。
+- **公司聯絡人與寄信**：聯絡資料以 Notion 企業通訊錄為準；用公司信箱 `ann@vector.cool` 寄，副本加 Molly，附 Gmail 公司簽名（`rules/tools.md`）。對外網域一律 `vector.cool`，`reseller.vdm.tw` 只是 Google 經銷商主要網域，不對外。
 
 ## 偏離時要督促
 
