@@ -1,6 +1,6 @@
 ---
 name: my-design
-description: 做設計相關工作前，先透過 Composio 連 Pinterest 找最新案例，拆解配色、字體、版面、元件等設計元素，整理成可引用的設計參考；Pinterest 連不上時改用 Unsplash。用於 UI、網站、海報、品牌、封面、插畫、視覺風格、找設計靈感、參考最新設計、設計案例研究時。
+description: 做設計相關工作前，先透過 Composio 讀使用者自己的 Pinterest 看板，並用 Unsplash 找案例，拆解配色、字體、版面、元件等設計元素，整理成可引用的設計參考；全程只用免費來源。用於 UI、網站、海報、品牌、封面、插畫、視覺風格、找設計靈感、參考設計案例、設計案例研究時。
 ---
 
 # 設計研究
@@ -10,8 +10,8 @@ description: 做設計相關工作前，先透過 Composio 連 Pinterest 找最�
 ```mermaid
 graph TD
   A["設計需求"] --> B["釐清主題、受眾、風格關鍵字"]
-  B --> C["Composio 搜 Pinterest"]
-  C -->|連不上或無結果| D["改用 Unsplash"]
+  B --> C["Composio 讀自己的 Pinterest 看板"]
+  B --> D["Unsplash 搜案例"]
   C --> E["挑 6–12 個案例"]
   D --> E
   E --> F["拆解設計元素"]
@@ -21,9 +21,11 @@ graph TD
 ## 步驟
 
 1. **釐清**：主題、受眾、用途、想要與不要的風格。缺的先問，不要自己假設。
-2. **找案例**：載入 Composio 的 skill 與工具（`COMPOSIO_SEARCH_TOOLS` 以「Pinterest 搜尋 pins」查可用工具，不憑記憶寫工具名）。用 2–4 組關鍵字搜（主題＋風格＋年份，如「dashboard UI 2026」），取最新、互動多的 pins。
-3. **未授權**：Composio 回報 Pinterest 未連線時，把授權連結給使用者點，不繞過、不索取帳密。
-4. **備案**：Pinterest 連不上、未授權或結果太少，改用 Unsplash（有 Unsplash 連接器就用它搜 `search_photos`）。照實說明用了哪個來源。
+2. **找案例**（只用免費來源，專案成本敏感）：
+   - 使用者自己的 Pinterest 靈感看板：用 `COMPOSIO_SEARCH_TOOLS` 查官方 `pinterest` toolkit 的工具，不憑記憶寫工具名（實測 2026-12-19 有 `PINTEREST_LIST_BOARDS`、`PINTEREST_LIST_PINS`、`PINTEREST_SEARCH_OWN_CONTENT`，只能讀自己的內容，沒有公開關鍵字搜尋）。先列看板，挑和主題相關的來讀。
+   - Unsplash：有連接器就用 `search_photos` 以「主題＋風格」關鍵字找最新照片與視覺方向。
+3. **不用付費服務**：Composio 上 `getanyapi` 之類按次計費的公開搜尋一律不用，也不替使用者連線；要用先取得使用者明確同意並說明費用。Composio 回報 toolkit 未連線時，把授權連結給使用者點，不繞過、不索取帳密。
+4. **備案**：Pinterest 沒授權、沒有相關看板，或案例不足，就以 Unsplash 為主；仍不足就如實說明，請使用者提供參考圖或連結。
 5. **拆解**：每個案例記下來源連結，再歸納共同的設計元素：
    - 配色：主色、輔色、背景、對比
    - 字體：字級層次、字重、襯線與否
@@ -33,7 +35,7 @@ graph TD
 
 ## 輸出
 
-一份精簡的設計參考：需求摘要、案例清單（連結＋一句重點）、元素拆解表、建議採用與避開。要落成規格時交給 `my-ui-ux`；要產圖時交給 `my-image-generation`。
+一份精簡的設計參考：需求摘要、案例清單（連結＋一句重點）、元素拆解表、建議採用與避開。要落成規格時交給 `my-ui-ux`；要找現成素材交給 `my-design-source`；要產圖時交給 `my-image-generation`。
 
 ## 規則
 

@@ -19,7 +19,7 @@
 
 ## 設計研究
 
-[my-design](./my-plugins/my-design/README.md) 做設計前先透過 Composio 連 Pinterest 找最新案例，拆解配色、字體、版面等設計元素；Pinterest 連不上改用 Unsplash。`my-workflow` 遇到設計需求會提示引用它。
+[my-design](./my-plugins/my-design/README.md) 做設計前先參考案例（自己的 Pinterest 看板、Unsplash）並拆解設計元素，再找免費現成素材；只用免費來源。`my-workflow` 遇到設計需求會提示引用它。
 
 ## 技能目錄
 

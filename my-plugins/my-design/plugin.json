@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "my-design",
-  "description": "設計研究：做設計前先透過 Composio 連 Pinterest 找最新案例，拆解設計元素；連不上改用 Unsplash。",
+  "description": "設計參考與素材：做設計前先讀自己的 Pinterest 看板與 Unsplash 找案例並拆解設計元素，再找免費現成素材；全程只用免費來源。",
   "author": { "name": "VECTOR LTD" },
   "extensions": {
     "com.openai": {

@@ -13,7 +13,7 @@
     {
       "name": "my-design",
       "source": "./my-plugins/my-design",
-      "description": "設計研究：做設計前先透過 Composio 連 Pinterest 找最新案例，拆解設計元素。"
+      "description": "設計參考與素材：先找案例、拆解設計元素，再找免費現成素材；只用免費來源。"
     },
     {
       "name": "my-wordpress-connector",
