@@ -17,6 +17,10 @@ graph TD
   F --> G["frontend-design-review<br>完成前審查"]
 ```
 
+## 最新案例（my-design）
+
+做設計需求時，先提示並引用 plugin `my-design`：它透過 Composio 連 Pinterest 找最新案例並拆解設計元素（連不上改用 Unsplash）。未安裝就請使用者安裝 `my-design@my-agent-toolkit`；沒裝或不需要時，下面的常規流程照舊可用。
+
 ## 各階段
 
 - `top-design`：高品質網站的設計方法與品質基準。

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "my-design",
+  "description": "設計研究：做設計前先透過 Composio 連 Pinterest 找最新案例，拆解設計元素；連不上改用 Unsplash。",
+  "author": { "name": "VECTOR LTD" },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/my-design/SKILL.md",
+      "interface": {
+        "displayName": "my-design",
+        "shortDescription": "做設計前先找案例、拆解設計元素",
+        "developerName": "VECTOR LTD",
+        "category": "Design"
+      }
+    }
+  }
+}

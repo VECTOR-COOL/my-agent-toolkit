@@ -14,6 +14,18 @@
       "category": "Productivity"
     },
     {
+      "name": "my-design",
+      "source": {
+        "source": "local",
+        "path": "./my-plugins/my-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    },
+    {
       "name": "my-wordpress-connector",
       "source": {
         "source": "local",

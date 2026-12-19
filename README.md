@@ -17,6 +17,10 @@
 
 [my-wordpress-connector](./my-plugins/my-wordpress-connector/README.md) 透過 [OpenAPI 3.1](./my-plugins/my-wordpress-connector/openapi.json) 直接呼叫 WordPress，無須架設 MCP Server。填入網站網址、帳號和應用程式密碼（可含空格），即可驗證身分、搜尋和讀取已發布的文章與頁面。支援匯入 OpenAPI 的 Agent 可參考安裝說明，MCP 為選配。
 
+## 設計研究
+
+[my-design](./my-plugins/my-design/README.md) 做設計前先透過 Composio 連 Pinterest 找最新案例，拆解配色、字體、版面等設計元素；Pinterest 連不上改用 Unsplash。`my-workflow` 遇到設計需求會提示引用它。
+
 ## 技能目錄
 
 | 類型 | 路徑 | 說明 |

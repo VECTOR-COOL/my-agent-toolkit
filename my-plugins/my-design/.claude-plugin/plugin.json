@@ -1,0 +1,9 @@
+{
+  "name": "my-design",
+  "description": "設計研究：做設計前先透過 Composio 連 Pinterest 找最新案例，拆解設計元素；連不上改用 Unsplash。",
+  "author": {
+    "name": "VECTOR LTD"
+  },
+  "homepage": "https://github.com/VECTOR-COOL/my-agent-toolkit",
+  "repository": "https://github.com/VECTOR-COOL/my-agent-toolkit"
+}
