@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-20` · 版本：`v1.24.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-20` · 版本：`v1.24.1` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.24.1`（2026-12-20，Ann 說「發版」）：全域規則 `global.md`「查」補一句——記憶沒答案時，公司相關資料優先查 Notion「內部資料庫」，公司基本資料看「常用資料」頁。起因：ChatGPT 網頁版實測問「公司地址去哪查」只走記憶規則，沒觸及 `rules/tools.md` 的公司資料規則；因 `my-memory` 描述含「公司地址」會先觸發。ChatGPT 帳號端已手動上傳 1.24.0 包（網頁版「編輯 → 右上角 … → 上傳新版本」），1.24.1 要重做包再傳。
 - `1.24.0`（2026-12-20，Ann 說「發版」）：把累積的規則一起發。(1) 公司資料優先查 Notion「威得數位的工作空間」的內部資料庫，公司基本資料看「常用資料」頁；聯絡人以企業通訊錄為準，發現新資料或有變動就更新（`rules/tools.md`）。(2) 寄信與草稿：寄件人與回覆地址 `ann@vector.cool`、公司信箱寄的信副本加 `molly@vector.cool`、一律附 Gmail 公司簽名、對外網域 `vector.cool`（`reseller.vdm.tw` 是經銷商主要網域，不對外，不能換，來源是 Agent 記憶庫 `company.vector.domain`）。(3) `my-memory` 加「哪類問題去哪找」對照表；`rules/preferences.md` 補成本敏感、規則少而整齊、先 PRD、做完就 commit、語音辨識錯字、寄信慣例。同版帶入另一個 session 已合進 develop 的「主 session 調配子 session」與喜好規則。規則只寫資料庫與頁面名稱，不放 Notion 網址或 ID，簽名內容留在 Gmail 不進 repo。
 - `1.23.0`（2026-12-19，已發版）：新增 `rules/docs-layout.md`——PRD、計畫、規格、SOP 等文件用目錄依類型區隔（`prd/`、`plans/`、`specs/`、`sop/`、`guides/`、`adr/`…），為 `docs/` 位置與命名的唯一來源；`my-docs`、`my-create-prd`（PRD 改存 `docs/prd/<主題>.md`）、`my-codebase-init`、`my-codebase-clear`、`planning.md` 改指向它；已有專案沿用舊目錄不強制搬。
 - `1.23.0`（2026-12-19，已發版）：新需求流程改為「大改動先 PRD → 對談補齊缺口 → 依 PRD 由較強模型擬含 checklist 的執行計畫 → my-plan-review」，小修直接做；Ann 說明想法時不實作，依語意判斷何時動手（`rules/planning.md`「新需求」、`global.md`、`work-stages.md`、index 關鍵字）。同日 README 加運作流程圖；AGENTS 加「改入口／全域規則時同步 ~/.claude/CLAUDE.md、~/.codex/AGENTS.md」；已同步 Claude 那份；Codex 那份只有載入入口的指示，無需改。
