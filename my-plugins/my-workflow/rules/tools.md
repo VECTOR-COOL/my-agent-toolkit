@@ -16,7 +16,7 @@
 
 幫 Ann 用**公司信箱（`@vector.cool`）**寄信或擬草稿，**一律在副本（CC）加上 `molly@vector.cool`**，公司內部與對外都加；草稿與直接寄出都一樣。收件人已含她時不重複加。用個人 Gmail 寄的信不加。
 
-對外寄信的寄件人與回覆地址（Reply-To）一律用 `ann@vector.cool`（Ann 的企業信箱）；帳號選不到這個寄件人時，先說明再問，不改用個人 Gmail 寄出。
+對外寄信的寄件人與回覆地址（Reply-To）一律用 `ann@vector.cool`（Ann 的企業信箱）；帳號選不到這個寄件人時，先說明再問，不改用個人 Gmail 寄出。對外網域一律 `vector.cool`；`reseller.vdm.tw` 是 Google Workspace 經銷商的主要網域，`vector.cool` 是它的網域別名，不能更換（經銷商帳戶限制），也不對外使用。對網域、別名、為什麼不能換有疑問時，先查 Notion Agent 記憶庫（記憶鍵 `company.vector.domain`），回答時附上來源：記憶頁或官方文件 https://knowledge.workspace.google.com/admin/domains/change-your-primary-domain-for-google-workspace 。
 
 寄信與草稿**一律附 Ann 的公司簽名**。簽名存在 Gmail 的「以其他地址寄信」設定（`ann@vector.cool` 那一筆），不複製進 repo：寄出用 Composio `GMAIL_SEND_EMAIL` 時保持 `include_signature` 為預設的 true；草稿或工具不會自動附簽名時，先用 `GMAIL_LIST_SEND_AS` 讀出簽名再接在內文後。已經有簽名就不重複附。
 
