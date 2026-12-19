@@ -23,7 +23,7 @@ graph TD
 1. **釐清**：主題、受眾、用途、想要與不要的風格。缺的先問，不要自己假設。
 2. **找案例**（只用免費來源，專案成本敏感）：
    - 使用者自己的 Pinterest 靈感看板：用 `COMPOSIO_SEARCH_TOOLS` 查官方 `pinterest` toolkit 的工具，不憑記憶寫工具名（實測 2026-12-19 有 `PINTEREST_LIST_BOARDS`、`PINTEREST_LIST_PINS`、`PINTEREST_SEARCH_OWN_CONTENT`，只能讀自己的內容，沒有公開關鍵字搜尋）。先列看板，挑和主題相關的來讀。
-   - Unsplash：有連接器就用 `search_photos` 以「主題＋風格」關鍵字找最新照片與視覺方向。
+   - Unsplash：有連接器就用它的搜尋工具（Claude 端是 `search_photos`，其他平台照實際工具名）以「主題＋風格」關鍵字找最新照片與視覺方向。
 3. **不用付費服務**：Composio 上 `getanyapi` 之類按次計費的公開搜尋一律不用，也不替使用者連線；要用先取得使用者明確同意並說明費用。Composio 回報 toolkit 未連線時，把授權連結給使用者點，不繞過、不索取帳密。
 4. **備案**：Pinterest 沒授權、沒有相關看板，或案例不足，就以 Unsplash 為主；仍不足就如實說明，請使用者提供參考圖或連結。
 5. **拆解**：每個案例記下來源連結，再歸納共同的設計元素：
