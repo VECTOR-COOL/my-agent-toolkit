@@ -2,7 +2,7 @@
 # rules 的 file 相對於 plugin 根目錄，碰到 when 才讀；讀不到 rules/ 時以 global.md 為準。記憶規則在 skills/my-memory/rules/；整理是排程用的獨立 skill my-memory-consolidate（my-skills/memory/），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞。
 
-version: 1.22.7
+version: 1.23.0
 
 skills:
   - name: my-workflow
@@ -58,6 +58,10 @@ skills:
     keywords: [多線, subtask, 多代理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent, /subtask, 平行任務, 分工處理]
 
 rules:
+  - name: docs-layout
+    file: rules/docs-layout.md
+    when: 新增或搬移 PRD、計畫、規格、SOP、操作指南、ADR 等文件，決定放 docs/ 哪個目錄
+    keywords: [文件目錄, 文件分類, docs 目錄, PRD 放哪, SOP 放哪, 計畫放哪, 用目錄區隔]
   - name: work-stages
     file: rules/work-stages.md
     when: 從討論到發版的工作階段與分工（Claude Duet 協調、Claude Code 實作）；需求分組開議題、下一版需求收集、session 問題誰決定、先收再開
@@ -65,7 +69,7 @@ rules:
   - name: planning
     file: rules/planning.md
     when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
-    keywords: [細部計畫, 執行計畫, 一次問完, 少打斷, 判斷原則, 平行派工, plan mode]
+    keywords: [PRD 先行, 專案執行計畫, checklist, 細部計畫, 執行計畫, 一次問完, 少打斷, 判斷原則, 平行派工, plan mode]
   - name: progress
     file: rules/progress.md
     when: 開工、停下、換手、平行派工前：進度檔登記、讀未合併分支避免重工、交接寫明做到哪與下一步、結束回報分代決與待 Ann 決定

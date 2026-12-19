@@ -1,6 +1,6 @@
 # My Agent Toolkit
 
-**版本：`v1.22.7`**
+**版本：`v1.23.0`**
 
 > VECTOR LTD 可攜式 Agent Skills 套件庫
 
@@ -16,6 +16,10 @@
 ## 連接器
 
 [my-wordpress-connector](./my-plugins/my-wordpress-connector/README.md) 透過 [OpenAPI 3.1](./my-plugins/my-wordpress-connector/openapi.json) 直接呼叫 WordPress，無須架設 MCP Server。填入網站網址、帳號和應用程式密碼（可含空格），即可驗證身分、搜尋和讀取已發布的文章與頁面。支援匯入 OpenAPI 的 Agent 可參考安裝說明，MCP 為選配。
+
+## 設計研究
+
+[my-design](./my-plugins/my-design/README.md) 做設計前先參考案例（自己的 Pinterest 看板、Unsplash）並拆解設計元素，再找免費現成素材；只用免費來源。`my-workflow` 遇到設計需求會提示引用它。
 
 ## 技能目錄
 

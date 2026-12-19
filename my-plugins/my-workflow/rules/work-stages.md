@@ -22,7 +22,7 @@ graph TD
 |------|------|--------|----------|
 | 需求整理 | Duet | 和使用者討論，先收集不開單 | 使用者說討論告一段落 |
 | 分組成議題 | Duet | 依下方「需求分組」開議題 | 每組一張議題 |
-| 細部計畫 | Duet 擬、Code 讀程式補 | 先讀程式，照 `rules/planning.md` 範本寫計畫，`my-plan-review` 把關 | 待決定區清空 |
+| 細部計畫 | Duet 擬、Code 讀程式補 | 大改動先 PRD 並對談補齊缺口；再依 PRD 由較強模型擬計畫，先讀程式，照 `rules/planning.md` 範本寫（含 checklist），`my-plan-review` 把關 | 待決定區清空 |
 | 實作 | Code | 一張議題一個 session，照計畫做完 | 推分支、開 PR、附驗證輸出 |
 | 收尾驗收 | Code 驗、Duet 審 | 照 `rules/wrap-up.md` 跑完整檢查（E2E 照計畫），AI 審查 | 測試與審查都過；session 自己合進 `develop` 並刪分支（`rules/git.md`） |
 | 合併與發版 | 使用者（Ann） | 合併 `main`、發版、部署、對外動作 | Ann 同意 |
