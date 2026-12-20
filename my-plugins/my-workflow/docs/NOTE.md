@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 未發版（2026-12-21，Ann 說「寫進全域規則」）：`global.md` 的 PRD／checklist 那條補兩點——執行文件一定有 checklist 一節，每個版本只有一份 checklist 掌控進度、Ann 看得到，需求增刪同步更新；文件裡擱置的項目移到最下方。`dual-session.md` 的 `checklist.md` 說明呼應。
 - `1.24.1`（2026-12-20，Ann 說「發版」）：全域規則 `global.md`「查」補一句——記憶沒答案時，公司相關資料優先查 Notion「內部資料庫」，公司基本資料看「常用資料」頁。起因：ChatGPT 網頁版實測問「公司地址去哪查」只走記憶規則，沒觸及 `rules/tools.md` 的公司資料規則；因 `my-memory` 描述含「公司地址」會先觸發。ChatGPT 帳號端已手動上傳 1.24.0 包（網頁版「編輯 → 右上角 … → 上傳新版本」），1.24.1 要重做包再傳。
 - `1.24.0`（2026-12-20，Ann 說「發版」）：把累積的規則一起發。(1) 公司資料優先查 Notion「威得數位的工作空間」的內部資料庫，公司基本資料看「常用資料」頁；聯絡人以企業通訊錄為準，發現新資料或有變動就更新（`rules/tools.md`）。(2) 寄信與草稿：寄件人與回覆地址 `ann@vector.cool`、公司信箱寄的信副本加 `molly@vector.cool`、一律附 Gmail 公司簽名、對外網域 `vector.cool`（`reseller.vdm.tw` 是經銷商主要網域，不對外，不能換，來源是 Agent 記憶庫 `company.vector.domain`）。(3) `my-memory` 加「哪類問題去哪找」對照表；`rules/preferences.md` 補成本敏感、規則少而整齊、先 PRD、做完就 commit、語音辨識錯字、寄信慣例。同版帶入另一個 session 已合進 develop 的「主 session 調配子 session」與喜好規則。規則只寫資料庫與頁面名稱，不放 Notion 網址或 ID，簽名內容留在 Gmail 不進 repo。
 - `1.23.0`（2026-12-19，已發版）：新增 `rules/docs-layout.md`——PRD、計畫、規格、SOP 等文件用目錄依類型區隔（`prd/`、`plans/`、`specs/`、`sop/`、`guides/`、`adr/`…），為 `docs/` 位置與命名的唯一來源；`my-docs`、`my-create-prd`（PRD 改存 `docs/prd/<主題>.md`）、`my-codebase-init`、`my-codebase-clear`、`planning.md` 改指向它；已有專案沿用舊目錄不強制搬。
