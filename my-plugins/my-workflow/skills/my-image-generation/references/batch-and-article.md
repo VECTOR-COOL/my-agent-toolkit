@@ -79,7 +79,7 @@ node <skill 目錄>/scripts/batch-codex.mjs --manifest generated-images/<slug>.m
 ```
 
 - 已存在的圖會跳過，中斷後直接重跑同一個指令就能續做。
-- 單張失敗不會中止整批；結束碼 3 代表有失敗，看 `<清單檔名>.result.json` 的 `error`。
+- 單張失敗繼續下一張；**整批累計失敗 3 張就終止**，其餘標 `aborted`，原因寫在 `stopReason`，向使用者回報後由他決定要不要重跑。結束碼 3 代表有失敗，看 `<清單檔名>.result.json` 的 `error`。
 - 每張圖旁都會自動寫 `.prompt.md`。
 
 ## 6. 整組驗收與重生
