@@ -10,7 +10,7 @@
 - **子 session 做完就關掉，但不是它自己關**：完成任務 → `send_message` 回報主 session → **由主 session 呼叫 `archive_session` 關掉**。子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了（`rules/claude-cloud.md`「做完收工」）。**不要留著一堆沒關的 session。**
 - **積極並行**：不相依的工作切開，同時派給不同的雲端子 session，不要一件一件排隊。
 - 子 session 有要問的回報給主 session，**只有主 session 問 Ann**。
-- 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機。
+- 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機（發版前的完整測試也在雲端，本機核對後上架，見 `rules/git.md`「發版」）。
 
 ## 先判斷有沒有雲端
 

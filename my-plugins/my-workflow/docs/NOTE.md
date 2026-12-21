@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 未發版（2026-12-21，Ann：「這應該是全域規則吧，雲端測本地驗證發版」）：`rules/git.md`「發版」加「雲端測試、本機核對後上架」，`dual-session.md` 指過去。起因：雲端 session 建 GitHub Release 一律 403。第一個照做的專案是 HeadPress（`docs/ops/cloud-dispatch-sop.md`）。
 - 未發版（2026-12-21，Ann 要求）：`my-image-generation` 加通用產圖範本 `references/universal-prompt.md`（人事時地物）；同一份存在 Notion「提示詞模板 prompts」的「通用產圖提示詞（人事時地物）」頁，改一邊要同步另一邊。範本未實際生圖比較過。
 - 未發版（2026-12-21，Ann 要求）：`my-image-generation` 加 Gemini CLI 途徑（`gemini-image.mjs`、`route-gemini-cli.md`）。付費（nanobanana 擴充＋API Key，沒有免費額度），只在 `--engine gemini` 時用，不在自動排序與備援。單元測試通過；**實際生圖未實測**，本機也還沒裝擴充功能。
 - `1.24.1`（2026-12-20，Ann 說「發版」）：全域規則 `global.md`「查」補一句——記憶沒答案時，公司相關資料優先查 Notion「內部資料庫」，公司基本資料看「常用資料」頁。起因：ChatGPT 網頁版實測問「公司地址去哪查」只走記憶規則，沒觸及 `rules/tools.md` 的公司資料規則；因 `my-memory` 描述含「公司地址」會先觸發。ChatGPT 帳號端已手動上傳 1.24.0 包（網頁版「編輯 → 右上角 … → 上傳新版本」），1.24.1 要重做包再傳。
