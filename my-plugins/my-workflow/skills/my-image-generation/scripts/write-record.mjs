@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 import { detectImageType, imageSize } from './image-utils.mjs';
 
-export const ROUTES = ['codex-cli', 'agy-cli', 'chatgpt-web', 'gemini-web', 'ai-studio'];
+export const ROUTES = ['codex-cli', 'agy-cli', 'gemini-cli', 'chatgpt-web', 'gemini-web', 'ai-studio'];
 
 const HELP = `用法：
   node write-record.mjs --image <圖檔> --prompt-file <prompt 檔> --route <途徑> [選項]

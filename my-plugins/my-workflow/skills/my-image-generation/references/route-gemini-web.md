@@ -58,4 +58,4 @@ prompt 要用 `JSON.stringify` 的形式放進呼叫（例如 `await __imggen.fi
 
 ## Gemini CLI 不是這條途徑
 
-Gemini CLI 用 Google 帳號登入時，額度和網頁版訂閱是分開的；官方的生圖擴充功能（`gemini-cli-extensions/nanobanana`）需要 Gemini API Key（環境變數 `NANOBANANA_API_KEY`），而且 API 的生圖模型大多沒有免費額度（需確認）。使用者不想用 API 時，就走這份的網頁途徑。
+Gemini CLI 是另一條付費途徑（API Key，和網頁版額度分開），見 [`route-gemini-cli.md`](route-gemini-cli.md)。使用者不想用 API 時，就走這份的網頁途徑。
