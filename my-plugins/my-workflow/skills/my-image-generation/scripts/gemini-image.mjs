@@ -109,7 +109,7 @@ export function buildInstruction(prompt, { aspect, refPath } = {}) {
 
 // prompt 走 stdin，命令列只有固定參數，不怕引號與 shell 特殊字元。只預先允許生圖與改圖兩個工具。
 export const CLI_ARGS = [
-  '--allowed-tools', 'generate_image', 'edit_image',
+  '--allowed-tools', 'generate_image', '--allowed-tools', 'edit_image',
   '--allowed-mcp-server-names', EXTENSION,
   '-e', EXTENSION,
   '-o', 'json',
@@ -176,7 +176,9 @@ export function generateImage({ prompt, out, refs = [], aspect, timeout = 420, o
     const reply = String(parsed?.response || parsed?.error?.message || '');
     const hit = findNewImages([join(workDir, OUTPUT_DIR)], since)[0];
     if (!hit) {
-      const tail = reply || `${r.stderr || ''}${r.stdout || ''}`.split(/\r?\n/).filter(Boolean).slice(-8).join('\n');
+      // CLI 的錯誤原因常在第一行、後面接整份說明，只取尾端會看不到。
+      const lines = `${r.stderr || ''}${r.stdout || ''}`.split(/\r?\n/).filter(Boolean);
+      const tail = reply || (lines.length > 8 ? [...lines.slice(0, 3), '…', ...lines.slice(-5)] : lines).join('\n');
       throw new GenerationError(EXIT.GENERATION_FAILED, `Gemini CLI 沒有產生圖檔（結束碼 ${r.status}）：\n${tail.slice(0, 800) || '（無輸出）'}`);
     }
 

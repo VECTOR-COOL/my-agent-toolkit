@@ -41,7 +41,8 @@ test('buildInstruction：生圖與改圖用不同工具', () => {
 
 test('命令列只預先允許生圖與改圖，不用 yolo', () => {
   assert.ok(!CLI_ARGS.includes('--yolo') && !CLI_ARGS.includes('-y'));
-  assert.deepEqual(CLI_ARGS.slice(0, 3), ['--allowed-tools', 'generate_image', 'edit_image']);
+  // gemini 的 --allowed-tools 一個旗標只吃一個值，寫在一起第二個會被當成提示詞而整個指令失敗。
+  assert.deepEqual(CLI_ARGS.slice(0, 4), ['--allowed-tools', 'generate_image', '--allowed-tools', 'edit_image']);
 });
 
 test('checkGemini：依序檢查 CLI、擴充功能、API Key', () => {
