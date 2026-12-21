@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 未發版（2026-12-21，Ann 要求）：`my-image-generation` 加通用產圖範本 `references/universal-prompt.md`（人事時地物）；同一份存在 Notion「提示詞模板 prompts」的「通用產圖提示詞（人事時地物）」頁，改一邊要同步另一邊。範本未實際生圖比較過。
 - 未發版（2026-12-21，Ann 要求）：`my-image-generation` 加 Gemini CLI 途徑（`gemini-image.mjs`、`route-gemini-cli.md`）。付費（nanobanana 擴充＋API Key，沒有免費額度），只在 `--engine gemini` 時用，不在自動排序與備援。單元測試通過；**實際生圖未實測**，本機也還沒裝擴充功能。
 - `1.24.1`（2026-12-20，Ann 說「發版」）：全域規則 `global.md`「查」補一句——記憶沒答案時，公司相關資料優先查 Notion「內部資料庫」，公司基本資料看「常用資料」頁。起因：ChatGPT 網頁版實測問「公司地址去哪查」只走記憶規則，沒觸及 `rules/tools.md` 的公司資料規則；因 `my-memory` 描述含「公司地址」會先觸發。ChatGPT 帳號端已手動上傳 1.24.0 包（網頁版「編輯 → 右上角 … → 上傳新版本」），1.24.1 要重做包再傳。
 - `1.24.0`（2026-12-20，Ann 說「發版」）：把累積的規則一起發。(1) 公司資料優先查 Notion「威得數位的工作空間」的內部資料庫，公司基本資料看「常用資料」頁；聯絡人以企業通訊錄為準，發現新資料或有變動就更新（`rules/tools.md`）。(2) 寄信與草稿：寄件人與回覆地址 `ann@vector.cool`、公司信箱寄的信副本加 `molly@vector.cool`、一律附 Gmail 公司簽名、對外網域 `vector.cool`（`reseller.vdm.tw` 是經銷商主要網域，不對外，不能換，來源是 Agent 記憶庫 `company.vector.domain`）。(3) `my-memory` 加「哪類問題去哪找」對照表；`rules/preferences.md` 補成本敏感、規則少而整齊、先 PRD、做完就 commit、語音辨識錯字、寄信慣例。同版帶入另一個 session 已合進 develop 的「主 session 調配子 session」與喜好規則。規則只寫資料庫與頁面名稱，不放 Notion 網址或 ID，簽名內容留在 Gmail 不進 repo。
