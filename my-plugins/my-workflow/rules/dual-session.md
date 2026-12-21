@@ -10,7 +10,7 @@
 - **子 session 做完就關掉，但不是它自己關**：完成任務 → `send_message` 回報主 session → **由主 session 呼叫 `archive_session` 關掉**。子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了（`rules/claude-cloud.md`「做完收工」）。**不要留著一堆沒關的 session。**
 - **積極並行**：不相依的工作切開，同時派給不同的雲端子 session，不要一件一件排隊。
 - 子 session 有要問的回報給主 session，**只有主 session 問 Ann**。
-- 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機。
+- 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機（發版前的完整測試也在雲端，本機核對後上架，見 `rules/git.md`「發版」）。
 
 ## 先判斷有沒有雲端
 
@@ -21,7 +21,7 @@ cloud.available: true        # 否則全部只派本機
 環境: fitsRepository 不為 false 且 hosted 為 true   # 對應這個 repo 的環境
 ```
 
-沒有就只派本機 session，略過下面「雲端」整節，不提示錯誤、不硬開。`available: false, reason: not_on_screen` 是對話不在 app 畫面上：請使用者切回對話再派；通知或自動事件觸發的輪次不能開新 session。
+沒有就只派本機 session，略過下面「雲端」整節，不提示錯誤、不硬開。`available: false, reason: not_on_screen` 是對話不在 app 畫面上：下一次她在這個對話說話時直接重試 `start_session`，仍被擋才請她把這個對話打開；不要改叫她自己開 session（2026-12-21，HeadPress 實測重試成功）；通知或自動事件觸發的輪次不能開新 session。
 
 ## 分支
 

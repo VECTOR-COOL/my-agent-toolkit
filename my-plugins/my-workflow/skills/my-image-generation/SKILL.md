@@ -61,7 +61,7 @@ graph TD
 
 單張圖**一律用規格檔**：複製 [`templates/image-spec.example.md`](templates/image-spec.example.md)，改名 `<輸出檔名主體>.spec.md`，依序填「設定 → 理解與推理 → Prompt 欄位」。這一步是 agent 的工作：不是把使用者原話翻成英文，而是先推理出畫面每個要決定的細節，再寫成具體可畫的描述。
 
-- 先讀 [`references/prompt-writing.md`](references/prompt-writing.md) 的「推理細節」與「結構與原則」；用途對得上時參考 [`references/templates.md`](references/templates.md) 的寫法。
+- 先讀 [`references/prompt-writing.md`](references/prompt-writing.md) 的「推理細節」與「結構與原則」；用途對得上時參考 [`references/templates.md`](references/templates.md) 的寫法。使用者要通用產圖提示詞、或要一段可貼到任何生圖工具的 prompt 時，用 [`references/universal-prompt.md`](references/universal-prompt.md)（人事時地物）。
 - 「理解與推理」每一項都要有答案：推得出來就寫推理，推不出來回頭問使用者，不要自己編；自己決定的標「預設，可改」。
 - Prompt 欄位用英文（各家模型對英文最穩）；圖中文字照使用者指定語言逐字寫在引號裡。
 - 預覽與檢查：`node <skill 目錄>/scripts/build-prompt.mjs --spec <規格檔>`。有漏填、留著 `⟨…⟩` 範本字、欄位名打錯會列出來，改到通過為止。

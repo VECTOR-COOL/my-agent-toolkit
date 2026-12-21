@@ -2,6 +2,8 @@
 
 兩個本機 CLI 途徑都能全自動生圖、不需要 API Key，是 Claude 生圖的主力。用 `scripts/generate-image.mjs` 統一呼叫：依圖的類型決定先用哪個，失敗時自動改用另一個。
 
+使用者說「用 Gemini／Gemini CLI 在本機生圖」時指定 `--engine agy`：Gemini CLI 不能用訂閱登入，agy 走使用者的 Google 訂閱。
+
 ## 兩者比較
 
 | 項目 | Codex CLI | agy（Antigravity CLI） |
