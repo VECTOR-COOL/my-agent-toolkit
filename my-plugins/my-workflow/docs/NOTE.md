@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-21` · 版本：`v1.25.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-22` · 版本：`v1.26.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.26.0`（2026-12-22，已發版；Ann：「超過三次失敗，終止生圖，並回報錯誤原因」）：`my-image-generation` 同一張圖累計失敗 3 次就停（SKILL.md「失敗上限」），`batch-codex.mjs` 整批累計 3 張失敗就中止剩下的。
 - `1.25.0`（2026-12-21，已發版；Ann：「這應該是全域規則吧，雲端測本地驗證發版」）：`rules/git.md`「發版」加「雲端測試、本機核對後上架」，`dual-session.md` 指過去。起因：雲端 session 建 GitHub Release 一律 403。第一個照做的專案是 HeadPress（`docs/ops/cloud-dispatch-sop.md`）。同日 Ann 補充「這就是全域喜好、我的工作流」：雲端 session 由主 session 自己開，寫進 `preferences.md`、`dual-session.md`。
 - `1.25.0`（2026-12-21，已發版；Ann 要求）：`my-image-generation` 加通用產圖範本 `references/universal-prompt.md`（人事時地物）；同一份存在 Notion「提示詞模板 prompts」的「通用產圖提示詞（人事時地物）」頁，改一邊要同步另一邊。範本未實際生圖比較過。
 - `1.25.0`（2026-12-21，已發版；Ann 要求）：拿掉曾加在 `develop` 的付費 Gemini CLI 途徑（`gemini-image.mjs`、`route-gemini-cli.md`），Gemini 的本機產圖走 `agy`。原因：Gemini CLI 自 2026-06-18 起不能用訂閱登入，只能付費 API，且生圖沒有免費額度；`agy` 走 Ann 的 Pro 訂閱，同日實測成功。要找舊實作看 commit `0bd6f6d`、`c57923c`。本機還留著測試時裝的 nanobanana 擴充功能。

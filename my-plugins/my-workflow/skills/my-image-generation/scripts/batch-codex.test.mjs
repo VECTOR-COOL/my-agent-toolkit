@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { EXIT, buildFinalPrompt, parseArgs, planBatch, validateManifest } from './batch-codex.mjs';
+import { EXIT, buildFinalPrompt, parseArgs, planBatch, runPlan, validateManifest } from './batch-codex.mjs';
 
 const script = fileURLToPath(new URL('batch-codex.mjs', import.meta.url));
 const tempDir = (n) => mkdtempSync(join(tmpdir(), `${n}-`));
@@ -85,4 +85,28 @@ test('CLI：清單錯誤回結束碼 1', () => {
   const r = spawnSync(process.execPath, [script, '--manifest', manifest], { encoding: 'utf8' });
   assert.equal(r.status, EXIT.USAGE);
   assert.match(r.stderr, /JSON/);
+});
+
+test('runPlan：累計失敗 3 次就終止並回報原因，其餘標 aborted', () => {
+  const plan = ['a', 'b', 'c', 'd', 'e', 'f'].map((name) => ({ name, section: null, action: 'generate' }));
+  const called = [];
+  const { results, stopReason } = runPlan(plan, (p) => {
+    called.push(p.name);
+    if (p.name !== 'b') throw new Error(`額度用完 ${p.name}\n細節`);
+    return { file: 'b.png' };
+  });
+  assert.deepEqual(called, ['a', 'b', 'c', 'd']);
+  assert.deepEqual(results.map((r) => r.status), ['failed', 'ok', 'failed', 'failed', 'aborted', 'aborted']);
+  assert.match(stopReason, /失敗 3 次，已終止生圖/);
+  assert.match(stopReason, /d：額度用完 d/);
+});
+
+test('runPlan：失敗未達 3 次照常跑完，不帶終止原因', () => {
+  const plan = ['a', 'b', 'c'].map((name) => ({ name, section: null, action: 'generate' }));
+  const { results, stopReason } = runPlan(plan, (p) => {
+    if (p.name !== 'c') throw new Error('x');
+    return {};
+  });
+  assert.deepEqual(results.map((r) => r.status), ['failed', 'failed', 'ok']);
+  assert.equal(stopReason, null);
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 依清單檔（JSON）用 Codex CLI 依序生成多張圖，每張旁邊寫 .prompt.md，最後輸出總表。
 // 共用風格區塊（style）會接在每張 prompt 後面，讓整組圖風格一致。
-// 已存在的輸出檔會跳過（中斷後可直接重跑續做）；單張失敗不會中止整批。
+// 已存在的輸出檔會跳過（中斷後可直接重跑續做）；單張失敗繼續下一張，整批累計失敗 3 張就終止。
 // 結束碼：0 全部成功、1 參數或清單錯誤、2 Codex 不可用、3 有圖片失敗、5 張數超過 4 張但沒加 --confirmed。
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -14,6 +14,7 @@ import { recordPathFor, renderRecord, today } from './write-record.mjs';
 
 export const EXIT = { OK: 0, USAGE: 1, CODEX_UNAVAILABLE: 2, SOME_FAILED: 3, NEEDS_CONFIRM: 5 };
 export const CONFIRM_THRESHOLD = 4;
+export const MAX_FAILURES = 3;
 export const RATIO_PHRASE = {
   '1:1': 'Square 1:1 composition.',
   '16:9': 'Wide 16:9 composition.',
@@ -53,6 +54,7 @@ const HELP = `用法：
 }
 
 結果：每張 <outDir>/<name>.png 與 <name>.prompt.md；總表寫到 <清單檔名>.result.json。
+整批累計失敗 ${MAX_FAILURES} 張就終止，其餘標 aborted，總表附失敗原因（stopReason）。
 結束碼：0 全部成功、1 參數或清單錯誤、2 Codex 不可用、3 有圖片失敗、5 需要 --confirmed`;
 
 export function parseArgs(argv) {
@@ -140,6 +142,38 @@ export function planBatch(m, baseDir, only, exists = existsSync) {
   });
 }
 
+// 依序執行計畫。失敗累計到 MAX_FAILURES 就終止，剩下要生成的標 aborted。
+export function runPlan(plan, generate, log = () => {}) {
+  const results = [];
+  const errors = [];
+  const total = plan.filter((p) => p.action === 'generate').length;
+  let n = 0;
+  for (const p of plan) {
+    const base = { name: p.name, section: p.section };
+    if (p.action !== 'generate') {
+      results.push({ ...base, status: p.action, file: p.action === 'skip-exists' ? p.out : null });
+      continue;
+    }
+    if (errors.length >= MAX_FAILURES) {
+      results.push({ ...base, status: 'aborted', file: null });
+      continue;
+    }
+    log(`[${++n}/${total}] ${p.name} 生成中…`);
+    try {
+      results.push({ ...base, status: 'ok', ...generate(p) });
+    } catch (e) {
+      results.push({ ...base, status: 'failed', error: e.message });
+      errors.push(`${p.name}：${e.message.split('\n')[0]}`);
+      log(`  失敗：${e.message.split('\n')[0]}`);
+    }
+  }
+  const stopReason = errors.length >= MAX_FAILURES
+    ? `失敗 ${errors.length} 次，已終止生圖。原因：\n- ${errors.join('\n- ')}`
+    : null;
+  if (stopReason) log(stopReason);
+  return { results, stopReason };
+}
+
 export function main(argv = process.argv.slice(2)) {
   let opts;
   try {
@@ -192,35 +226,23 @@ export function main(argv = process.argv.slice(2)) {
   if (!status.ok) { console.error(`錯誤：${status.reason}`); process.exit(EXIT.CODEX_UNAVAILABLE); }
   console.error(`Codex：${status.version}｜共 ${todo.length} 張，依序生成`);
 
-  const results = [];
-  for (const p of plan) {
-    if (p.action !== 'generate') {
-      results.push({ name: p.name, section: p.section, status: p.action, file: p.action === 'skip-exists' ? p.out : null });
-      continue;
-    }
-    const n = results.filter((r) => r.status === 'ok' || r.status === 'failed').length + 1;
-    console.error(`[${n}/${todo.length}] ${p.name} 生成中…`);
+  const { results, stopReason } = runPlan(plan, (p) => {
     const started = Date.now();
-    try {
-      const r = generateImage({ prompt: p.prompt, out: p.out, refs: p.refs, timeout: opts.timeout });
-      const record = recordPathFor(r.file);
-      if (!existsSync(record)) {
-        writeFileSync(record, renderRecord({
-          imageName: basename(r.file), date: today(), route: 'codex-cli', model: null,
-          format: r.format, width: r.width, height: r.height, bytes: r.bytes,
-          brief: p.brief, prompt: p.prompt,
-          note: `批次生成（${basename(manifestPath)}）${p.section ? `，對應：${p.section}` : ''}`,
-        }), { encoding: 'utf8', flag: 'wx' });
-      }
-      results.push({ name: p.name, section: p.section, status: 'ok', file: r.file, record, width: r.width, height: r.height, seconds: Math.round((Date.now() - started) / 1000) });
-    } catch (e) {
-      results.push({ name: p.name, section: p.section, status: 'failed', error: e.message });
-      console.error(`  失敗：${e.message.split('\n')[0]}`);
+    const r = generateImage({ prompt: p.prompt, out: p.out, refs: p.refs, timeout: opts.timeout });
+    const record = recordPathFor(r.file);
+    if (!existsSync(record)) {
+      writeFileSync(record, renderRecord({
+        imageName: basename(r.file), date: today(), route: 'codex-cli', model: null,
+        format: r.format, width: r.width, height: r.height, bytes: r.bytes,
+        brief: p.brief, prompt: p.prompt,
+        note: `批次生成（${basename(manifestPath)}）${p.section ? `，對應：${p.section}` : ''}`,
+      }), { encoding: 'utf8', flag: 'wx' });
     }
-  }
+    return { file: r.file, record, width: r.width, height: r.height, seconds: Math.round((Date.now() - started) / 1000) };
+  }, (m) => console.error(m));
 
   const failed = results.filter((r) => r.status === 'failed').length;
-  const summary = { ok: failed === 0, manifest: manifestPath, generated: results.filter((r) => r.status === 'ok').length, failed, results };
+  const summary = { ok: failed === 0, manifest: manifestPath, generated: results.filter((r) => r.status === 'ok').length, failed, ...(stopReason ? { stopReason } : {}), results };
   const resultPath = join(dirname(manifestPath), `${basename(manifestPath, extname(manifestPath))}.result.json`);
   writeFileSync(resultPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
   console.log(JSON.stringify({ ...summary, resultFile: resultPath }, null, 2));
