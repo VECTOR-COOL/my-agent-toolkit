@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 // 生一張圖的統一入口：依圖的類型選 Codex CLI 或 agy（Antigravity CLI），失敗時自動改用另一個（互相備援）。
-// Gemini CLI 是付費途徑，只在 --engine gemini 時使用，不在自動排序與備援裡。
 // 只用 Node 內建模組。結束碼：0 成功、1 參數錯誤、2 兩個途徑都不可用、3 有途徑可用但都生成失敗。
 
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,14 +10,11 @@ import * as agy from './agy-image.mjs';
 import { RATIO_PHRASE } from './batch-codex.mjs';
 import { briefFromSpec, loadSpec } from './build-prompt.mjs';
 import * as codex from './codex-image.mjs';
-import * as gemini from './gemini-image.mjs';
 import { resolveOut } from './image-utils.mjs';
 import { recordPathFor, renderRecord, today } from './write-record.mjs';
 
 export const EXIT = { OK: 0, USAGE: 1, ALL_UNAVAILABLE: 2, ALL_FAILED: 3 };
-export const AUTO_ENGINES = ['codex', 'agy'];
-// gemini 每張都向 API Key 收費，只有使用者指定才用。
-export const ENGINES = [...AUTO_ENGINES, 'gemini'];
+export const ENGINES = ['codex', 'agy'];
 
 // 類型 → 先用哪個。依據見 references/routing.md。
 export const KIND_ORDER = {
@@ -43,14 +39,13 @@ const HELP = `用法：
 
 選項：
   --kind <類型>             ${KINDS.join('、')}（預設 general），決定先用哪個途徑
-  --engine <途徑>           auto（預設，依 --kind）、codex、agy、gemini（付費，Gemini CLI＋API Key）；
-                            指定時仍會在失敗時改用其他途徑（備援只用 codex、agy）
+  --engine <途徑>           auto（預設，依 --kind）、codex、agy；指定時仍會在失敗時改用另一個
   --no-fallback             只用第一個途徑，失敗不換
   --aspect <比例>           ${Object.keys(RATIO_PHRASE).join('、')}
   --ref <圖檔>              參考圖，可重複
   --timeout <秒>            每個途徑的逾時，預設 600
   --overwrite               允許覆寫輸出檔
-  --check                   只檢查各途徑是否可用（不生成、不花錢）
+  --check                   只檢查兩個途徑是否可用
   -h, --help                顯示說明
 
 結束碼：0 成功、1 參數錯誤、2 兩個途徑都不可用、3 都生成失敗`;
@@ -85,7 +80,7 @@ export function parseArgs(argv) {
     }
   }
   if (!KINDS.includes(opts.kind)) throw new Error(`--kind 只能是：${KINDS.join('、')}`);
-  if (!['auto', ...ENGINES].includes(opts.engine)) throw new Error(`--engine 只能是 auto、${ENGINES.join('、')}`);
+  if (!['auto', ...ENGINES].includes(opts.engine)) throw new Error('--engine 只能是 auto、codex、agy');
   if (opts.aspect && !RATIO_PHRASE[opts.aspect]) throw new Error(`--aspect 只能是：${Object.keys(RATIO_PHRASE).join('、')}`);
   if (opts.help || opts.check) return opts;
   if (!opts.prompt && !opts.promptFile) throw new Error('需要 --prompt 或 --prompt-file');
@@ -122,7 +117,7 @@ export function saveSpecArtifacts({ spec, specPath, result, engine }) {
   const saved = {};
   if (!existsSync(record)) {
     writeFileSync(record, renderRecord({
-      imageName: basename(result.file), date: today(), route: `${engine}-cli`, model: null,
+      imageName: basename(result.file), date: today(), route: engine === 'agy' ? 'agy-cli' : 'codex-cli', model: null,
       format: result.format, width: result.width, height: result.height, bytes: result.bytes,
       brief: briefFromSpec(spec), prompt: spec.prompt,
     }), { encoding: 'utf8', flag: 'wx' });
@@ -136,7 +131,7 @@ export function saveSpecArtifacts({ spec, specPath, result, engine }) {
 }
 
 export function engineOrder({ kind = 'general', engine = 'auto', fallback = true }) {
-  const base = engine === 'auto' ? KIND_ORDER[kind] : [engine, ...AUTO_ENGINES.filter((e) => e !== engine)];
+  const base = engine === 'auto' ? KIND_ORDER[kind] : [engine, ...ENGINES.filter((e) => e !== engine)];
   return fallback ? [...base] : [base[0]];
 }
 
@@ -146,12 +141,6 @@ export function promptForCodex(prompt, aspect) {
 }
 
 export const defaultEngines = {
-  gemini: {
-    check: () => gemini.checkGemini(),
-    generate: (o) => gemini.generateImage({
-      prompt: o.prompt, out: o.out, refs: o.refs, aspect: o.aspect, timeout: o.timeout, overwrite: o.overwrite,
-    }),
-  },
   codex: {
     check: () => codex.checkCodex(),
     generate: (o) => codex.generateImage({
@@ -210,7 +199,7 @@ export function main(argv = process.argv.slice(2)) {
   if (opts.check) {
     const report = Object.fromEntries(ENGINES.map((n) => [n, defaultEngines[n].check()]));
     console.log(JSON.stringify(report, null, 2));
-    process.exit(AUTO_ENGINES.some((n) => report[n].ok) ? EXIT.OK : EXIT.ALL_UNAVAILABLE);
+    process.exit(Object.values(report).some((s) => s.ok) ? EXIT.OK : EXIT.ALL_UNAVAILABLE);
   }
   if (opts.promptFile) {
     if (!existsSync(opts.promptFile)) {

@@ -1,6 +1,6 @@
 ---
 name: my-image-generation
-description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再依圖的類型交給本機 Codex CLI 或 Antigravity CLI（agy）生成、兩者互相備援（指定時也能用付費的 Gemini CLI），或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／Gemini CLI／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
+description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再依圖的類型交給本機 Codex CLI 或 Antigravity CLI（agy）生成、兩者互相備援，或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
 ---
 
 # 圖片生成（補 Claude 不能產圖的那一塊）
@@ -79,13 +79,10 @@ graph TD
 
 兩個本機途徑都不可用或都失敗，才依序換網頁途徑。使用者指定途徑時直接用指定的。
 
-**Gemini CLI 是付費途徑**（要裝 `nanobanana` 擴充功能與 Gemini API Key，每張收費）：只在使用者指定「用 Gemini CLI」時用 `--engine gemini`，生成前說明費用並取得同意；不在自動排序與備援裡。細節 [`references/route-gemini-cli.md`](references/route-gemini-cli.md)。
-
 | 順序 | 途徑 | 適合 | 細節 |
 |------|------|------|------|
 | 1 | Codex CLI（本機，已實測） | 文字、版面、插畫；直接存成 PNG；約 80 秒 | [`references/route-codex-cli.md`](references/route-codex-cli.md) |
 | 1 | agy／Antigravity CLI（本機，已實測） | 照片寫實、依參考圖編輯；JPEG；約 70～130 秒 | [`references/route-agy-cli.md`](references/route-agy-cli.md) |
-| 指定才用 | Gemini CLI（本機，**付費**，未實測） | 使用者指定且同意付費時 | [`references/route-gemini-cli.md`](references/route-gemini-cli.md) |
 | 2 | ChatGPT 網頁（已實測） | 本機途徑都不行，或偏好 ChatGPT 畫風；用訂閱額度；約 40 秒、無比例選單 | [`references/route-chatgpt-web.md`](references/route-chatgpt-web.md) |
 | 3 | Gemini 網頁（已實測） | 想用 Google 訂閱或免費額度、Nano Banana 風格；約 20 秒、解析度最高、有比例選單 | [`references/route-gemini-web.md`](references/route-gemini-web.md) |
 | 4 | Google AI Studio 網頁（**需付費 API Key**） | 只在使用者明確要用、且自己已綁好付費 API Key 時；使用者不要 API 就跳過 | [`references/route-ai-studio.md`](references/route-ai-studio.md) |
@@ -111,7 +108,6 @@ graph TD
 | `build-prompt.mjs` | 檢查規格檔有沒有漏填，組出最終 prompt 預覽 | 第 3 步 |
 | `generate-image.mjs` | `--spec <規格檔>` 一次做完：組 prompt、依 kind 選 Codex 或 agy、失敗自動換另一個、在圖旁寫 `.prompt.md` 與 `.spec.md`；`--check` 看兩邊狀態 | 本機途徑，單張圖的預設入口 |
 | `codex-image.mjs` | 檢查 Codex、送 prompt、驗證輸出是圖檔 | 只用 Codex 時 |
-| `gemini-image.mjs` | 檢查 Gemini CLI 與擴充功能、送 prompt、取回圖檔（付費） | 只用 Gemini CLI 時 |
 | `agy-image.mjs` | 檢查 agy、派子代理生圖、等待／接續對話、從 agy 對話目錄找回圖檔 | 只用 agy 時 |
 | `gemini-page.js` | 注入 Gemini 網頁的輔助函式：status、prepare、fill、send、wait、download | Gemini 網頁途徑 |
 | `chatgpt-page.js` | 注入 ChatGPT 網頁的輔助函式，介面同上（prepare 不帶比例） | ChatGPT 網頁途徑 |
@@ -133,7 +129,7 @@ graph TD
 - 檔名：`YYYY-MM-DD-<主題英文短名>[-vN].<副檔名>`，副檔名依實際格式（Codex 多為 png，agy 與 Gemini 為 jpg）。不覆寫既有檔，重生就加版號。
 - 每張圖旁存同名 `.prompt.md`：需求摘要、最終 prompt、使用途徑與模型、日期、修改紀錄，這樣之後能重生或微調。用腳本寫，不要手寫：
   ```bash
-  node <skill 目錄>/scripts/write-record.mjs --image <圖檔> --prompt-file <prompt 檔> --brief-file <需求摘要檔> --route <codex-cli|agy-cli|gemini-cli|chatgpt-web|gemini-web|ai-studio>
+  node <skill 目錄>/scripts/write-record.mjs --image <圖檔> --prompt-file <prompt 檔> --brief-file <需求摘要檔> --route <codex-cli|agy-cli|chatgpt-web|gemini-web|ai-studio>
   ```
   重生或修改後，用 `--append --note "<改了什麼>"` 追加一筆修改紀錄。
 - 要放進 git 的專案，問使用者 `generated-images/` 要不要加進 `.gitignore`。

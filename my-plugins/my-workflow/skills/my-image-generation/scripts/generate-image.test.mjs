@@ -23,14 +23,6 @@ test('engineOrder 依類型排序，指定途徑時另一個當備援', () => {
   for (const order of Object.values(KIND_ORDER)) assert.equal(new Set(order).size, 2);
 });
 
-test('engineOrder：付費的 gemini 只有指定才用，不當別人的備援', () => {
-  for (const order of Object.values(KIND_ORDER)) assert.ok(!order.includes('gemini'));
-  assert.ok(!engineOrder({ kind: 'photo', engine: 'agy' }).includes('gemini'));
-  assert.deepEqual(engineOrder({ kind: 'photo', engine: 'gemini' }), ['gemini', 'codex', 'agy']);
-  assert.deepEqual(engineOrder({ engine: 'gemini', fallback: false }), ['gemini']);
-  assert.equal(parseArgs(['--prompt', 'x', '--out', 'a.png', '--engine', 'gemini']).engine, 'gemini');
-});
-
 test('parseArgs 驗證 kind、engine、aspect', () => {
   const o = parseArgs(['--prompt', 'x', '--out', 'a.png', '--kind', 'photo', '--engine', 'agy', '--aspect', '16:9', '--no-fallback']);
   assert.equal(o.kind, 'photo');

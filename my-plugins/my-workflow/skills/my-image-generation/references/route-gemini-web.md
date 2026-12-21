@@ -58,4 +58,4 @@ prompt 要用 `JSON.stringify` 的形式放進呼叫（例如 `await __imggen.fi
 
 ## Gemini CLI 不是這條途徑
 
-Gemini CLI 是另一條付費途徑（API Key，和網頁版額度分開），見 [`route-gemini-cli.md`](route-gemini-cli.md)。使用者不想用 API 時，就走這份的網頁途徑。
+Gemini CLI 自 2026-06-18 起不能用個人 Google 帳號（含 AI Pro、Ultra）登入（[公告](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)），官方生圖擴充功能又需要付費 API Key，所以本 skill 不用它。本機要用 Gemini 生圖走 [agy](route-agy-cli.md)；不想裝 CLI 就走這份的網頁途徑。

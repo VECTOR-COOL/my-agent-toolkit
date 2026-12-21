@@ -2,6 +2,8 @@
 
 兩個本機 CLI 途徑都能全自動生圖、不需要 API Key，是 Claude 生圖的主力。用 `scripts/generate-image.mjs` 統一呼叫：依圖的類型決定先用哪個，失敗時自動改用另一個。
 
+使用者說「用 Gemini／Gemini CLI 在本機生圖」時指定 `--engine agy`：Gemini CLI 不能用訂閱登入，agy 走使用者的 Google 訂閱。
+
 ## 兩者比較
 
 | 項目 | Codex CLI | agy（Antigravity CLI） |
@@ -28,8 +30,6 @@
 | `general` | 拿不準時 | Codex | 預設 |
 
 使用者指定途徑（「用 Codex」「用 Antigravity／Gemini」）時用 `--engine` 指定，另一個仍當備援；使用者說只要某一個時加 `--no-fallback`。
-
-指定「Gemini CLI」才用 `--engine gemini`：付費、不在上表，見 [`route-gemini-cli.md`](route-gemini-cli.md)。
 
 ## 備援規則
 
@@ -63,7 +63,7 @@ node <skill 目錄>/scripts/generate-image.mjs \
 
 用 `--spec` 時，命令列另外給的選項會覆蓋規格檔（例如 `--engine agy` 強制改用 agy）。
 
-成功輸出 JSON：`engine`（實際用哪個）、`fellBack`、`attempts`、檔案路徑、格式、寬高。寫紀錄時 `--route` 用 `codex-cli`、`agy-cli` 或 `gemini-cli`，對應 `engine`。
+成功輸出 JSON：`engine`（實際用哪個）、`fellBack`、`attempts`、檔案路徑、格式、寬高。寫紀錄時 `--route` 用 `codex-cli` 或 `agy-cli`，對應 `engine`。
 
 ## 暫存位置與媒體庫
 

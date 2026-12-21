@@ -52,7 +52,7 @@ skills:
     keywords: [雲端 agent, Cloud Agent, 開雲端, 派到雲端, 背景 session, 雲端對話, claude --cloud, teleport, create_session, remote-env]
   - name: my-image-generation
     when: 需要產生點陣圖（插畫、照片、海報、封面、文章配圖、改圖）；一律由 Ann 電腦的本地 session 跑 Codex CLI，雲端不裝 Codex，先讀 rules/claude-cloud.md「產圖」
-    keywords: [圖片產生, 生成圖片, 生圖, 畫圖, 圖片, Codex 產圖, agy, Gemini CLI, Nano Banana, ChatGPT 生圖]
+    keywords: [圖片產生, 生成圖片, 生圖, 畫圖, 圖片, Codex 產圖, agy, Nano Banana, ChatGPT 生圖]
   - name: my-subagent
     when: 拆解大任務、派發平行 subagent 與調度驗收
     keywords: [多線, subtask, 多代理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent, /subtask, 平行任務, 分工處理]
