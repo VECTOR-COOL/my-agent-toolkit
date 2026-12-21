@@ -21,7 +21,7 @@ cloud.available: true        # 否則全部只派本機
 環境: fitsRepository 不為 false 且 hosted 為 true   # 對應這個 repo 的環境
 ```
 
-沒有就只派本機 session，略過下面「雲端」整節，不提示錯誤、不硬開。`available: false, reason: not_on_screen` 是對話不在 app 畫面上：請使用者切回對話再派；通知或自動事件觸發的輪次不能開新 session。
+沒有就只派本機 session，略過下面「雲端」整節，不提示錯誤、不硬開。`available: false, reason: not_on_screen` 是對話不在 app 畫面上：下一次她在這個對話說話時直接重試 `start_session`，仍被擋才請她把這個對話打開；不要改叫她自己開 session（2026-12-21，HeadPress 實測重試成功）；通知或自動事件觸發的輪次不能開新 session。
 
 ## 分支
 
