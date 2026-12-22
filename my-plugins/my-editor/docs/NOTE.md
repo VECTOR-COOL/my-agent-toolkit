@@ -4,6 +4,7 @@
 
 ## 目前狀態
 
+- 2026-12-23 隨整庫 `1.32.0` 發版（Ann 說「發版」）：含發文時提交 Search Console。以下各條的「未發版」已過時，以這條為準。
 - 2026-12-23 Ann 要「發文時查 Search Console 有沒有網域，新增文章自動提交」：發文規則加第十節（網站地圖用 API 重送；單篇用 Ann 的 Chrome 按「要求建立索引」，因 Indexing API 不給一般文章用）。尚未實際發文跑過。**未發版**（在 `1.31.0` 之後）。
 - 2026-12-22 Ann（經另一個 session 轉達）要「發文遇到文章頁／Blog／WordPress 支援分類標籤要建分類標籤、slug 翻英文、摘要符合 SEO/GEO」：新增 `references/wordpress-publishing-rules.md`，入口 skill 自動載入。同時把原本「my-editor 一律不寫入 WordPress」（Claude 先前自訂）改成「Ann 要求發文時可寫那一篇，發佈仍需她同意」。限制：Composio 能力沒有指派分類標籤與精選圖片的欄位，要走後台。站上標籤有雜訊詞、近期文章多未分類，清理沒做。未發版。
 
