@@ -16,6 +16,11 @@
       "description": "設計參考與素材：先找案例、拆解設計元素，再找免費現成素材；只用免費來源。"
     },
     {
+      "name": "my-editor",
+      "source": "./my-plugins/my-editor",
+      "description": "小編：以公司自己的寫作習慣寫社群貼文與部落格文章草稿；只產草稿，不發佈。"
+    },
+    {
       "name": "my-wordpress-connector",
       "source": "./my-plugins/my-wordpress-connector",
       "description": "直連 WordPress REST API，驗證帳號、搜尋及讀取已發布文章與頁面。"

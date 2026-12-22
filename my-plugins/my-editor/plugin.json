@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "my-editor",
+  "description": "小編：以公司自己的寫作習慣寫社群貼文與部落格文章草稿，並檢查文稿像不像。只產草稿，不發佈。",
+  "author": { "name": "VECTOR LTD" },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/my-editor/SKILL.md",
+      "interface": {
+        "displayName": "my-editor",
+        "shortDescription": "用公司的文風寫社群貼文與部落格草稿",
+        "developerName": "VECTOR LTD",
+        "category": "Productivity"
+      }
+    }
+  }
+}

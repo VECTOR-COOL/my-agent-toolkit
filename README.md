@@ -1,6 +1,6 @@
 # My Agent Toolkit
 
-**版本：`v1.27.0`**
+**版本：`v1.28.0`**
 
 > VECTOR LTD 可攜式 Agent Skills 套件庫
 
@@ -20,6 +20,10 @@
 ## 設計研究
 
 [my-design](./my-plugins/my-design/README.md) 做設計前先參考案例（自己的 Pinterest 看板、Unsplash）並拆解設計元素，再找免費現成素材；只用免費來源。`my-workflow` 遇到設計需求會提示引用它。
+
+## 小編
+
+[my-editor](./my-plugins/my-editor/README.md) 以公司自己的寫作習慣寫社群貼文與部落格文章草稿，只產草稿、不發佈；`my-editor-voice` 依 vector.cool 已發布文章歸納文風，`my-editor-humanize` 把社群貼文寫成去 AI 味的隨手札記口吻。需求與範圍見 plugin 內 PRD（草案）。
 
 ## 技能目錄
 
