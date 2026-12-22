@@ -101,6 +101,21 @@ test('runPlan：累計失敗 3 次就終止並回報原因，其餘標 aborted',
   assert.match(stopReason, /d：額度用完 d/);
 });
 
+test('runPlan：嚴格串行，上一張結束才開始下一張', () => {
+  const plan = ['a', 'b', 'c'].map((name) => ({ name, section: null, action: 'generate' }));
+  const events = [];
+  let active = 0;
+  runPlan(plan, (p) => {
+    active += 1;
+    assert.equal(active, 1, '同一時間只能有一張在生成');
+    events.push(`start:${p.name}`);
+    events.push(`end:${p.name}`);
+    active -= 1;
+    return {};
+  });
+  assert.deepEqual(events, ['start:a', 'end:a', 'start:b', 'end:b', 'start:c', 'end:c']);
+});
+
 test('runPlan：失敗未達 3 次照常跑完，不帶終止原因', () => {
   const plan = ['a', 'b', 'c'].map((name) => ({ name, section: null, action: 'generate' }));
   const { results, stopReason } = runPlan(plan, (p) => {

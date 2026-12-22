@@ -79,6 +79,7 @@ node <skill 目錄>/scripts/batch-codex.mjs --manifest generated-images/<slug>.m
 ```
 
 - 已存在的圖會跳過，中斷後直接重跑同一個指令就能續做。
+- **一張生完才開始下一張，不並行**（避免限流）：腳本內嚴格依序，不要同時開第二個批次或另外平行呼叫生圖。
 - 單張失敗繼續下一張；**整批累計失敗 3 張就終止**，其餘標 `aborted`，原因寫在 `stopReason`，向使用者回報後由他決定要不要重跑。結束碼 3 代表有失敗，看 `<清單檔名>.result.json` 的 `error`。
 - 每張圖旁都會自動寫 `.prompt.md`。
 
@@ -98,14 +99,14 @@ node <skill 目錄>/scripts/batch-codex.mjs --manifest <清單> --only <名稱1>
 
 `batch-codex.mjs` 只走 Codex。Codex 不可用、或某幾張屬照片寫實／依參考圖編輯（適合 agy，見 [`routing.md`](routing.md)）時：
 
-- **agy**：先跑 `batch-codex.mjs --dry-run` 取得每張的最終 prompt，再逐張用 `generate-image.mjs --engine agy --prompt "<該張 prompt>" --out <該張檔名>.jpg` 生成（備援會自動回到 Codex）。每張約 1～3 分鐘，一次跑一張，不要平行，避免找回圖檔時混到別張。同一組圖混用兩個途徑時畫風會不同，先跟使用者說。
+- **agy**：先跑 `batch-codex.mjs --dry-run` 取得每張的最終 prompt，再逐張用 `generate-image.mjs --engine agy --prompt "<該張 prompt>" --out <該張檔名>.jpg` 生成（備援會自動回到 Codex）。每張約 1～3 分鐘，一次跑一張、上一張結束才跑下一張，不要平行：避免限流，也避免找回圖檔時混到別張。同一組圖混用兩個途徑時畫風會不同，先跟使用者說。
 - **網頁**：使用者指定網頁服務、或本機途徑都不行時，照下列方式：
 
 - 一次處理一張，照途徑檔步驟：`fill` → `send` → `wait` → 記時間（`collect-download.mjs --now`）→ `download` → 收檔。每張都要重新記時間。
 - prompt 用 `buildFinalPrompt` 的同一個規則組：畫面內容 + 比例句 + 風格區塊。可以先跑 `batch-codex.mjs --dry-run`，直接拿輸出裡的 `prompt` 來用。
 - 下載的同意範圍以分鏡表的張數為準（見 SKILL.md 的下載規則）。
 - 每張收檔後用 `write-record.mjs` 寫紀錄，`--route` 填實際途徑。
-- 連續生成可能被服務限速或要求等待；遇到時照實回報，不要一直重試。
+- 連續生成可能被服務限速或要求等待：遇到限流算一次失敗，照實回報，不要立刻重試、不要改成並行硬送（失敗上限見 SKILL.md）。
 
 ## 8. 交付與插入文章
 
