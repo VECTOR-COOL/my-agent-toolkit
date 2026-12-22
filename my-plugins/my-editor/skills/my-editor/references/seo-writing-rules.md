@@ -127,4 +127,4 @@ SEO 是**第二順位**：先為讀者寫、口吻照 `my-editor-voice`；SEO �
 
 - 不改網站設定（sitemap、canonical、noindex、結構化資料外掛）。
 - 不為 SEO 改寫 `my-editor-voice` 的口吻。
-- 不寫入 Yoast 欄位；要寫入前先取得 Ann 同意，並改用低權限帳號（見 `blog-writing-rules.md` 第八節）。
+- Yoast 欄位只在 Ann 要求發文時寫入該篇，照 [`wordpress-publishing-rules.md`](wordpress-publishing-rules.md)。

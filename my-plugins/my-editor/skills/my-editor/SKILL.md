@@ -1,6 +1,6 @@
 ---
 name: my-editor
-description: 小編 plugin 入口：寫、改、審對外文字（社群貼文、部落格文章）時先載入，套用寫作與去 AI 化通則，並自動載入社群文章寫作規則或 Blog 文章寫作規則，再依口吻交給 my-editor-voice（公司文風）或 my-editor-humanize（去 AI 話的隨手札記口吻）。只產草稿，不發佈。用於「寫貼文」「寫部落格」「小編」「改稿」「去 AI 味」「說人話」「寫作規則」「寫作通則」「Blog 寫作規則」「社群寫作規則」「SEO 規則」「SEO」「GEO」「AI 搜尋」「這篇像不像 AI 寫的」時。
+description: 小編 plugin 入口：寫、改、審對外文字（社群貼文、部落格文章）時先載入，套用寫作與去 AI 化通則，並自動載入社群文章寫作規則或 Blog 文章寫作規則，再依口吻交給 my-editor-voice（公司文風）或 my-editor-humanize（去 AI 話的隨手札記口吻）。只產草稿，不發佈。用於「寫貼文」「寫部落格」「小編」「改稿」「去 AI 味」「說人話」「寫作規則」「寫作通則」「Blog 寫作規則」「社群寫作規則」「發文」「發到 WordPress」「分類標籤」「摘要」「SEO 規則」「SEO」「GEO」「AI 搜尋」「這篇像不像 AI 寫的」時。
 ---
 
 # my-editor — 小編入口
@@ -32,6 +32,7 @@ graph TD
    - Blog 文章（vector.cool 部落格、SEO 文章、教學、評論長文）→ [`references/blog-writing-rules.md`](references/blog-writing-rules.md)。
    - Blog 文章同時載入 [`references/seo-writing-rules.md`](references/seo-writing-rules.md)（SEO 規則，依 Google 官方整理；SEO 是第二順位，不為它改口吻）。
    - Blog 文章再載入 [`references/geo-writing-rules.md`](references/geo-writing-rules.md)（GEO 規則：讓 AI 搜尋引用；隨手札記不套）。
+   - **要發到文章頁、Blog、WordPress**（或任何支援分類標籤的地方）→ 再載入 [`references/wordpress-publishing-rules.md`](references/wordpress-publishing-rules.md)：分類標籤、英文 slug、摘要都要做。
    - 同一題材要寫兩種（例如部落格＋社群版），兩份都載入。
 4. 依口吻載入對應 skill：
    - **社群貼文預設走 humanize**（Ann 2026-12-22 決定）：粉專、社團、Threads 的貼文一律先用去 AI 化口吻；隨手札記、去 AI 味 → [`my-editor-humanize`](../my-editor-humanize/SKILL.md)（含檢查腳本，Node 選配）。
@@ -42,7 +43,7 @@ graph TD
 
 ## 要讀公司文章時
 
-用 Composio 的 WordPress 連線**唯讀**取已發布文章（Ann 指示：連 WordPress 優先走 Composio）。先 `COMPOSIO_SEARCH_TOOLS` 查實際工具；不寫入、不改文章。該帳號權限是管理員，所以更要只讀。
+用 Composio 的 WordPress 連線**唯讀**取已發布文章（Ann 指示：連 WordPress 優先走 Composio）。先 `COMPOSIO_SEARCH_TOOLS` 查實際工具；查資料一律唯讀；Ann 要求發文時才依 [`references/wordpress-publishing-rules.md`](references/wordpress-publishing-rules.md) 寫入那一篇。該帳號權限是管理員，寫入範圍要收緊。
 
 ## 方法論
 
