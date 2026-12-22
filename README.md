@@ -23,7 +23,7 @@
 
 ## 小編
 
-[my-editor](./my-plugins/my-editor/README.md) 以公司自己的寫作習慣寫社群貼文與部落格文章草稿，只產草稿、不發佈；第一個 skill `my-editor-voice` 依 vector.cool 已發布文章歸納文風。需求與範圍見 plugin 內 PRD（草案）。
+[my-editor](./my-plugins/my-editor/README.md) 以公司自己的寫作習慣寫社群貼文與部落格文章草稿，只產草稿、不發佈；`my-editor-voice` 依 vector.cool 已發布文章歸納文風，`my-editor-humanize` 把社群貼文寫成去 AI 味的隨手札記口吻。需求與範圍見 plugin 內 PRD（草案）。
 
 ## 技能目錄
 

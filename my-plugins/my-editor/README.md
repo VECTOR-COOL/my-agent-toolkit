@@ -6,6 +6,8 @@ VECTOR LTD 小編 plugin：寫社群貼文與部落格文章**草稿**，不發�
 |-------|------|
 | `my-editor-voice` | 以公司（vector.cool）已發布文章歸納的寫作習慣寫稿、改稿、檢查像不像；四種文體：小編短文、評論長文、個人立場文、教學文 |
 
+| `my-editor-humanize` | 去 AI 話口吻：粉專、社團、Threads 的隨手札記型貼文；場景開頭、一個卡點、一個 emoji、少量諧音錯字；附檢查腳本 `scripts/lint-humanize.mjs`（Node，選配） |
+
 後續 skill（社群與文章的寫作方法、事實查核、配圖）依 PRD 陸續加入。方法論研究稿在 [`docs/guides/writing-methods.md`](docs/guides/writing-methods.md)。
 
 ## 前置
