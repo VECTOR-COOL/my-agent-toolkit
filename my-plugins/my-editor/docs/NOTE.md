@@ -12,6 +12,7 @@
 - Ann 指示（2026-12-22）：連 WordPress 優先走 Composio。
 - 2026-12-22 Ann 要「去 AI 話口吻」：先上網找高星去 AI 味 skill（最高 [blader/humanizer](https://github.com/blader/humanizer) 約 83,379 星，英文，MIT；繁中台灣有 [tentenco/shuorenhua-zh-tw](https://github.com/tentenco/shuorenhua-zh-tw) 14 星），只參考方法與詞表、不照抄；再加上 Ann 貼的規則，建 skill `my-editor-humanize`（規則原文存 `references/ann-rules.md`）與檢查腳本 `scripts/lint-humanize.mjs`（13 個測試通過）。未發版。
 - 2026-12-22 Ann 要「去 AI 化及寫作寫通則」，選「放 my-editor，my-workflow 只留一行指過去」：新增入口 skill `my-editor`＋通則 `skills/my-editor/references/writing-principles.md`（標明哪些是 Ann 說的、從文章歸納的、參考 blader/humanizer 的、Claude 補充的）；`my-editor-voice`、`my-editor-humanize` 都連到通則；`my-workflow` 的 `global.md` 加一行指向本 plugin。未發版。「寫作寫通則」我解讀為「去 AI 化與寫作，寫成通則」，若她原意是別的請她指正。
+- 2026-12-22 Ann 要「Blog 文章寫作規則、社群文章寫作規則，由 my-editor 自動引入」：新增 `skills/my-editor/references/blog-writing-rules.md`、`social-writing-rules.md`，`my-editor` 入口 skill 依平台自動載入。**內容是我依研究稿與她已發布文章整理的初版**，她沒貼自己的規則；她有的話以她的為準併進來。未發版。
 - 注意：Ann 指定的「刻意諧音錯字」與 `my-editor-voice`（寫正確字）規則不同，兩 skill 分開用；Ann 要正式稿時關掉錯字。
 
 ## 待辦
