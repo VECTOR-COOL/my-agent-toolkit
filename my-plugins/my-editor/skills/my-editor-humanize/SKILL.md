@@ -85,6 +85,8 @@ graph TD
 node my-plugins/my-editor/skills/my-editor-humanize/scripts/lint-humanize.mjs --platform fan 草稿.txt
 ```
 
+路徑是在本 repo 根目錄下跑的寫法；從 plugin 安裝時，改用 plugin 根目錄下同一個相對路徑 `skills/my-editor-humanize/scripts/lint-humanize.mjs`。
+
 `--platform` 為 `fan`（粉專）、`group`（社團）或 `threads`；可用標準輸入。腳本檢查：字數、emoji 恰一個、禁用詞、小標／條列／粗體／hashtag 堆疊；並列出這個字數該有幾個錯字與標點。**錯字與標點它數不出來，要人工看。**沒有 Node（網頁、ChatGPT）就只用清單。
 
 自檢清單（Ann 原文）：

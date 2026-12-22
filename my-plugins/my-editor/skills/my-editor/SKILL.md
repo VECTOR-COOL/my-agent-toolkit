@@ -36,7 +36,7 @@ graph TD
 4. 依口吻載入對應 skill：
    - 隨手札記、去 AI 味 → [`my-editor-humanize`](../my-editor-humanize/SKILL.md)（含檢查腳本，Node 選配）。
    - 部落格、評論長文、教學文、要像公司既有文章 → [`my-editor-voice`](../my-editor-voice/SKILL.md)。
-   - 兩者規則不同（錯字、emoji、小標），**不混用**。
+   - 兩者規則不同（錯字、emoji、小標）。同一篇兩個都用時，**骨架與標點以 humanize 為準**，voice 只提供用詞習慣；不把 voice 的小標、粗體帶進札記。
 5. 查事實：題材來自新聞或報告，先讀原始來源；查不到標「需確認」。
 6. 交草稿 ＋ 事實清單 ＋ 待 Ann 確認處。
 
