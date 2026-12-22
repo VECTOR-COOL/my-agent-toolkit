@@ -4,6 +4,8 @@
 
 標記同 [`social-writing-rules.md`](social-writing-rules.md)：**〔Ann〕**＝Ann 明說；**〔文章〕**＝從她已發布文章歸納；**〔官方〕**＝Google 官方說明；**〔需確認〕**；**〔補充〕**＝Claude 補的建議。
 
+GEO（讓 AI 搜尋引用）細則在 [`geo-writing-rules.md`](geo-writing-rules.md)，也一併載入。
+
 SEO 細則（meta 描述、slug、連結、圖片、官方沒說不要當規則的坊間說法）在 [`seo-writing-rules.md`](seo-writing-rules.md)，一併載入。
 
 口吻另載：公司文風走 `my-editor-voice`（評論長文、個人立場文、教學文）。這份只管**選題、標題、結構、連結與圖、發前檢查**。

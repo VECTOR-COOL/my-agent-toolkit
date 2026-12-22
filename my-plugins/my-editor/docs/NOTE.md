@@ -16,6 +16,7 @@
 - 2026-12-22 Ann 要「去 AI 化及寫作寫通則」，選「放 my-editor，my-workflow 只留一行指過去」：新增入口 skill `my-editor`＋通則 `skills/my-editor/references/writing-principles.md`（標明哪些是 Ann 說的、從文章歸納的、參考 blader/humanizer 的、Claude 補充的）；`my-editor-voice`、`my-editor-humanize` 都連到通則；`my-workflow` 的 `global.md` 加一行指向本 plugin。未發版。「寫作寫通則」我解讀為「去 AI 化與寫作，寫成通則」，若她原意是別的請她指正。
 - 2026-12-22 Ann 要「Blog 文章寫作規則、社群文章寫作規則，由 my-editor 自動引入」：新增 `skills/my-editor/references/blog-writing-rules.md`、`social-writing-rules.md`，`my-editor` 入口 skill 依平台自動載入。**內容是我依研究稿與她已發布文章整理的初版**，她沒貼自己的規則；她有的話以她的為準併進來。未發版。
 - 2026-12-22 Ann 要「SEO 規則」：新增 `references/seo-writing-rules.md`（依 Google Search Central 官方頁面，查詢日 2026-12-22，內容來自工具摘要非逐字全文；含 vector.cool 現況：4 篇抽查沒設焦點關鍵片語與自訂 meta 描述、SEO 標題用預設格式），Blog 流程自動載入；`blog-writing-rules.md` 修正了「H1 一個」「slug」兩條的標示。官方沒查到：JSON-LD 是否首選、圖片建議尺寸數值。未發版。
+- 2026-12-22 Ann 要「GEO 規則，上網查熱門 skill 加入」：新增 `references/geo-writing-rules.md`（Google 官方說 AI 摘要不需特別優化、不需 llms.txt；寫法來自 GitHub 熱門 skill 的概念，沒複製內容、其中的百分比數字未查證），Blog 流程自動載入。Ann 另要「文章埋入隱藏文字請 bot 引用出處」：**沒加**，因為 Google 垃圾內容政策列隱藏文字且涵蓋操縱 AI 回應；已在該檔「待決定」寫替代做法（文末可見的出處聲明等），等 Ann 決定。未發版。
 - 注意：Ann 指定的「刻意諧音錯字」與 `my-editor-voice`（寫正確字）規則不同，兩 skill 分開用；Ann 要正式稿時關掉錯字。
 
 ## 待辦
