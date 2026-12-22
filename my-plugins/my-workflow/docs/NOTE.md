@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 未發版（2026-12-21，Ann 說「寫進全域規則」）：`global.md` 的 PRD／checklist 那條補兩點——執行文件一定有 checklist 一節，每個版本只有一份 checklist 掌控進度、Ann 看得到，需求增刪同步更新；文件裡擱置的項目移到最下方。`dual-session.md` 的 `checklist.md` 說明呼應。
 - `1.28.0`（2026-12-22，已發版；Ann 說「發版」）：新增 plugin `my-editor`（小編：入口 skill `my-editor` 與寫作及去 AI 化通則、`my-editor-voice` 公司文風、`my-editor-humanize` 去 AI 話口吻）並登記兩份 marketplace；同版 `global.md`「回覆與可信度」加一行，寫對外文字時指向 plugin `my-editor` 的 skill `my-editor`；通則本體在 `my-plugins/my-editor`，不放進 my-workflow（怕太肥）。
 - `1.27.0`（2026-12-22，已發版；Ann：「codex 優先」）：`my-image-generation` 所有圖的類型都改成 Codex 優先、agy 備援（原本 `photo`、`edit` 是 agy 先）；使用者指定 agy／Gemini 才先用 agy。改 `KIND_ORDER`、測試與 SKILL.md／routing.md。
 - `1.26.1`（2026-12-22，已發版；Ann 要求）：`my-image-generation` 多張圖一律一張生完才生下一張、不並行，避免限流（SKILL.md「多張圖：一張生完才生下一張」；`batch-codex.mjs` 本來就串行，補註解與測試）。遇到限流算一次失敗，併入「失敗上限」。
