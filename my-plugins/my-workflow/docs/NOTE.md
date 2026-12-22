@@ -6,7 +6,7 @@
 
 ## 目前狀態
 
-- `1.31.0`（2026-12-23，已發版；Ann 確認）：`my-editor` 新增文章頁／Blog／WordPress 發文規則（分類標籤、英文 slug、摘要；Ann 要求發文時可寫入該篇，發佈仍需同意）。
+- `1.31.0`（2026-12-23，已發版；Ann 確認）：`my-editor` 新增文章頁／Blog／WordPress 發文規則（分類標籤、英文 slug、摘要、發佈後清網站與 Cloudflare 快取；Ann 要求發文時可寫入該篇，發佈仍需同意）。
 - `1.30.0`（2026-12-22，已發版；Ann 說「發版」）：`my-editor` 新增 SEO 與 GEO 寫作規則（Blog 流程自動載入）；GEO 的出處聲明決定統一放網站版面、不埋隱藏文字；review 修了 README 表格、入口 skill 與 humanize 的矛盾、GEO 適用範圍；社群貼文預設走 `my-editor-humanize`（去 AI 化口吻）。
 - `1.29.0`（2026-12-22，已發版；Ann 說「先發版」）：my-editor 加社群與 Blog 文章寫作規則（入口 skill 自動載入）；同版帶入 Ann 2026-12-21 說「寫進全域規則」的 `global.md` 的 PRD／checklist 那條補兩點——執行文件一定有 checklist 一節，每個版本只有一份 checklist 掌控進度、Ann 看得到，需求增刪同步更新；文件裡擱置的項目移到最下方。`dual-session.md` 的 `checklist.md` 說明呼應。
 - `1.28.0`（2026-12-22，已發版；Ann 說「發版」）：新增 plugin `my-editor`（小編：入口 skill `my-editor` 與寫作及去 AI 化通則、`my-editor-voice` 公司文風、`my-editor-humanize` 去 AI 話口吻）並登記兩份 marketplace；同版 `global.md`「回覆與可信度」加一行，寫對外文字時指向 plugin `my-editor` 的 skill `my-editor`；通則本體在 `my-plugins/my-editor`，不放進 my-workflow（怕太肥）。
