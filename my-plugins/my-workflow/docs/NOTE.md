@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 未發版（2026-12-22，Ann 要「去 AI 化及寫作通則」）：`global.md`「回覆與可信度」加一行，寫對外文字時指向 plugin `my-editor` 的 skill `my-editor`；通則本體在 `my-plugins/my-editor`，不放進 my-workflow（怕太肥）。
 - `1.27.0`（2026-12-22，已發版；Ann：「codex 優先」）：`my-image-generation` 所有圖的類型都改成 Codex 優先、agy 備援（原本 `photo`、`edit` 是 agy 先）；使用者指定 agy／Gemini 才先用 agy。改 `KIND_ORDER`、測試與 SKILL.md／routing.md。
 - `1.26.1`（2026-12-22，已發版；Ann 要求）：`my-image-generation` 多張圖一律一張生完才生下一張、不並行，避免限流（SKILL.md「多張圖：一張生完才生下一張」；`batch-codex.mjs` 本來就串行，補註解與測試）。遇到限流算一次失敗，併入「失敗上限」。
 - `1.26.0`（2026-12-22，已發版；Ann：「超過三次失敗，終止生圖，並回報錯誤原因」）：`my-image-generation` 同一張圖累計失敗 3 次就停（SKILL.md「失敗上限」），`batch-codex.mjs` 整批累計 3 張失敗就中止剩下的。

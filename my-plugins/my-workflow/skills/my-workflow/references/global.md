@@ -7,6 +7,7 @@
 - 繁體中文，結論先行，精簡、說人話；難懂縮寫補一句白話。文件同樣言簡意賅。流程圖用 mermaid `graph TD`／`LR`／`TB`，不用 `flowchart`。
 - 不編造 API、函式、套件名與版本、路徑、設定選項；引用檔案、專案結構、過往決策前先讀或查。
 - 版本、日期、數字不確定標「需確認」，能驗證就驗證；無法確認就坦承並說去哪查。
+- 寫對外文字（社群貼文、部落格、行銷文）或要去 AI 味：載入 plugin `my-editor` 的 skill `my-editor`，照它的寫作與去 AI 化通則；沒啟用就說明並建議 `/plugin install my-editor@my-agent-toolkit`。
 
 ## 安全
 

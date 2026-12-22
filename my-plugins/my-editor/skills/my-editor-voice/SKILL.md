@@ -5,7 +5,7 @@ description: 以 VECTOR COOL 威得數位行銷（Ann）自己的寫作習慣，
 
 # my-editor-voice — 模仿 Ann 的寫作習慣
 
-把題材寫成**像 Ann 寫的**草稿。習慣細節在 [`references/voice-profile.md`](references/voice-profile.md)，可對照的原文範例在 [`references/examples.md`](references/examples.md)；寫之前兩份都讀，不憑印象寫。
+把題材寫成**像 Ann 寫的**草稿。習慣細節在 [`references/voice-profile.md`](references/voice-profile.md)，可對照的原文範例在 [`references/examples.md`](references/examples.md)；寫之前兩份都讀，不憑印象寫。通用的寫作與去 AI 化規則見 [`my-editor` 通則](../my-editor/references/writing-principles.md)。
 
 ```mermaid
 graph TD

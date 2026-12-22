@@ -7,7 +7,7 @@ description: 把社群貼文（粉專、社團、Threads）寫成或改成像真
 
 寫得像真人隨手打的札記，不像報告、不像廣告、不像 AI 生成。**讀出聲來，不像人講話就重寫。**
 
-Ann 指定的規則原文在 [`references/ann-rules.md`](references/ann-rules.md)（2026-12-22），下面是可執行版；兩邊衝突以原文為準。中文 AI 套語與台灣用語見 [`references/ai-tells-zh.md`](references/ai-tells-zh.md)。
+Ann 指定的規則原文在 [`references/ann-rules.md`](references/ann-rules.md)（2026-12-22），下面是可執行版；兩邊衝突以原文為準。中文 AI 套語與台灣用語見 [`references/ai-tells-zh.md`](references/ai-tells-zh.md)。通用的寫作與去 AI 化規則見 [`my-editor` 通則](../my-editor/references/writing-principles.md)。
 
 ```mermaid
 graph TD
