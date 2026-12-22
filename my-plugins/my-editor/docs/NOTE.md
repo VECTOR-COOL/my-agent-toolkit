@@ -4,6 +4,8 @@
 
 ## 目前狀態
 
+- 2026-12-22 隨整庫 `1.28.0` 發版（Ann 說「發版」）：plugin 首次上 `main`，含 skill `my-editor`、`my-editor-voice`、`my-editor-humanize`。PRD 仍是草案。以下各條的「未發版」都已過時，以這條為準。
+
 - 2026-12-22 立案：Ann 決定做獨立 plugin `my-editor`，不併入 `my-workflow`（怕太肥）。第一版範圍：社群貼文與部落格／文章；Email 行銷先不做，需要再加。只服務公司自己的帳號；只產出草稿（暫定）。
 - 2026-12-22 寫了 PRD 草案 [`prd/my-editor.md`](prd/my-editor.md)（狀態：草案／資訊未完整）與方法論研究稿 [`guides/writing-methods.md`](guides/writing-methods.md)（待 Ann 審）。
 - 2026-12-22 Ann 要求「多看幾篇我發的文章，把我寫作習慣寫成 skill」。經 Composio 的 WordPress 連線（唯讀，驗證成功：站 vector.cool、帳號角色管理員）讀 14 篇已發布文章，建立 plugin 骨架（兩份 manifest、README）並登記兩份 marketplace，新增 skill `my-editor-voice`（`SKILL.md`＋`references/voice-profile.md`＋`references/examples.md`）。**未發版**；PRD 仍是草案，骨架因 Ann 這個要求提前建立。
