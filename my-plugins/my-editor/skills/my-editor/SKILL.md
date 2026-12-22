@@ -30,7 +30,7 @@ graph TD
 3. **自動載入平台規則**（不必等使用者要求）：
    - 社群貼文（Facebook、Instagram、Threads、粉專、社團）→ [`references/social-writing-rules.md`](references/social-writing-rules.md)。
    - Blog 文章（vector.cool 部落格、SEO 文章、教學、評論長文）→ [`references/blog-writing-rules.md`](references/blog-writing-rules.md)。
-   - Blog 文章同時載入 [](references/seo-writing-rules.md)（SEO 規則，依 Google 官方整理；SEO 是第二順位，不為它改口吻）。
+   - Blog 文章同時載入 [`references/seo-writing-rules.md`](references/seo-writing-rules.md)（SEO 規則，依 Google 官方整理；SEO 是第二順位，不為它改口吻）。
    - 同一題材要寫兩種（例如部落格＋社群版），兩份都載入。
 4. 依口吻載入對應 skill：
    - 隨手札記、去 AI 味 → [`my-editor-humanize`](../my-editor-humanize/SKILL.md)（含檢查腳本，Node 選配）。
