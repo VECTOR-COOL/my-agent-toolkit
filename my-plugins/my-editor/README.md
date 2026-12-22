@@ -1,6 +1,6 @@
 # my-editor
 
-VECTOR LTD 小編 plugin：寫社群貼文與部落格文章**草稿**，不發佈。需求與範圍見 [`docs/prd/my-editor.md`](docs/prd/my-editor.md)（草案）。
+VECTOR LTD 小編 plugin：寫社群貼文與部落格文章**草稿**，不發佈。需求與範圍見 [`docs/prd/my-editor.md`](docs/prd/my-editor.md)（草案＋）。
 
 | skill | 說明 |
 |-------|------|
