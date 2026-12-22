@@ -1,6 +1,6 @@
 ---
 name: my-image-generation
-description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再依圖的類型交給本機 Codex CLI 或 Antigravity CLI（agy）生成、兩者互相備援，或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
+description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再優先交給本機 Codex CLI 生成，失敗才改用 Antigravity CLI（agy），或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
 ---
 
 # 圖片生成（補 Claude 不能產圖的那一塊）
@@ -70,19 +70,19 @@ graph TD
 
 ## 4. 選途徑
 
-**先用本機兩個 CLI**：Codex CLI 與 agy（Antigravity CLI）都全自動、不需 API Key，依圖的類型決定誰先上，失敗時自動換另一個。路由規則與兩者比較讀 [`references/routing.md`](references/routing.md)，用 `generate-image.mjs` 一次做完選途徑、生成、備援。
+**先用本機兩個 CLI**：Codex CLI 與 agy（Antigravity CLI）都全自動、不需 API Key，**Codex 優先**，失敗時自動換 agy；使用者指定 agy／Gemini 才先用 agy。路由規則與兩者比較讀 [`references/routing.md`](references/routing.md)，用 `generate-image.mjs` 一次做完選途徑、生成、備援。
 
-| 圖的類型（`--kind`） | 先用 | 備援 |
+| 情況 | 先用 | 備援 |
 |------|------|------|
-| 圖中有文字（`text`）、精確版面或要 PNG（`design`）、一般插畫（`illustration`）、拿不準（`general`） | Codex | agy |
-| 照片寫實（`photo`）、依參考圖修改或保持一致（`edit`） | agy | Codex |
+| 所有圖的類型（`--kind`：`text`、`design`、`illustration`、`photo`、`edit`、`general`） | Codex | agy |
+| 使用者指定 agy／Antigravity／Gemini（`--engine agy`） | agy | Codex |
 
 兩個本機途徑都不可用或都失敗，才依序換網頁途徑（仍受第 5 步的失敗上限限制）。使用者指定途徑時直接用指定的。
 
 | 順序 | 途徑 | 適合 | 細節 |
 |------|------|------|------|
 | 1 | Codex CLI（本機，已實測） | 文字、版面、插畫；直接存成 PNG；約 80 秒 | [`references/route-codex-cli.md`](references/route-codex-cli.md) |
-| 1 | agy／Antigravity CLI（本機，已實測） | 照片寫實、依參考圖編輯；JPEG；約 70～130 秒 | [`references/route-agy-cli.md`](references/route-agy-cli.md) |
+| 1 | agy／Antigravity CLI（本機，已實測） | Codex 不可用或失敗時的備援；使用者指定 Gemini 畫風、照片寫實或參考圖編輯時可指定先用；JPEG；約 70～130 秒 | [`references/route-agy-cli.md`](references/route-agy-cli.md) |
 | 2 | ChatGPT 網頁（已實測） | 本機途徑都不行，或偏好 ChatGPT 畫風；用訂閱額度；約 40 秒、無比例選單 | [`references/route-chatgpt-web.md`](references/route-chatgpt-web.md) |
 | 3 | Gemini 網頁（已實測） | 想用 Google 訂閱或免費額度、Nano Banana 風格；約 20 秒、解析度最高、有比例選單 | [`references/route-gemini-web.md`](references/route-gemini-web.md) |
 | 4 | Google AI Studio 網頁（**需付費 API Key**） | 只在使用者明確要用、且自己已綁好付費 API Key 時；使用者不要 API 就跳過 | [`references/route-ai-studio.md`](references/route-ai-studio.md) |

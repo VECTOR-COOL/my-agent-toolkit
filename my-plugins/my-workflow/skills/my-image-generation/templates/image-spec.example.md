@@ -12,7 +12,7 @@
 
 ## 設定
 
-<!-- out 只給檔名時，有設 MY_IMAGE_GEN_LIBRARY 就存進媒體庫。kind 決定先用 Codex 或 agy，見 references/routing.md。ref 可寫多行。 -->
+<!-- out 只給檔名時，有設 MY_IMAGE_GEN_LIBRARY 就存進媒體庫。目前所有 kind 都 Codex 優先、agy 備援，見 references/routing.md。ref 可寫多行。 -->
 
 - out: ⟨YYYY-MM-DD-主題英文短名.png⟩
 - kind: ⟨text｜design｜illustration｜photo｜edit｜general⟩
