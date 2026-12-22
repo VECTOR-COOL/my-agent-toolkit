@@ -15,7 +15,7 @@ graph TD
   R -->|"Blog 文章"| T["自動載入 blog＋seo＋geo 三份規則"]
   S --> C{"口吻"}
   T --> C
-  C -->|"粉專、社團、Threads 隨手札記"| D["my-editor-humanize"]
+  C -->|"社群貼文（預設）"| D["my-editor-humanize"]
   C -->|"部落格、評論、教學、公司文風"| E["my-editor-voice"]
   C -->|"正式文件、價格、法律"| F["只用通則，不放錯字"]
   D --> G["自檢＋交草稿"]
@@ -34,8 +34,8 @@ graph TD
    - Blog 文章再載入 [`references/geo-writing-rules.md`](references/geo-writing-rules.md)（GEO 規則：讓 AI 搜尋引用；隨手札記不套）。
    - 同一題材要寫兩種（例如部落格＋社群版），兩份都載入。
 4. 依口吻載入對應 skill：
-   - 隨手札記、去 AI 味 → [`my-editor-humanize`](../my-editor-humanize/SKILL.md)（含檢查腳本，Node 選配）。
-   - 部落格、評論長文、教學文、要像公司既有文章 → [`my-editor-voice`](../my-editor-voice/SKILL.md)。
+   - **社群貼文預設走 humanize**（Ann 2026-12-22 決定）：粉專、社團、Threads 的貼文一律先用去 AI 化口吻；隨手札記、去 AI 味 → [`my-editor-humanize`](../my-editor-humanize/SKILL.md)（含檢查腳本，Node 選配）。
+   - 部落格、評論長文、教學文，或 Ann 明說要「公司文風」「像公司既有文章」「正式公告」的社群貼文 → [`my-editor-voice`](../my-editor-voice/SKILL.md)。
    - 兩者規則不同（錯字、emoji、小標）。同一篇兩個都用時，**骨架與標點以 humanize 為準**，voice 只提供用詞習慣；不把 voice 的小標、粗體帶進札記。
 5. 查事實：題材來自新聞或報告，先讀原始來源；查不到標「需確認」。
 6. 交草稿 ＋ 事實清單 ＋ 待 Ann 確認處。

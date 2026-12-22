@@ -4,7 +4,7 @@
 
 ## 目前狀態
 
-- 2026-12-22 Ann 要求 review 整個 plugin（衝突與合理性）。已修：README 表格斷行、入口 skill 與 humanize 對「不混用／同時用」的矛盾、GEO 的 FAQ 與無小標評論文的範圍、lint 指令路徑說明。**仍待 Ann 決定**：①社群貼文預設用哪個口吻——humanize（Ann 的去 AI 規則）還是 voice 的「小編短文」（兩者都寫社群貼文，現在靠入口 skill 的「隨手札記」一詞分流，邊界不夠清楚）；②PRD 還是草案，Q-1 至 Q-5 未答，也沒收 SEO、GEO 範圍；③SEO／GEO 的官方描述來自搜尋摘要，沒逐字讀全文。
+- 2026-12-22 Ann 要求 review 整個 plugin（衝突與合理性）。已修：README 表格斷行、入口 skill 與 humanize 對「不混用／同時用」的矛盾、GEO 的 FAQ 與無小標評論文的範圍、lint 指令路徑說明。**仍待 Ann 決定**：①（已決定：社群貼文預設用 humanize，voice 的小編短文改用在部落格轉貼或 Ann 明說公司文風時，已改入口 skill、voice、humanize 三處）；②PRD 還是草案，Q-1 至 Q-5 未答，也沒收 SEO、GEO 範圍；③SEO／GEO 的官方描述來自搜尋摘要，沒逐字讀全文。
 
 - 2026-12-22 隨整庫 `1.29.0` 發版（Ann 說「先發版」）：含社群與 Blog 文章寫作規則。以下各條的「未發版」已過時，以這條為準。
 
