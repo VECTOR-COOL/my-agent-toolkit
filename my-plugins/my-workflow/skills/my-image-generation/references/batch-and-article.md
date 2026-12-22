@@ -97,7 +97,7 @@ node <skill 目錄>/scripts/batch-codex.mjs --manifest <清單> --only <名稱1>
 
 ## 7. agy 與網頁途徑的批次
 
-`batch-codex.mjs` 只走 Codex。Codex 不可用、或某幾張屬照片寫實／依參考圖編輯（適合 agy，見 [`routing.md`](routing.md)）時：
+`batch-codex.mjs` 只走 Codex。Codex 不可用、或使用者指定 agy／Gemini 畫風（見 [`routing.md`](routing.md)）時：
 
 - **agy**：先跑 `batch-codex.mjs --dry-run` 取得每張的最終 prompt，再逐張用 `generate-image.mjs --engine agy --prompt "<該張 prompt>" --out <該張檔名>.jpg` 生成（備援會自動回到 Codex）。每張約 1～3 分鐘，一次跑一張、上一張結束才跑下一張，不要平行：避免限流，也避免找回圖檔時混到別張。同一組圖混用兩個途徑時畫風會不同，先跟使用者說。
 - **網頁**：使用者指定網頁服務、或本機途徑都不行時，照下列方式：

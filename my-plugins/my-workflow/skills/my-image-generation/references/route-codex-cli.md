@@ -39,7 +39,7 @@ node <skill 目錄>/scripts/codex-image.mjs \
 - 輸出檔已存在時腳本會拒絕；改檔名加版號（`-v2`），除非使用者明確要求覆寫才加 `--overwrite`。
 - 腳本在本機系統暫存的獨立目錄裡跑 Codex，不會動到專案其他檔案；成功後才把圖搬到 `--out` 並刪暫存，失敗則把暫存搬到 `MY_IMAGE_GEN_TMPDIR`（有設時）並在錯誤訊息附上路徑。
 - `--out` 只給檔名且設了 `MY_IMAGE_GEN_LIBRARY` 時，成品存進媒體庫。
-- 要依圖的類型自動選 Codex 或 agy、失敗互相備援，改用 `generate-image.mjs`（見 [`routing.md`](routing.md)）。
+- 要 Codex 優先、失敗自動改用 agy，改用 `generate-image.mjs`（見 [`routing.md`](routing.md)）。
 - 一張圖通常要 1～3 分鐘，跑指令時用背景執行或設足夠的逾時時間。
 
 成功時會輸出 JSON：檔案路徑、格式、大小、寬高、Codex 最後訊息。

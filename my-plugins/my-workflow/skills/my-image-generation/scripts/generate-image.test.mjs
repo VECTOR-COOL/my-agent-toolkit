@@ -16,9 +16,10 @@ const script = fileURLToPath(new URL('generate-image.mjs', import.meta.url));
 
 test('engineOrder 依類型排序，指定途徑時另一個當備援', () => {
   assert.deepEqual(engineOrder({ kind: 'text' }), ['codex', 'agy']);
-  assert.deepEqual(engineOrder({ kind: 'photo' }), ['agy', 'codex']);
-  assert.deepEqual(engineOrder({ kind: 'edit' }), ['agy', 'codex']);
-  assert.deepEqual(engineOrder({ kind: 'photo', engine: 'codex' }), ['codex', 'agy']);
+  assert.deepEqual(engineOrder({ kind: 'photo' }), ['codex', 'agy']);
+  assert.deepEqual(engineOrder({ kind: 'edit' }), ['codex', 'agy']);
+  assert.deepEqual(engineOrder({ kind: 'photo', engine: 'agy' }), ['agy', 'codex']);
+  for (const kind of Object.keys(KIND_ORDER)) assert.equal(engineOrder({ kind })[0], 'codex', `${kind} 要 Codex 優先`);
   assert.deepEqual(engineOrder({ kind: 'text', fallback: false }), ['codex']);
   for (const order of Object.values(KIND_ORDER)) assert.equal(new Set(order).size, 2);
 });

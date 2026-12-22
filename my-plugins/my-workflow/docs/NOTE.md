@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-22` · 版本：`v1.26.1` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-22` · 版本：`v1.27.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.27.0`（2026-12-22，已發版；Ann：「codex 優先」）：`my-image-generation` 所有圖的類型都改成 Codex 優先、agy 備援（原本 `photo`、`edit` 是 agy 先）；使用者指定 agy／Gemini 才先用 agy。改 `KIND_ORDER`、測試與 SKILL.md／routing.md。
 - `1.26.1`（2026-12-22，已發版；Ann 要求）：`my-image-generation` 多張圖一律一張生完才生下一張、不並行，避免限流（SKILL.md「多張圖：一張生完才生下一張」；`batch-codex.mjs` 本來就串行，補註解與測試）。遇到限流算一次失敗，併入「失敗上限」。
 - `1.26.0`（2026-12-22，已發版；Ann：「超過三次失敗，終止生圖，並回報錯誤原因」）：`my-image-generation` 同一張圖累計失敗 3 次就停（SKILL.md「失敗上限」），`batch-codex.mjs` 整批累計 3 張失敗就中止剩下的。
 - `1.25.0`（2026-12-21，已發版；Ann：「這應該是全域規則吧，雲端測本地驗證發版」）：`rules/git.md`「發版」加「雲端測試、本機核對後上架」，`dual-session.md` 指過去。起因：雲端 session 建 GitHub Release 一律 403。第一個照做的專案是 HeadPress（`docs/ops/cloud-dispatch-sop.md`）。同日 Ann 補充「這就是全域喜好、我的工作流」：雲端 session 由主 session 自己開，寫進 `preferences.md`、`dual-session.md`。

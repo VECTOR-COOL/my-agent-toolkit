@@ -1,6 +1,6 @@
-# 本機途徑路由：Codex 與 agy 互相備援
+# 本機途徑路由：Codex 優先，agy 備援
 
-兩個本機 CLI 途徑都能全自動生圖、不需要 API Key，是 Claude 生圖的主力。用 `scripts/generate-image.mjs` 統一呼叫：依圖的類型決定先用哪個，失敗時自動改用另一個。
+兩個本機 CLI 途徑都能全自動生圖、不需要 API Key，是 Claude 生圖的主力。用 `scripts/generate-image.mjs` 統一呼叫：**Codex 優先**，失敗時自動改用 agy。
 
 使用者說「用 Gemini／Gemini CLI 在本機生圖」時指定 `--engine agy`：Gemini CLI 不能用訂閱登入，agy 走使用者的 Google 訂閱。
 
@@ -18,15 +18,15 @@
 
 ## 強項與路由
 
-畫風與品質的強項是一般觀察，各家模型會更新；同一類圖若實測結果相反，以實測為準並更新這張表。
+各類型目前都是 Codex 優先，是使用者的偏好，不是品質排名。畫風與品質的強項是一般觀察，各家模型會更新；實測有明顯差異時，把該類型改回 agy 優先並更新這張表。
 
 | `--kind` | 圖的類型 | 先用 | 理由 |
 |----------|---------|------|------|
 | `text` | 圖中要有文字：海報標題、標語、招牌、資訊圖、UI 畫面 | Codex | OpenAI 生圖的文字較準；輸出 PNG、解析度較高方便後製（2026-12 實測：簡單英文短字兩邊都正確，Codex 1254×1254 PNG、agy 1024×1024 JPG 且多了白框；長句與中文字尚未比對） |
 | `design` | 精確版面、指定元素位置、icon 風格、要 PNG 的素材 | Codex | 照指示排版較穩；可指定檔名與 PNG |
 | `illustration` | 一般插畫、角色、場景 | Codex | 兩者都行；Codex 檔名與格式可控、較快，排第一 |
-| `photo` | 照片寫實：產品情境、人像、食物、空間、風景 | agy | Gemini 生圖的寫實光影與質感較自然 |
-| `edit` | 依參考圖修改、延伸、換背景、保持同一角色或產品一致 | agy | Gemini 生圖擅長依參考圖編輯與保持一致 |
+| `photo` | 照片寫實：產品情境、人像、食物、空間、風景 | Codex | 使用者要求 Codex 優先（2026-12-22）；想要 Gemini 生圖的寫實光影與質感時，指定 `--engine agy` |
+| `edit` | 依參考圖修改、延伸、換背景、保持同一角色或產品一致 | Codex | 同上；Codex 以 `-i` 附參考圖，Gemini 擅長保持一致時指定 `--engine agy` |
 | `general` | 拿不準時 | Codex | 預設 |
 
 使用者指定途徑（「用 Codex」「用 Antigravity／Gemini」）時用 `--engine` 指定，另一個仍當備援；使用者說只要某一個時加 `--no-fallback`。

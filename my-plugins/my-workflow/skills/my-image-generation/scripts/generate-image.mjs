@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 生一張圖的統一入口：依圖的類型選 Codex CLI 或 agy（Antigravity CLI），失敗時自動改用另一個（互相備援）。
+// 生一張圖的統一入口：Codex CLI 優先，失敗時自動改用 agy（Antigravity CLI）；使用者指定 --engine agy 才先用 agy。
 // 只用 Node 內建模組。結束碼：0 成功、1 參數錯誤、2 兩個途徑都不可用、3 有途徑可用但都生成失敗。
 
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,13 +16,14 @@ import { recordPathFor, renderRecord, today } from './write-record.mjs';
 export const EXIT = { OK: 0, USAGE: 1, ALL_UNAVAILABLE: 2, ALL_FAILED: 3 };
 export const ENGINES = ['codex', 'agy'];
 
-// 類型 → 先用哪個。依據見 references/routing.md。
+// 類型 → 途徑順序。目前所有類型都是 Codex 優先、agy 備援（使用者要求 Codex 優先，2026-12-22）；
+// 保留類型欄位，日後實測有差異再分開調整。依據見 references/routing.md。
 export const KIND_ORDER = {
   text: ['codex', 'agy'],          // 圖中有文字、標語、海報字、UI、資訊圖：Codex 字比較準、可輸出 PNG
   design: ['codex', 'agy'],        // 精確版面、指定元素位置、icon 風格、要 PNG 的素材
   illustration: ['codex', 'agy'],  // 一般插畫：Codex 可指定檔名與 PNG，排第一
-  photo: ['agy', 'codex'],         // 照片寫實、產品情境、人像、食物、風景
-  edit: ['agy', 'codex'],          // 依參考圖修改、延伸、換背景、保持角色一致
+  photo: ['codex', 'agy'],         // 照片寫實、產品情境、人像、食物、風景（想要 Gemini 畫風時用 --engine agy）
+  edit: ['codex', 'agy'],          // 依參考圖修改、延伸、換背景、保持角色一致（Codex 以 -i 附參考圖）
   general: ['codex', 'agy'],
 };
 export const KINDS = Object.keys(KIND_ORDER);
@@ -38,7 +39,7 @@ const HELP = `用法：
   --out 只給檔名且設了 MY_IMAGE_GEN_LIBRARY 時存進媒體庫；agy 產出 JPEG 時副檔名自動改 .jpg
 
 選項：
-  --kind <類型>             ${KINDS.join('、')}（預設 general），決定先用哪個途徑
+  --kind <類型>             ${KINDS.join('、')}（預設 general）（目前所有類型都 Codex 優先，保留供日後調整）
   --engine <途徑>           auto（預設，依 --kind）、codex、agy；指定時仍會在失敗時改用另一個
   --no-fallback             只用第一個途徑，失敗不換
   --aspect <比例>           ${Object.keys(RATIO_PHRASE).join('、')}
