@@ -10,6 +10,7 @@
 2. **網址**：WordPress slug 或文章網址路徑**翻成英文**。
 3. **摘要**：一定要寫，符合 SEO／GEO 規則。
 4. **清快取**：發佈或更新已公開的文章後，有快取就清掉；Cloudflare 帳戶裡有該網域時，相關網址的快取一併清掉（第九節）。
+5. **提交 Google**：發文時查 Search Console 有沒有該網域；**新增**的文章發佈後自動提交（第十節）。
 
 ## 二、權限界線
 
@@ -73,6 +74,7 @@
 5. 狀態正確：沒有 Ann 同意就不是 `publish`。
 6. **寫入後回讀**文章、分類標籤與 SEO 欄位，回報實際值與沒完成的項目。
 7. 公開內容有變時，網站與 Cloudflare 快取已清（第九節）。
+8. 新文章已提交 Search Console（第十節），沒做到的部分已說明。
 
 ## 九、發佈後清快取〔Ann〕
 
@@ -88,3 +90,15 @@
 4. 清完重新讀取公開網頁，確認內容是新的，回報清了哪些。
 
 **界線**〔補充〕：只清快取。不用 `purge_everything`（要整站清先問 Ann），不改 DNS、快取規則或任何 Cloudflare 設定，不刪任何連結或內容。
+
+## 十、提交 Google Search Console〔Ann〕
+
+每次發文都先查網域；只有**新增文章且已公開**才提交。草稿不提交，排程文章等實際公開後再做，更新舊文不提交〔補充〕。順序在清快取（第九節）之後。
+
+1. **查網域是否存在**：用 Composio `GOOGLE_SEARCH_CONSOLE_LIST_SITES` 找該網域的資源（`sc-domain:網域` 或 `https://網域/`），後面照回傳字串原樣使用。〔現況〕`https://vector.cool/` 已存在，Ann 是擁有者（2026-12-23）。
+2. **找不到**：明說沒提交並問 Ann；不自行新增資源或做擁有權驗證（要改 DNS 或網站檔案）。〔補充〕
+3. **重送網站地圖（自動）**：`GOOGLE_SEARCH_CONSOLE_SUBMIT_SITEMAP`。〔現況〕已登錄 `https://vector.cool/sitemap_index.xml`。
+4. **要求建立索引（自動）**：先用 `GOOGLE_SEARCH_CONSOLE_INSPECT_URL` 查該文章網址；尚未收錄就用 Ann 已登入的 Chrome，在 Search Console 的網址審查按「要求建立索引」，一篇按一次。沒有可用的瀏覽器、要登入、出現驗證或額度用完時停下，回報並附審查結果連結。
+5. **回報**：分開寫網站地圖是否送出、有沒有按要求建立索引。**提交成功不等於已收錄**，不要說「已收錄」。
+
+不用 Google Indexing API：官方限定只給含 `JobPosting` 或 `BroadcastEvent` 的頁面（[Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart)）；一般文章用網站地圖與網址審查（[官方說明](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)）。
