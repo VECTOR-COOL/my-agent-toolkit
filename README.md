@@ -21,6 +21,10 @@
 
 [my-design](./my-plugins/my-design/README.md) 做設計前先參考案例（自己的 Pinterest 看板、Unsplash）並拆解設計元素，再找免費現成素材；只用免費來源。`my-workflow` 遇到設計需求會提示引用它。
 
+## 小編
+
+[my-editor](./my-plugins/my-editor/README.md) 以公司自己的寫作習慣寫社群貼文與部落格文章草稿，只產草稿、不發佈；第一個 skill `my-editor-voice` 依 vector.cool 已發布文章歸納文風。需求與範圍見 plugin 內 PRD（草案）。
+
 ## 技能目錄
 
 | 類型 | 路徑 | 說明 |

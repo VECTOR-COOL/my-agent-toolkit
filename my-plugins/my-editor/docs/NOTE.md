@@ -6,10 +6,13 @@
 
 - 2026-12-22 立案：Ann 決定做獨立 plugin `my-editor`，不併入 `my-workflow`（怕太肥）。第一版範圍：社群貼文與部落格／文章；Email 行銷先不做，需要再加。只服務公司自己的帳號；只產出草稿（暫定）。
 - 2026-12-22 寫了 PRD 草案 [`prd/my-editor.md`](prd/my-editor.md)（狀態：草案／資訊未完整）與方法論研究稿 [`guides/writing-methods.md`](guides/writing-methods.md)（待 Ann 審）。
-- **尚未建立 plugin 骨架**：沒有 manifest、skill，也還沒登記 marketplace；PRD 通過閘門後才做。
+- 2026-12-22 Ann 要求「多看幾篇我發的文章，把我寫作習慣寫成 skill」。經 Composio 的 WordPress 連線（唯讀，驗證成功：站 vector.cool、帳號角色管理員）讀 14 篇已發布文章，建立 plugin 骨架（兩份 manifest、README）並登記兩份 marketplace，新增 skill `my-editor-voice`（`SKILL.md`＋`references/voice-profile.md`＋`references/examples.md`）。**未發版**；PRD 仍是草案，骨架因 Ann 這個要求提前建立。
+- Ann 指示（2026-12-22）：連 WordPress 優先走 Composio。
 
 ## 待辦
 
-- Ann 審方法論研究稿與 PRD，回答 PRD 第 12 節的待決事項。
-- 通過後：擬含 checklist 的執行計畫（`docs/plans/`），再建骨架、skill、登記兩份 marketplace。
+- Ann 審 `my-editor-voice`（四種文體是否抓對、哪些習慣要加減）、方法論研究稿與 PRD，回答 PRD 第 12 節的待決事項。
+- 補樣本：只讀了 14 篇（全站 471 篇）；Facebook、Instagram 原貼文與電子報沒有樣本。
+- 通過後：擬含 checklist 的執行計畫（`docs/plans/`），再加社群與文章的寫作方法、事實查核等 skill。
 - 實測跨 plugin 呼叫 `my-workflow:my-image-generation`。
+- Composio 的 WordPress 連線帳號角色是管理員，能寫能刪；`my-editor` 第一版只讀，要寫入前改用低權限專用帳號。
