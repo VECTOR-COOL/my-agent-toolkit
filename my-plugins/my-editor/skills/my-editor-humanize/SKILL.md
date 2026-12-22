@@ -23,7 +23,7 @@ graph TD
 
 ## 什麼時候用
 
-- 用：粉專、社團、Threads 的隨手札記型貼文；把已有稿子改去 AI 味。
+- 用：粉專、社團、Threads 的貼文**預設用這個**（Ann 2026-12-22 決定）；把已有稿子改去 AI 味。
 - 不用：正式公告、法律或價格說明、教學文裡的指令與設定、需要精準措辭的內容。這類走 [`my-editor-voice`](../my-editor-voice/SKILL.md)，不放錯字。
 - 與 `my-editor-voice` 同時用時：**骨架與標點規則以本 skill 為準**（不用小標、不排比、一個 emoji），`my-editor-voice` 只提供用詞習慣（「老實說」這類口頭轉折、公司場景）。
 
@@ -84,6 +84,8 @@ graph TD
 ```text
 node my-plugins/my-editor/skills/my-editor-humanize/scripts/lint-humanize.mjs --platform fan 草稿.txt
 ```
+
+路徑是在本 repo 根目錄下跑的寫法；從 plugin 安裝時，改用 plugin 根目錄下同一個相對路徑 `skills/my-editor-humanize/scripts/lint-humanize.mjs`。
 
 `--platform` 為 `fan`（粉專）、`group`（社團）或 `threads`；可用標準輸入。腳本檢查：字數、emoji 恰一個、禁用詞、小標／條列／粗體／hashtag 堆疊；並列出這個字數該有幾個錯字與標點。**錯字與標點它數不出來，要人工看。**沒有 Node（網頁、ChatGPT）就只用清單。
 
