@@ -74,5 +74,5 @@ SEO 細則（meta 描述、slug、連結、圖片、官方沒說不要當規則�
 
 ## 八、發佈
 
-- 只交**草稿**，不發佈、不排程。
-- 要讀公司既有文章，用 Composio 的 WordPress 連線**唯讀**；該帳號是管理員權限，所以不寫入、不改文章。要寫入草稿前，先改用低權限專用帳號並取得 Ann 同意。
+- 預設只交**草稿**；發佈、排程要 Ann 同意。Ann 要求發文時照 [`wordpress-publishing-rules.md`](wordpress-publishing-rules.md)（分類標籤、英文 slug、摘要）。
+- 要讀公司既有文章，用 Composio 的 WordPress 連線**唯讀**；該帳號是管理員權限，寫入只限 Ann 要求的那一篇；建議之後改用低權限專用帳號。

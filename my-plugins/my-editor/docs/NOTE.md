@@ -4,8 +4,11 @@
 
 ## 目前狀態
 
+- 2026-12-22 Ann（經另一個 session 轉達）要「發文遇到文章頁／Blog／WordPress 支援分類標籤要建分類標籤、slug 翻英文、摘要符合 SEO/GEO」：新增 `references/wordpress-publishing-rules.md`，入口 skill 自動載入。同時把原本「my-editor 一律不寫入 WordPress」（Claude 先前自訂）改成「Ann 要求發文時可寫那一篇，發佈仍需她同意」。限制：Composio 能力沒有指派分類標籤與精選圖片的欄位，要走後台。站上標籤有雜訊詞、近期文章多未分類，清理沒做。未發版。
+
 - 2026-12-22 Ann 要求 review 整個 plugin（衝突與合理性）。已修：README 表格斷行、入口 skill 與 humanize 對「不混用／同時用」的矛盾、GEO 的 FAQ 與無小標評論文的範圍、lint 指令路徑說明。**仍待 Ann 決定**：①（已決定：社群貼文預設用 humanize，voice 的小編短文改用在部落格轉貼或 Ann 明說公司文風時，已改入口 skill、voice、humanize 三處）；②PRD 還是草案，Q-1 至 Q-5 未答，也沒收 SEO、GEO 範圍；③SEO／GEO 的官方描述來自搜尋摘要，沒逐字讀全文。
 
+- 2026-12-23 隨整庫 `1.31.0` 發版（Ann 確認）：含 WordPress 發文規則與發佈後清快取（LiteSpeed 與 Cloudflare 依網址清除；Ann 原話「刪除相關域的連結」解讀為清相關網址快取，不動 DNS 與連結）。以下各條的「未發版」已過時，以這條為準。
 - 2026-12-22 隨整庫 `1.30.0` 發版（Ann 說「發版」）：含 SEO、GEO 規則、review 修正與社群預設口吻決定。以下各條的「未發版」已過時，以這條為準。
 - 2026-12-22 隨整庫 `1.29.0` 發版（Ann 說「先發版」）：含社群與 Blog 文章寫作規則。以下各條的「未發版」已過時，以這條為準。
 
