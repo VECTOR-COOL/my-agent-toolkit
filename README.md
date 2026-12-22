@@ -1,6 +1,6 @@
 # My Agent Toolkit
 
-**版本：`v1.29.0`**
+**版本：`v1.30.0`**
 
 > VECTOR LTD 可攜式 Agent Skills 套件庫
 
