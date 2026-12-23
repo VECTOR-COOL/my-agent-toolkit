@@ -11,6 +11,7 @@
 3. **摘要**：一定要寫，符合 SEO／GEO 規則。
 4. **清快取**：發佈或更新已公開的文章後，有快取就清掉；Cloudflare 帳戶裡有該網域時，相關網址的快取一併清掉（第九節）。
 5. **提交 Google**：發文時查 Search Console 有沒有該網域；**新增**的文章發佈後自動提交（第十節）。
+6. **封面與列表圖**：發文的地方（不限 WordPress）支援封面、精選圖片或列表圖時，依內文產生一張並放上去（第十一節）。
 
 ## 二、權限界線
 
@@ -56,6 +57,7 @@
 |------|--------------------------|
 | 建立／更新文章（標題、內文、摘要、slug、狀態、日期、作者） | `core-experimental/content-create`、`content-update` |
 | 新建分類、標籤 | `core-experimental/term-create` |
+| 上傳圖片到媒體庫（含 alt） | `core-experimental/media-upload`、`media-update` |
 | 查分類、標籤 | `core-experimental/terms-query`、`ai/get-post-terms` |
 | meta description、SEO 標題 | `yoast-seo/update-post-seo-data` |
 | **把分類、標籤指派給文章** | **沒有欄位可設**，走 WordPress 後台 |
@@ -70,7 +72,7 @@
 1. 分類不是「未分類」，標籤 3–6 個、沒有重複或黏在一起的詞。
 2. slug 是英文。
 3. 摘要與 meta description 已填。
-4. 圖片有 alt、精選圖片已設（或明說待 Ann 設）。
+4. 圖片有 alt、封面與列表圖已依第十一節放上（或明說待 Ann 設）。
 5. 狀態正確：沒有 Ann 同意就不是 `publish`。
 6. **寫入後回讀**文章、分類標籤與 SEO 欄位，回報實際值與沒完成的項目。
 7. 公開內容有變時，網站與 Cloudflare 快取已清（第九節）。
@@ -102,3 +104,14 @@
 5. **回報**：分開寫網站地圖是否送出、有沒有按要求建立索引。**提交成功不等於已收錄**，不要說「已收錄」。
 
 不用 Google Indexing API：官方限定只給含 `JobPosting` 或 `BroadcastEvent` 的頁面（[Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart)）；一般文章用網站地圖與網址審查（[官方說明](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)）。
+
+## 十一、封面與列表圖〔Ann〕
+
+適用所有發文平台，不限 WordPress；平台沒有這類欄位就略過並說明。
+
+1. **何時做**：新文章，或舊文沒有封面時。Ann 有給圖就用她的；已有封面不換，除非她要求。〔補充〕
+2. **依內文產生**：讀完全文，挑一個主題畫面寫成生圖 prompt。預設圖上不放字（生成的文字容易亂碼），不畫真實人物、他人商標或角色。〔Ann／補充〕
+3. **產生方式**：載入 `my-workflow` 的 skill `my-image-generation`（本機 Codex CLI，或 Ann 已登入的 ChatGPT／Gemini）。付費服務要先說費用、經她同意。兩條路都走不了就交出 prompt 並明說沒產圖。〔補充〕
+4. **規格**：比例照該平台封面與列表版位（先看站上既有文章的圖；看不出來用 1200×630），重要內容置中，免得列表裁切。存圖用英文檔名，alt 描述畫面。〔補充〕
+5. **放上去**：上傳媒體庫後設為封面／列表圖。〔現況〕WordPress 能力清單可上傳，但沒有指定精選圖片的欄位，要用 Ann 已登入的瀏覽器到後台設。
+6. **確認**：回讀文章頁與列表頁看圖有出現；發佈前把圖連同草稿給 Ann 看。已公開文章換圖後照第九節清快取。

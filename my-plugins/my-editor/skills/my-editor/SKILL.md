@@ -32,7 +32,7 @@ graph TD
    - Blog 文章（vector.cool 部落格、SEO 文章、教學、評論長文）→ [`references/blog-writing-rules.md`](references/blog-writing-rules.md)。
    - Blog 文章同時載入 [`references/seo-writing-rules.md`](references/seo-writing-rules.md)（SEO 規則，依 Google 官方整理；SEO 是第二順位，不為它改口吻）。
    - Blog 文章再載入 [`references/geo-writing-rules.md`](references/geo-writing-rules.md)（GEO 規則：讓 AI 搜尋引用；隨手札記不套）。
-   - **要發到文章頁、Blog、WordPress**（或任何支援分類標籤的地方）→ 再載入 [`references/wordpress-publishing-rules.md`](references/wordpress-publishing-rules.md)：分類標籤、英文 slug、摘要、發佈後清快取與提交 Search Console 都要做。
+   - **要發到文章頁、Blog、WordPress**（或任何能發文的平台）→ 再載入 [`references/wordpress-publishing-rules.md`](references/wordpress-publishing-rules.md)：分類標籤、英文 slug、摘要、依內文產生封面／列表圖、發佈後清快取與提交 Search Console 都要做。
    - 同一題材要寫兩種（例如部落格＋社群版），兩份都載入。
 4. 依口吻載入對應 skill：
    - **社群貼文預設走 humanize**（Ann 2026-12-22 決定）：粉專、社團、Threads 的貼文一律先用去 AI 化口吻；隨手札記、去 AI 味 → [`my-editor-humanize`](../my-editor-humanize/SKILL.md)（含檢查腳本，Node 選配）。

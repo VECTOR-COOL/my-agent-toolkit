@@ -4,7 +4,7 @@ VECTOR LTD 小編 plugin：寫社群貼文與部落格文章**草稿**，不發�
 
 | skill | 說明 |
 |-------|------|
-| `my-editor` | 入口：先讀「寫作與去 AI 化通則」（`references/writing-principles.md`），**自動載入**社群文章寫作規則（`social-writing-rules.md`）或 Blog 文章寫作規則（`blog-writing-rules.md`）、SEO 規則（`seo-writing-rules.md`）與 GEO 規則（`geo-writing-rules.md`）；發到文章頁／Blog／WordPress 時另載發文規則（`wordpress-publishing-rules.md`：分類標籤、英文 slug、摘要、發佈後清快取、新文章提交 Search Console），再依口吻分流到下面兩個 skill |
+| `my-editor` | 入口：先讀「寫作與去 AI 化通則」（`references/writing-principles.md`），**自動載入**社群文章寫作規則（`social-writing-rules.md`）或 Blog 文章寫作規則（`blog-writing-rules.md`）、SEO 規則（`seo-writing-rules.md`）與 GEO 規則（`geo-writing-rules.md`）；發到文章頁／Blog／WordPress 時另載發文規則（`wordpress-publishing-rules.md`：分類標籤、英文 slug、摘要、依內文產生封面圖、發佈後清快取、新文章提交 Search Console），再依口吻分流到下面兩個 skill |
 | `my-editor-voice` | 以公司（vector.cool）已發布文章歸納的寫作習慣寫稿、改稿、檢查像不像；四種文體：小編短文、評論長文、個人立場文、教學文 |
 | `my-editor-humanize` | 去 AI 話口吻：粉專、社團、Threads 的隨手札記型貼文；場景開頭、一個卡點、一個 emoji、少量諧音錯字；附檢查腳本 `scripts/lint-humanize.mjs`（Node，選配） |
 
