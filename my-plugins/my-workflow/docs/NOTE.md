@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 下一版（`develop`，未發版）：PRD 寫完先停，等 Ann 人工審閱、說開始才擬執行計畫（`planning.md`、`global.md`、`work-stages.md`、`my-create-prd`；Ann 2026-12-22）。
 - `1.33.0`（2026-12-23，已發版；Ann 語音確認）：`my-editor` 發文時依內文產生封面與列表圖（不限 WordPress，走 `my-image-generation`）。
 - `1.32.0`（2026-12-23，已發版；Ann 說「發版」）：`my-editor` 發文規則加上 Search Console（查網域；新文章公開後重送網站地圖並要求建立索引）。
 - `1.31.0`（2026-12-23，已發版；Ann 確認）：`my-editor` 新增文章頁／Blog／WordPress 發文規則（分類標籤、英文 slug、摘要、發佈後清網站與 Cloudflare 快取；Ann 要求發文時可寫入該篇，發佈仍需同意）。
