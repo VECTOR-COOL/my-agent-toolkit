@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-22` · 版本：`v1.32.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-22` · 版本：`v1.33.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.33.0`（2026-12-23，已發版；Ann 語音確認）：`my-editor` 發文時依內文產生封面與列表圖（不限 WordPress，走 `my-image-generation`）。
 - `1.32.0`（2026-12-23，已發版；Ann 說「發版」）：`my-editor` 發文規則加上 Search Console（查網域；新文章公開後重送網站地圖並要求建立索引）。
 - `1.31.0`（2026-12-23，已發版；Ann 確認）：`my-editor` 新增文章頁／Blog／WordPress 發文規則（分類標籤、英文 slug、摘要、發佈後清網站與 Cloudflare 快取；Ann 要求發文時可寫入該篇，發佈仍需同意）。
 - `1.30.0`（2026-12-22，已發版；Ann 說「發版」）：`my-editor` 新增 SEO 與 GEO 寫作規則（Blog 流程自動載入）；GEO 的出處聲明決定統一放網站版面、不埋隱藏文字；review 修了 README 表格、入口 skill 與 humanize 的矛盾、GEO 適用範圍；社群貼文預設走 `my-editor-humanize`（去 AI 化口吻）。
