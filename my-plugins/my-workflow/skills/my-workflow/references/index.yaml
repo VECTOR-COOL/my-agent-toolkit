@@ -87,8 +87,14 @@ rules:
     when: 寫腳本、產生測試檔或臨時檔、編輯設定檔
     keywords: [.mjs, scripts/tmp, JSONC, 清理暫存]
   - file: rules/dual-session.md
-    when: 派子代理或子 session、挑模型、驗收合併、版本 checklist
-    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 挑模型, 跨 repo, checklist, 子代理, subagent]
+    when: 派子代理或子 session、分支、版本 checklist
+    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 跨 repo, checklist, 子代理, subagent]
+  - file: rules/models.md
+    when: 派子代理、session、工作流程前挑模型
+    keywords: [挑模型, 選模型, 模型級別, 其他家模型, Codex, Gemini, ultracode, effort]
+  - file: rules/acceptance.md
+    when: 驗收子代理或子 session 交回的工作
+    keywords: [驗收, 交回, 受影響的測試, 退回重做]
   - file: rules/preferences.md
     when: 照使用者喜好做事、回想習慣偏好、做法偏離自訂規則時
     keywords: [喜好, 習慣, 偏好, 督促, 提醒, ADHD, 白話, 提示卡]
@@ -99,5 +105,8 @@ rules:
     when: 安裝套件、第三方 skill 或 rule
     keywords: [npm, pip, brew, 授權]
   - file: rules/tools.md
-    when: 用外部服務或 MCP、授權或連線失敗、寄信、對外文字、公司資料
-    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料, 對外文字, 社群貼文, 部落格, 行銷文, 去 AI 味, my-editor]
+    when: 用外部服務或 MCP、授權或連線失敗、對外文字
+    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 對外文字, 社群貼文, 部落格, 行銷文, 去 AI 味, my-editor]
+  - file: rules/company.md
+    when: 公司資料、聯絡人、寄信與草稿
+    keywords: [通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料]

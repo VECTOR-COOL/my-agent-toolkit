@@ -95,7 +95,7 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 
 | 編號 | 日期 | 關鍵句 | 搬移前位置 | 全文位置 | 狀態 |
 |------|------|--------|------------|----------|------|
-| R1 | 2026-12-31 | `強的模型打地基`、`只改需要的段落` | `global.md:23`、`rules/dual-session.md:44`（只有前半） | `rules/models.md` | 待寫入（T8 拆出；全文現在在 `rules/dual-session.md`） |
+| R1 | 2026-12-31 | `強的模型打地基`、`只改需要的段落` | `global.md:23`、`rules/dual-session.md:44`（只有前半） | `rules/models.md` | 已在 |
 | R2 | 2026-12-31 | `清上下文`、`主動提醒` | `global.md:24` | `rules/progress.md` | 已在 |
 | R3 | 2026-12-22 | `PRD 寫完先停`、`待擁有者人工審閱` | `rules/planning.md:32`、`global.md:27` | `rules/planning.md` | 已在 |
 | R4 | 2026-12-21 | `擱置的項目移到最下方`、`只有一份` | `global.md:27`、`rules/dual-session.md:114`（缺「只有一份」） | `rules/dual-session.md` | 已在 |
@@ -103,9 +103,9 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R6 | 2026-12-14 | `一張卡一個決定` | `global.md:33` | `rules/planning.md` | 已在 |
 | R7 | 2026-12-19 | `只對一個主 session` | `rules/dual-session.md:5-7`、`rules/preferences.md:21` | `rules/dual-session.md` | 已在 |
 | R8 | 2026-12-21 | `直接重試` | `rules/dual-session.md:24` | `rules/dual-session.md` | 已在 |
-| R9 | 2026-12-21、2026-12-31 | `明確指定模型`、`以級別為準` | `rules/dual-session.md:44` | `rules/models.md` | 待寫入（T8） |
-| R10 | 2026-12-31 | `派給其他家模型`、`程式碼會傳到該供應商` | `rules/dual-session.md:55-59` | `rules/models.md` | 待寫入（T8） |
-| R11 | 2026-12-31 | `只跑受影響的測試` | `rules/dual-session.md:125` | `rules/acceptance.md` | 待寫入（T8） |
+| R9 | 2026-12-21、2026-12-31 | `明確指定模型`、`以級別為準` | `rules/dual-session.md:44` | `rules/models.md` | 已在 |
+| R10 | 2026-12-31 | `派給其他家模型`、`程式碼會傳到該供應商` | `rules/dual-session.md:55-59` | `rules/models.md` | 已在 |
+| R11 | 2026-12-31 | `只跑受影響的測試` | `rules/dual-session.md:125` | `rules/acceptance.md` | 已在 |
 | R12 | 2026-12-14 | `合併後刪遠端分支` | `rules/git.md:22` | `rules/git.md` | 已在 |
 | R13 | 2026-12-12 | `一次做完，不只打 tag` | `rules/git.md:29` | `rules/git.md` | 已在 |
 | R14 | 2026-12-21 | `雲端測試、本機核對後上架` | `rules/git.md:32`、`rules/preferences.md:22` | `rules/git.md` | 已在 |

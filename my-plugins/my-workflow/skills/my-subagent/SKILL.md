@@ -39,7 +39,7 @@ graph TD
 
 ## 選模型與思考程度
 
-由主線（父 agent）照 [`rules/dual-session.md`](../../rules/dual-session.md)「挑模型」的級別表，為每個子任務明確指定模型，挑能勝任而且最省的。驗收不過、原因是能力不足時，追派先提高思考程度，再換強一級。
+由主線（父 agent）照 [`rules/models.md`](../../rules/models.md) 的級別表，為每個子任務明確指定模型，挑能勝任而且最省的。驗收不過、原因是能力不足時，追派先提高思考程度，再換強一級。
 
 在派發的呼叫參數裡設定，不寫在派發單裡。Claude Code 的 `Agent` 工具用 `model` 與 `effort`；`subagent_type: "fork"` 一律沿用主線模型。其他客戶端用對應設定，沒有就沿用預設。
 
@@ -65,7 +65,7 @@ subagent 看不到這段對話，派發單就是它知道的全部。照這個�
 
 1. 看實際變更（例如 `git diff`、讀檔），不只看回報文字。
 2. 對照「完成標準」逐項檢查，並確認沒有改到範圍外的檔案。
-3. 能自己跑驗證（受影響的測試、build、lint）就自己跑一次；雲端 session 交回的分支照 [`rules/dual-session.md`](../../rules/dual-session.md)「驗收」。
+3. 能自己跑驗證（受影響的測試、build、lint）就自己跑一次；雲端 session 交回的分支照 [`rules/acceptance.md`](../../rules/acceptance.md)。
 4. 不合格：寫出具體哪裡不合格與要怎麼改，追派。同一項最多追派 2 次，仍不行就主線接手；主線也決定不了就照全域規則通知協調者。
 
 ## 收尾

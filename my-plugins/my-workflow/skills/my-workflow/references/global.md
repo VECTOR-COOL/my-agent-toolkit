@@ -48,11 +48,14 @@
 | 審查程式碼、變更檔案、Git diff 或 PR | `rules/code-review.md` |
 | 任務完成、審查通過、準備交付或驗收 | `rules/wrap-up.md` |
 | 寫腳本、產生測試檔或臨時檔、編輯設定檔 | `rules/files-and-scripts.md` |
-| 派子代理或子 session、挑模型、驗收合併、版本 checklist | `rules/dual-session.md` |
+| 派子代理或子 session、分支、版本 checklist | `rules/dual-session.md` |
+| 派子代理、session、工作流程前挑模型 | `rules/models.md` |
+| 驗收子代理或子 session 交回的工作 | `rules/acceptance.md` |
 | 照使用者喜好做事、回想習慣偏好、做法偏離自訂規則時 | `rules/preferences.md` |
 | 使用者說「列入排程任務」「加入排程任務」或同義說法 | `rules/schedule-task.md` |
 | 安裝套件、第三方 skill 或 rule | `rules/install.md` |
-| 用外部服務或 MCP、授權或連線失敗、寄信、對外文字、公司資料 | `rules/tools.md` |
+| 用外部服務或 MCP、授權或連線失敗、對外文字 | `rules/tools.md` |
+| 公司資料、聯絡人、寄信與草稿 | `rules/company.md` |
 <!-- route-table:end -->
 
 其他任務看 skill 說明，只載最貼近的一個；看不到說明時查 `skills/my-workflow/references/index.yaml`。與第三方 plugin 衝突以專案根 `AGENTS.md` 為準。
