@@ -1,6 +1,6 @@
 # Claude Code 專屬：主 session 與子 session 分工開發
 
-使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。
+使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。例外：「挑模型」與「驗收」兩節，任何平台派子代理或雲端 session 時也適用。
 
 ## 核心原則（Ann 2026-12-19）
 
@@ -112,7 +112,7 @@ echo "TIMEOUT"; exit 1   # 約 25 分逾時
 session 的回報只是回報。主 session 逐項看過才算完成：
 
 1. **diff 只改了該改的檔**（沒有順手改別的、沒有建置輸出、沒有 secrets）。
-2. **自己重跑專案的驗證**（專案 `AGENTS.md` 寫的那幾個指令），不以回報的結果為準。
+2. **只跑受影響的測試**，不重跑完整測試（Ann 2026-12-31）：派工單要子 session 交回前跑完整測試，回報附測的 commit 與通過、失敗、略過數；沒附完整結果，或交回後又改了程式，就退回補跑。專案沒有「只跑受影響測試」的指令時，跑改動檔案對應的測試檔，對不出來就跑完整測試。發版、部署、合併 `main` 前一定全跑。
 3. **議題或計劃檔的驗收條件**逐條對。
 4. **索引、文件與交接紀錄跟上**（專案自己的規範）。
 5. 外部成品該對齊的有對齊。
