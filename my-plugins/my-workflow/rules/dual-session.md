@@ -1,6 +1,6 @@
 # Claude Code 專屬：主 session 與子 session 分工開發
 
-使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。例外：「挑模型」與「驗收」兩節，任何平台派子代理或雲端 session 時也適用。
+使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。例外：「挑模型」「派給其他家模型」「驗收」三節，任何平台派子代理或雲端 session 時也適用。
 
 ## 核心原則（Ann 2026-12-19）
 
@@ -51,6 +51,16 @@ name: <repo縮寫>-local / <repo縮寫>-cloud       # [a-z0-9-]、24 字元內�
 | 最省（`haiku`） | 搜尋與讀檔、跑檢查與測試、排版整理、批次改字、更新勾選清單 |
 
 做不好先提高思考程度（`effort`，平常不給），再換強一級。
+
+## 派給其他家模型（Ann 2026-12-31）
+
+Codex、Gemini 等非 Claude 模型也能接任務，計畫照 `rules/planning.md` 寫到任何模型都能照做。
+
+- **程式碼會傳到該供應商**（OpenAI、Google 等）：客戶專案要 Ann 先確認合約允許才派，沒確認一律不派。
+- 憑證、客戶資料、正式環境設定不給任何外部模型。
+- 工具由派工的主 session 依任務挑；模型照能力對到上面同一套四級，派發單寫明實際用的工具與模型。不熟的模型先從範圍小、有測試把關的任務開始。
+- 同一份派發單、同一套驗收；不管誰寫的，最後由「強」級模型驗收，合併與發版權限不下放。
+- 各工具都以 `AGENTS.md` 當入口，專案規則不要只寫在單一供應商專用的檔案裡。
 
 ## 本機 session
 

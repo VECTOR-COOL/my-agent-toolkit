@@ -6,6 +6,7 @@
 
 ## 目前狀態
 
+- 下一版（`develop`，未發版）：計畫範本加可單獨交出的任務欄位、派給其他家模型的條件（`planning.md`、`dual-session.md`）。**發版前要先做完**：開場注入超過 hook 10,000 字上限（2026-12-31 實測 12,105 字，模型只看到前段預覽），等 vCloud 的精簡清單一起修並加測試（Ann：「修好之後再發版」，轉述）。
 - 下一版（`develop`，未發版）：派工挑模型改四級（頂級／強／中階／最省，表在 `dual-session.md`）、文件只讀只改需要的段落（`global.md`、`my-subagent`、`planning.md` 等同步；Ann 2026-12-31，依全域 `CLAUDE.md`）。同批加清上下文時機（`global.md`）與驗收只跑受影響測試（`dual-session.md`、`my-subagent`、`my-cloud-agent`）。
 - 下一版（`develop`，未發版）：PRD 寫完先停，等 Ann 人工審閱、說開始才擬執行計畫（`planning.md`、`global.md`、`work-stages.md`、`my-create-prd`；Ann 2026-12-22）。
 - `1.33.0`（2026-12-23，已發版；Ann 語音確認）：`my-editor` 發文時依內文產生封面與列表圖（不限 WordPress，走 `my-image-generation`）。
