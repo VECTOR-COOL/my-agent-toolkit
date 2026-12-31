@@ -4,6 +4,10 @@
 
 - 先看 Composio MCP 有沒有對應工具，有就用。沒有、沒接上或呼叫失敗，先說 Composio 這步的結果，再改用該服務自己的 MCP 或其他已接上的工具。本機檔案、Git、專案腳本不走 Composio。
 
+## 對外文字
+
+寫對外文字（社群貼文、部落格、行銷文）或要去 AI 味：載入 plugin `my-editor` 的 skill `my-editor`，照它的寫作與去 AI 化通則；沒啟用就說明並建議 `/plugin install my-editor@my-agent-toolkit`。
+
 ## 公司資料：優先查 Notion「威得數位的工作空間」
 
 查任何和公司有關的資料（公司與客戶、聯絡人、專案、員工、SOP、操作手冊、公司固定資訊），**先到 Notion「威得數位的工作空間」的「內部資料庫」頁面查**，再考慮 Gmail、Drive 或網路。「內部資料庫」底下有：公司資料庫、企業通訊錄、專案資料庫、員工基本資料、員工任務、SOP、操作手冊資料庫、Agent 記憶庫。

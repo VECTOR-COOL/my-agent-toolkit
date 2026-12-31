@@ -4,7 +4,7 @@
 
 ```mermaid
 graph TD
-  A[在 develop 改內容] --> B[發布時升版標籤 6 處]
+  A[在 develop 改內容] --> B[發布時升版標籤 7 處]
   B --> C[check-release.mjs 通過]
   C --> D[commit 並 push develop]
   D --> E[合併到 main]
@@ -18,7 +18,7 @@ graph TD
 使用者**一律抓 `main`**；只推 `develop` 任何人都拿不到。
 
 1. 在 `develop` 改內容。
-2. **升版標籤**（SemVer：文件或小錯 patch，新 skill 或功能 minor，破壞相容 major）。以 `pack.yaml` 為準，6 處同號：
+2. **升版標籤**（SemVer：文件或小錯 patch，新 skill 或功能 minor，破壞相容 major）。以 `pack.yaml` 為準，7 處同號：
 
    | 檔案 | 位置 |
    |------|------|
@@ -31,7 +31,7 @@ graph TD
    | `README.md`（repo 根） | 標題正下方「版本：`v…`」 |
 
    **`.claude-plugin/plugin.json` 與 `plugin.json` 刻意不寫 `version`**：沒有時 Claude 以 commit 當版本，`main` 每次更新都偵測得到；寫了就要 bump 才會更新，否則凍結（`check-release.mjs` 會擋）。
-3. `node my-plugins/my-workflow/scripts/check-release.mjs` 必須通過（版本一致、manifest 無 `version`、沒被 `.gitignore` 擋的檔、沒未 `git add` 的檔、`claude plugin validate`）。改到 `my-release-packaging` 另跑 `node --test my-plugins/my-workflow/skills/my-release-packaging/scripts/pack-release.test.mjs`。
+3. `node my-plugins/my-workflow/scripts/check-release.mjs` 必須通過（版本一致、manifest 無 `version`、沒被 `.gitignore` 擋的檔、沒未 `git add` 的檔、`claude plugin validate`、入口短表一致、開場注入不超過 8,000 字元）。改到 `my-release-packaging` 另跑 `node --test my-plugins/my-workflow/skills/my-release-packaging/scripts/pack-release.test.mjs`。
 4. commit 並 push `develop`。
 5. 合併 `main`：PR 或 `git merge --no-ff develop`，push。
 6. `node my-plugins/my-workflow/scripts/check-release.mjs --remote`。

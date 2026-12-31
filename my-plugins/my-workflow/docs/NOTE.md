@@ -2,11 +2,12 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-22` · 版本：`v1.33.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-31` · 版本：`v1.33.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
-- 下一版（`develop`，未發版）：計畫範本加可單獨交出的任務欄位、派給其他家模型的條件（`planning.md`、`dual-session.md`）。**發版前要先做完**：開場注入超過 hook 10,000 字上限（2026-12-31 實測 12,105 字，模型只看到前段預覽），等 vCloud 的精簡清單一起修並加測試（Ann：「修好之後再發版」，轉述）。
+- 下一版（分支 `claude/slim-entry`，未發版）：開場注入瘦身第 1 批——`global.md` 改成短入口（底線＋短表）、`index.yaml` 改三欄並產生短表、hook 只注入入口（實測約 2,300 字元）並加字數檢查、Codex hook 路徑加引號。進度看 [計畫](plans/2026-12-31-slim-context-load.md)。
+- 下一版（`develop`，未發版）：計畫範本加可單獨交出的任務欄位、派給其他家模型的條件（`planning.md`、`dual-session.md`）。**發版前要先做完**：開場注入超過 hook 10,000 字上限（2026-12-31 實測 12,105 字）已修並加測試，還差新對話實測確認拿到全文（計畫 T7）（Ann：「修好之後再發版」，轉述）。
 - 下一版（`develop`，未發版）：派工挑模型改四級（頂級／強／中階／最省，表在 `dual-session.md`）、文件只讀只改需要的段落（`global.md`、`my-subagent`、`planning.md` 等同步；Ann 2026-12-31，依全域 `CLAUDE.md`）。同批加清上下文時機（`global.md`）與驗收只跑受影響測試（`dual-session.md`、`my-subagent`、`my-cloud-agent`）。
 - 下一版（`develop`，未發版）：PRD 寫完先停，等 Ann 人工審閱、說開始才擬執行計畫（`planning.md`、`global.md`、`work-stages.md`、`my-create-prd`；Ann 2026-12-22）。
 - `1.33.0`（2026-12-23，已發版；Ann 語音確認）：`my-editor` 發文時依內文產生封面與列表圖（不限 WordPress，走 `my-image-generation`）。
@@ -76,7 +77,7 @@
 - `my-skills/` 內每個 skill 獨立，不互相連結；`skills/` 只放第三方、不改內容。
 - plugin 不做 Cursor 相容層；Claude 是第一個支援的客戶端（記憶 `user_id=claude`）。
 - `.agents/skills/` 是跨編輯器的專案 skill 位置；此 repo 目前沒有專屬 skill，所以沒建。
-- 版本以 `my-plugins/my-workflow/pack.yaml` 為基準，6 處同號（manifest 不寫 version）。
+- 版本以 `my-plugins/my-workflow/pack.yaml` 為基準，7 處同號（manifest 不寫 version）。
 
 ## 避雷：ChatGPT plugin（2026-11-01 實測）
 
