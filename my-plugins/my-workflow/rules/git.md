@@ -18,7 +18,7 @@
 - **開工**：先 `git fetch`，從最新的 `develop`（專案另有規定以規定為準）開工作分支 `claude/<topic>`；開工第一句先報目前分支，不是該用的就切回正確的。
 - **同步**：開工前和 push 前都先拉最新（`git pull --rebase`，只重排自己未推送的 commit）。
 - **一次一邊**：同一分支一次只在一邊改。本機和雲端換手前，先 commit 並 push（`rules/progress.md`、`rules/dual-session.md`）。
-- **合併進 `develop`**：子 session 只推分支與回報；主 session 驗收後合進 `develop`（`--no-ff`；專案沒有 `develop` 才是 `main`，仍照下面 `main` 那條）並刪工作分支（遠端與本機）。只有一個 session 時它就是主 session。
+- **合併進 `develop`**：子 session 預設推分支、開 draft PR 並回報（專案另有規定照專案），不自己合併；主 session 驗收後合進 `develop`（`--no-ff`；專案沒有 `develop` 才是 `main`，仍照下面 `main` 那條）並刪工作分支（遠端與本機）。只有一個 session 時它就是主 session。
 - **開 PR 與合併都不問**（2026-12-21）：開 PR、合併進 `develop`（或專案的日常開發分支）都不問 Ann；做完就開 PR（專案規定不開的照專案），該跑的檢查全過、審查（`my-review`）沒有「必須修改」、沒有衝突就直接合併、刪分支，最後回報結果，結尾不問「要合併嗎」。Ann 同意的 PR（按卡片或原話）審查過就自動合併進 `develop`，不再問她（2026-12-14 原話：「我同意的 PR 審查過了就自動合併」）。檢查沒過、有必修問題或超出她交代的範圍才停下問。
 - **合併後刪遠端分支**：工作分支合進 `develop` 後就刪掉遠端分支。雲端 session 刪分支被 403 擋時，改用 Composio GitHub（`GITHUB_DELETE_A_REFERENCE`）刪；刪前先用 compare（`develop...分支`）確認 `ahead_by=0`，不是 0 就不刪、回報協調者（2026-12-14，Ann 按卡同意）。
 - **彙整**列出未合併的分支：`git branch -r --no-merged origin/develop`。

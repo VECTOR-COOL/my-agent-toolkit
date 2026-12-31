@@ -61,5 +61,5 @@ Code 結束一個工作階段（或 Duet 結束一輪密集工作）時，`send_
 
 - **環境準備腳本**：repo 的雲端環境設定腳本裝好依賴，讓 session 能跑 lint 與測試（設定方式見 `read_documentation` 的 `environment.setup_script`；改環境要使用者批准）。
 - **session 自跑**：開 PR 前跑 lint 與相關測試；收尾跑全部測試（`rules/wrap-up.md`）。附指令與輸出重點。
-- **AI 審查**：另開一個雲端 session 審這個分支（`my-review`、`my-cloud-agent`），審查 session 不改檔。沒過就把具體缺失退回**原 session** 修（不能再對它送訊息才另開），修完重審；同一項最多退 2 次，仍不過停下通知協調者。
+- **AI 審查**：另派子代理審這個分支（`my-review`；要單獨在雲端跑才另開 session，照 `rules/dual-session.md`「先選子代理，需要才開子 session」），審查的一方不改檔。沒過就把具體缺失退回**原 session** 修（不能再對它送訊息才另開），修完重審；同一項最多退 2 次，仍不過停下通知協調者。
 - 測試與審查都過後的合併與刪分支照 `rules/git.md`「分支與同步」。

@@ -64,11 +64,11 @@ graph TD
 
 ## 交付
 
-- 開工從最新的 `develop`（專案另有規定以規定為準）開工作分支；熱修復用使用者指定的分支。子 session 只推分支與回報；測試與審查都過，主 session 驗收後合併回 `develop` 並刪分支，`main` 由 Ann 決定（`rules/git.md`）。
+- 開工從最新的 `develop`（專案另有規定以規定為準）開工作分支；熱修復用使用者指定的分支。子 session 只推分支、開 draft PR 與回報；測試與審查都過，主 session 驗收後合併回 `develop` 並刪分支，`main` 由 Ann 決定（`rules/git.md`）。
 - 預設推分支並開 draft PR，PR 說明附驗證指令與輸出；專案另有規定照專案，計畫或使用者說不開才不開。
 - 派發前主線本機的改動先推；本機有未推送的改動時，只派不改同份程式的任務。
 - 禁止 force push 到 `main`、`develop`、`release/*`。不提交 secrets。
-- 雲端檢查不用 GitHub Actions：環境準備腳本加 session 自跑檢查，另開 session 做 AI 審查，沒過退回原 session 修（不能續派才另開；Claude 雲端細節見 `rules/claude-cloud.md`）。
+- 雲端檢查不用 GitHub Actions：環境準備腳本加 session 自跑檢查，另派子代理做 AI 審查（要單獨在雲端跑才另開 session），沒過退回原 session 修（不能續派才另開；Claude 雲端細節見 `rules/claude-cloud.md`）。
 - 不確定是不是雲端就當本地，commit 與 push 照 `rules/git.md`。
 
 ## 雲端環境與冷啟動

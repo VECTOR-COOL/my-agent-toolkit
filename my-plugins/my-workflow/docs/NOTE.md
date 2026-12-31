@@ -6,9 +6,10 @@
 
 ## 目前狀態
 
-- 下一版（分支 `claude/slim-entry`，未發版）：開場注入瘦身第 1 批——`global.md` 改成短入口（底線＋短表）、`index.yaml` 改三欄並產生短表、hook 只注入入口（實測約 2,300 字元）並加字數檢查、Codex hook 路徑加引號。進度看 [計畫](plans/2026-12-31-slim-context-load.md)。
-- 下一版（`develop`，未發版）：計畫範本加可單獨交出的任務欄位、派給其他家模型的條件（`planning.md`、`dual-session.md`）。**發版前要先做完**：開場注入超過 hook 10,000 字上限（2026-12-31 實測 12,105 字）已修並加測試，還差新對話實測確認拿到全文（計畫 T7）（Ann：「修好之後再發版」，轉述）。
-- 下一版（`develop`，未發版）：派工挑模型改四級（頂級／強／中階／最省，表在 `rules/models.md`）、文件只讀只改需要的段落（`global.md`、`my-subagent`、`planning.md` 等同步；Ann 2026-12-31，依全域 `CLAUDE.md`）。同批加清上下文時機（`global.md`）與驗收只跑受影響測試（`dual-session.md`、`my-subagent`、`my-cloud-agent`）。
+- 下一版（分支 `claude/slim-rules`，未發版）：瘦身第 2 批——拆出 `rules/models.md`、`acceptance.md`、`company.md`；加「先選子代理」「自動收起子 session」；依裁定表統一矛盾、每條規則只留一份全文；17 個 skill 說明縮到 1,603 字元；新增 `check-rules.mjs`（已接進 `check-release.mjs`）、`checklist-progress.mjs`、`usage-stats.mjs`。搬動附日期規則要同步改[對照表](plans/2026-12-31-slim-context-load-map.md)，檢查腳本讀它。
+- 下一版（`develop`，未發版）：開場注入瘦身第 1 批——`global.md` 改成短入口（底線＋短表）、`index.yaml` 改三欄並產生短表、hook 只注入入口（實測約 2,300 字元）並加字數檢查、Codex hook 路徑加引號。進度看 [計畫](plans/2026-12-31-slim-context-load.md)。
+- 下一版（`develop`，未發版）：計畫範本加可單獨交出的任務欄位、派給其他家模型的條件（`planning.md`、`models.md`）。**發版前要先做完**：開場注入超過 hook 10,000 字上限（2026-12-31 實測 12,105 字）已修並加測試，還差新對話實測確認拿到全文（計畫 T7）（Ann：「修好之後再發版」，轉述）。
+- 下一版（`develop`，未發版）：派工挑模型改四級（頂級／強／中階／最省，表在 `rules/models.md`）、文件只讀只改需要的段落（`global.md`、`my-subagent`、`planning.md` 等同步；Ann 2026-12-31，依全域 `CLAUDE.md`）。同批加清上下文時機（`global.md`）與驗收只跑受影響測試（`acceptance.md`、`my-subagent`、`my-cloud-agent`）。
 - 下一版（`develop`，未發版）：PRD 寫完先停，等 Ann 人工審閱、說開始才擬執行計畫（`planning.md`、`global.md`、`work-stages.md`、`my-create-prd`；Ann 2026-12-22）。
 - `1.33.0`（2026-12-23，已發版；Ann 語音確認）：`my-editor` 發文時依內文產生封面與列表圖（不限 WordPress，走 `my-image-generation`）。
 - `1.32.0`（2026-12-23，已發版；Ann 說「發版」）：`my-editor` 發文規則加上 Search Console（查網域；新文章公開後重送網站地圖並要求建立索引）。
