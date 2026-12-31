@@ -1,6 +1,6 @@
 # Claude Code 專屬：主 session 與子 session 分工開發
 
-使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。例外：「挑模型」「派給其他家模型」「驗收」三節，任何平台派子代理或雲端 session 時也適用。
+使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。例外：「挑模型」「派給其他家模型」「驗收」三節，任何平台派子代理或雲端 session 時也適用；「每個版本一個目錄」一節所有平台都適用。
 
 ## 核心原則（Ann 2026-12-19）
 

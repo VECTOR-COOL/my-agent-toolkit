@@ -99,5 +99,5 @@ rules:
     when: 安裝套件、第三方 skill 或 rule
     keywords: [npm, pip, brew, 授權]
   - file: rules/tools.md
-    when: 用外部服務或 MCP、授權或連線失敗、寄信、查公司資料
-    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料]
+    when: 用外部服務或 MCP、授權或連線失敗、寄信、對外文字、公司資料
+    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料, 對外文字, 社群貼文, 部落格, 行銷文, 去 AI 味, my-editor]
