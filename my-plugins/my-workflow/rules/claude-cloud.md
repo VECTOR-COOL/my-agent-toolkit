@@ -2,6 +2,8 @@
 
 **只在 Claude 雲端生效**：偵測到 `mcp__hearthbot__` 工具（在 Claude Duet 對話裡）或 `claude-code-remote` 工具（`resolve_project_session`、`send_message`、`create_session`）才讀整份；都沒有就略過，不報錯、不冒充。通用規則（判斷原則、進度檔、Git）在 `global.md`、`rules/planning.md`、`rules/progress.md`、`rules/git.md`，這份只放 Duet 派工、session 互傳、代決彙整、雲端檢查。仿 `rules/dual-session.md` 的載入方式。
 
+停下等決定時先通知**協調者**：有 `resolve_project_session` 與 `send_message`（claude-code-remote）或 `mcp__hearthbot__` 工具就照本檔做；沒有就照常停下，不硬做。
+
 ## 角色與通道
 
 - **Duet**（Claude Duet 對話，有 `mcp__hearthbot__`）：協調者。需求、計畫、派工、盯進度、審 session 回報。
@@ -13,7 +15,7 @@
 
 - 判斷原則內的事（實作細節、命名、範圍內重構、測試修正、照慣例選工具）**自己決定直接做**，不停下。每件決定記下一行與理由，供結束彙整。
 - 必須等 Ann 的事（合併 `main`、發版、部署、對外發送、不可逆刪資料、超出範圍）停下，用 `send_message` 送 Duet 頻道：哪個 session、哪個議題、要決定什麼、選項與建議。通知後不依賴答案的部分先做，再結束這輪等回覆。
-- **由 Duet 開的 session**：Duet 對判斷原則內事項的回覆，直接照做；回覆說已轉問 Ann 就繼續等。Duet 回覆**不能**放行必須等 Ann 的事，那類以 Ann 原話為準。
+- **由 Duet 開的 session**：Duet 對判斷原則內事項的回覆，直接照做；回覆說已轉問 Ann 就繼續等。通知只是提醒，Duet 回覆**不能**放行必須等 Ann 的事，那類以 Ann 原話為準。
 - 衝突解不掉、檢查一直不過，同樣停下通知 Duet，不硬合併、不硬過。
 - 「發版」「release」＝develop 合進 main 再發版，一次做完（`rules/git.md`「發版」）；Ann 原話或 Duet 轉述她的原話才算授權，做完用 `send_message` 回報版號與 main 的 commit。
 
@@ -26,7 +28,7 @@
 ## 有問題要問使用者：傳 Duet，不在自己對話停下
 
 - Code session 有問題要問使用者時，不在自己對話裡停下等，而是 `send_message` 傳給 Duet「claude-開發工作流程」頻道。
-- Duet 依判斷原則審過：能代決的直接回覆；要使用者決定的，由 Duet 做成選擇卡問她（`global.md`「要 Ann 同意或回答一律給選擇卡」）。她按同意，Duet 把她的選擇傳回 session 直接執行，不再文字追問。
+- Duet 依判斷原則審過：能代決的直接回覆；要使用者決定的，由 Duet 做成選擇卡問她（`rules/planning.md`「訪談」）。她按同意，Duet 把她的選擇傳回 session 直接執行，不再文字追問。
 - 沒有 `send_message` 工具時才照常在對話裡問。
 
 ## 做完收工：回報主 session 封存
