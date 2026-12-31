@@ -33,11 +33,11 @@
 
 **第 2 批：去矛盾、去重複**
 
-- [ ] T8 拆出 `rules/models.md`、`rules/acceptance.md`、`rules/company.md`
-- [ ] T9 派工規則：子代理或子 session 的判斷、子 session 自動收起
-- [ ] T10 統一矛盾（對照「矛盾裁定表」逐列改）
-- [ ] T11 每條規則只留一份全文，其他改引用
-- [ ] T12 縮短 skill 說明
+- [x] T8 拆出 `rules/models.md`、`rules/acceptance.md`、`rules/company.md` — 2026-12-31，`f456ddb`：`build-entry.mjs` 一致（17 列），`check-release.mjs` 通過
+- [x] T9 派工規則：子代理或子 session 的判斷、子 session 自動收起 — 2026-12-31，`a6923d2`：兩條新規則全文在 `rules/dual-session.md`，封存須確認的舊說法已無（`git grep` 只命中記憶狀態欄位），`build-entry.mjs` 一致
+- [x] T10 統一矛盾（對照「矛盾裁定表」逐列改） — 2026-12-31，`51961c2`：表中各列都已改，`check-release.mjs` 通過。表外一處說法未改，待主 session 裁定：`skills/my-memory/references/claude-code.md`「遺忘」那行
+- [x] T11 每條規則只留一份全文，其他改引用 — 2026-12-31，`cac2d9a`：`check-rules.mjs` 附日期規則 27 條都找得到
+- [x] T12 縮短 skill 說明 — 2026-12-31，`da7f70c`：17 個合計 1,603 字元（原 3,616），`check-rules.mjs` 通過，`node --test` 50 過、0 失敗、0 略過
 - [ ] T13 規則檢查腳本 `check-rules.mjs`
 - [ ] T14 checklist 進度腳本、用量統計腳本
 - [ ] T15 第 2 批驗收、附日期規則逐條對照、客戶端全域檔核對
