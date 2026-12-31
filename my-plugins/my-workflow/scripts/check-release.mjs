@@ -20,6 +20,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { run as checkEntry } from './build-entry.mjs';
+import { run as checkRules } from './check-rules.mjs';
 import { buildContext, checkLength } from './inject-rules.mjs';
 
 const pluginRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -129,6 +130,11 @@ try {
 } catch (error) {
   errors.push(`開場注入組不出來：${error.message}`);
 }
+
+// 規則檢查：斷連結、漏登記、附日期規則、說明字數
+const rules = checkRules(pluginRoot);
+if (rules.ok) ok.push(...rules.messages);
+else errors.push(...rules.messages);
 
 // 6. 遠端 main
 if (argv.includes('--remote')) {
