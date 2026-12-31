@@ -119,7 +119,7 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R22 | 2026-12-23 | `交回主線驗收`、`主線不重做派出去的實作` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
 | R23 | 2026-12-31 | `先選子代理，需要才開子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
 | R24 | 2026-12-31 | `自動收起子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
-| R25 | 2026-12-21 | 寫入時填 | 只在客戶端全域檔；`rules/git.md:39-45` 有同義條文、沒有這個日期 | `rules/git.md` | 待寫入（T11 補日期） |
+| R25 | 2026-12-21 | `開 PR 與合併都不問`、`不問「要合併嗎」` | 只在客戶端全域檔；`rules/git.md:39-45` 有同義條文、沒有這個日期 | `rules/git.md` | 已在 |
 | R26 | 2026-12-22 | `使用者要求 Codex 優先` | `skills/my-image-generation/references/routing.md:28`（`scripts/generate-image.mjs:19` 註解也提到） | `skills/my-image-generation/references/routing.md` | 已在 |
 | R27 | 2026-12-14 | `不要寫太多密密麻麻的規則` | `AGENTS.md:58`（不在計畫的搜尋範圍，但 T6 會改這個檔） | `AGENTS.md` | 已在 |
 

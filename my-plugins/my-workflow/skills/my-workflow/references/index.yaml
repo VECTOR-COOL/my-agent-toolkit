@@ -52,7 +52,7 @@ skills:
     when: 開、續、查、停雲端或遠端 agent session，派任務並驗收；對齊雲端環境與冷啟動
     keywords: [雲端 agent, Cloud Agent, 開雲端, 派到雲端, 背景 session, 雲端對話, claude --cloud, teleport, create_session, remote-env]
   - file: skills/my-image-generation/SKILL.md
-    when: 需要產生點陣圖（插畫、照片、海報、封面、文章配圖、改圖）；一律由 Ann 電腦的本地 session 跑 Codex CLI，雲端不裝 Codex，先讀 rules/claude-cloud.md「產圖」
+    when: 需要產生點陣圖（插畫、照片、海報、封面、文章配圖、改圖）；一律由 Ann 電腦的本地 session 跑 Codex CLI，雲端不裝 Codex
     keywords: [圖片產生, 生成圖片, 生圖, 畫圖, 圖片, Codex 產圖, agy, Nano Banana, ChatGPT 生圖]
   - file: skills/my-subagent/SKILL.md
     when: 拆解大任務、派發平行 subagent 與調度驗收

@@ -25,9 +25,9 @@ graph TD
 
 ## 執行位置：一律 Ann 電腦的本地 session（Codex 訂閱）
 
-點陣圖一律由 **Ann 電腦（ANN-Strix-G）上的本地 Claude Code session** 跑 Codex CLI 產生（她有 Codex 訂閱）。雲端環境不安裝、不登入 Codex，也不改走雲端網頁途徑冒充。
+點陣圖一律由 **Ann 電腦（ANN-Strix-G）上的本地 Claude Code session** 跑 Codex CLI 產生（她有 Codex 訂閱）。雲端環境不安裝、不登入 Codex，也不要求 Ann 在雲端登入，環境準備腳本與 `update_environment` 都不加 Codex，也不改走雲端網頁途徑冒充。Ann 原話：「我需要產圖的時候，請提示我使用本地端 session，或者是由你來開啟，或者是由主 session 來開啟本地 session…用 Codex 來產生圖片。」
 
-- 在雲端 session、Duet 或主 session 碰到產圖需求：先提示 Ann 改用本地 session，或由 Duet／主 session 開本地 session 來產（做法見 `rules/claude-cloud.md`「產圖」），再照下面流程做。
+- 在雲端 session、Duet 或主 session 碰到產圖需求：先提示 Ann 改用本地 session，或由 Duet／主 session 開本地 session 來產（Duet 無法開時，提示 Ann 自己用本地 session），再照下面流程做；雲端 Code session 用 `send_message` 請 Duet／主 session 開，不自己硬做。
 - 開工第一步先檢查環境：是否在 Ann 電腦（ANN-Strix-G，非雲端）、`codex` 已安裝並登入（`node scripts/generate-image.mjs --check`）。
 - **不在本地（雲端）**：停下，提示「這個工作要改在本地 session 執行」，並寫明缺什麼環境（例：雲端沒有 Codex 訂閱登入）。
 - **在本地但缺環境**：停下，逐項列出缺哪一項（`codex` 未安裝、未登入、版本太舊、`image_generation` 未開等）。
