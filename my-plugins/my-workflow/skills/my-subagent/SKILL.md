@@ -5,6 +5,8 @@ description: 把大任務拆成多個互不依賴的子任務，依難度選模�
 
 # my-subagent
 
+要派子代理還是開子 session，先照 [`rules/dual-session.md`](../../rules/dual-session.md)「先選子代理，需要才開子 session」。
+
 分工：**主線**（目前這個對話）負責拆解、派發、驗收；**subagent** 只做一個明確的子任務，做完回報。
 
 ```mermaid
@@ -75,7 +77,7 @@ subagent 看不到這段對話，派發單就是它知道的全部。照這個�
 - 某個子任務驗收通過，或決定放棄、改由主線接手，就關閉那個 subagent，不留在背景跑。還在執行的先停掉（Claude Code 用 `TaskStop`）；還要追派的先不關。
 - 用 worktree 隔離的：結果整合進主線後，移除那份 worktree（沒有改動的會自動清掉）。
 - 整份工作結束前，確認沒有 subagent 還在執行（Claude Code 可用 `ListAgents` 查），有的話停掉並在回報說明。
-- 另外開的雲端或獨立 session 不在此列：封存要使用者確認，照 `my-cloud-agent`。
+- 另外開的雲端或獨立 session 不在此列：收起照 [`rules/dual-session.md`](../../rules/dual-session.md)「自動收起子 session」。
 
 - 整合所有結果後回報：做了什麼、驗證了什麼、哪些沒做成。
 - 盡量一次完成整份工作。只有遇到自己無法解決的阻礙（缺權限、需要使用者決定）才停，並說明卡在哪。

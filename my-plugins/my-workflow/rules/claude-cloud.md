@@ -33,9 +33,8 @@
 
 ## 做完收工：回報主 session 封存
 
-- Code session 把主線分配的任務**全做完、全推送完**，就 `send_message` 回報開它的主 session，由主 session 封存（`archive_session`）。session 自己的工具通常沒有封存功能，**不要嘗試自關**。
+- Code session 把主線分配的任務**全做完、全推送完**，就 `send_message` 回報開它的主 session。誰封存、何時收、哪些先不收照 `rules/dual-session.md`「自動收起子 session」；session 自己的工具通常沒有封存功能，**不要嘗試自關**。
 - 主 session 關不了（例如沒有 `archive_session` 工具），就回報 Claude Duet 的「claude-開發工作流程」頻道，由 Duet 關。
-- **不算做完、不關**：還有待使用者決定的事，或有未推送、未提交的改動。
 
 ## 工作階段結束：在該專案 Duet 頻道發彙整
 

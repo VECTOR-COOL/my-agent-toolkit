@@ -114,11 +114,11 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R17 | 2026-12-14 | `審查過就自動合併進` | `rules/git.md:43`、`global.md:33` | `rules/git.md` | 已在 |
 | R18 | 2026-12-31 | `每個任務能單獨交出去` | `rules/planning.md:70` | `rules/planning.md` | 已在 |
 | R19 | 2026-12-19 | `要求獨立成規則` | `rules/preferences.md:3` | `rules/preferences.md` | 已在 |
-| R20 | 2026-12-21 | `雲端 session 也由主 session 自己開` | `rules/preferences.md:21` | `rules/dual-session.md` | 待寫入（T9） |
+| R20 | 2026-12-21 | `雲端 session 也由主 session 自己開` | `rules/preferences.md:21` | `rules/dual-session.md` | 已在 |
 | R21 | 2026-12-14 | `收尾例行雜事直接做完` | `rules/progress.md:44` | `rules/progress.md` | 已在 |
 | R22 | 2026-12-23 | 寫入時填 | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T10） |
-| R23 | 2026-12-31 | `先選子代理，需要才開子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T9） |
-| R24 | 2026-12-31 | `自動收起子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T9） |
+| R23 | 2026-12-31 | `先選子代理，需要才開子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
+| R24 | 2026-12-31 | `自動收起子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
 | R25 | 2026-12-21 | 寫入時填 | 只在客戶端全域檔；`rules/git.md:39-45` 有同義條文、沒有這個日期 | `rules/git.md` | 待寫入（T11 補日期） |
 | R26 | 2026-12-22 | `使用者要求 Codex 優先` | `skills/my-image-generation/references/routing.md:28`（`scripts/generate-image.mjs:19` 註解也提到） | `skills/my-image-generation/references/routing.md` | 已在 |
 | R27 | 2026-12-14 | `不要寫太多密密麻麻的規則` | `AGENTS.md:58`（不在計畫的搜尋範圍，但 T6 會改這個檔） | `AGENTS.md` | 已在 |

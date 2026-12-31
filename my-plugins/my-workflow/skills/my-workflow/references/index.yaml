@@ -87,8 +87,8 @@ rules:
     when: 寫腳本、產生測試檔或臨時檔、編輯設定檔
     keywords: [.mjs, scripts/tmp, JSONC, 清理暫存]
   - file: rules/dual-session.md
-    when: 派子代理或子 session、分支、版本 checklist
-    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 跨 repo, checklist, 子代理, subagent]
+    when: 派子代理、開或收 session、分支、版本 checklist
+    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 跨 repo, checklist, 子代理, subagent, 收起 session, 封存]
   - file: rules/models.md
     when: 派子代理、session、工作流程前挑模型
     keywords: [挑模型, 選模型, 模型級別, 其他家模型, Codex, Gemini, ultracode, effort]

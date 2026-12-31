@@ -48,7 +48,7 @@
 | 審查程式碼、變更檔案、Git diff 或 PR | `rules/code-review.md` |
 | 任務完成、審查通過、準備交付或驗收 | `rules/wrap-up.md` |
 | 寫腳本、產生測試檔或臨時檔、編輯設定檔 | `rules/files-and-scripts.md` |
-| 派子代理或子 session、分支、版本 checklist | `rules/dual-session.md` |
+| 派子代理、開或收 session、分支、版本 checklist | `rules/dual-session.md` |
 | 派子代理、session、工作流程前挑模型 | `rules/models.md` |
 | 驗收子代理或子 session 交回的工作 | `rules/acceptance.md` |
 | 照使用者喜好做事、回想習慣偏好、做法偏離自訂規則時 | `rules/preferences.md` |

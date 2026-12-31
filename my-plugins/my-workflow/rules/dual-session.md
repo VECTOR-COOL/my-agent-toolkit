@@ -1,16 +1,32 @@
 # 派工規則
 
-派子代理、開子 session、分工開發、建版本 checklist 前讀。「核心原則」「分支」「每個版本一個目錄」所有平台適用；其餘標「需要 session 工具」的小節要有 Claude Code 的 session 工具（如 `mcp__ccd_session__start_session`），沒有該工具（Codex、ChatGPT、網頁、Cowork、Gemini）就略過，不報錯、不改用別的做法冒充。
+派子代理、開子 session、分工開發、建版本 checklist 前讀。「核心原則」「先選子代理，需要才開子 session」「自動收起子 session」「分支」「每個版本一個目錄」所有平台適用；其餘標「需要 session 工具」的小節要有 Claude Code 的 session 工具（如 `mcp__ccd_session__start_session`），沒有該工具（Codex、ChatGPT、網頁、Cowork、Gemini）就略過，不報錯、不改用別的做法冒充。
 
 ## 核心原則（Ann 2026-12-19）
 
 **Ann 只對一個主 session。** 其他 session 都由主 session 調配，她不必自己切來切去；session 一多會分散她的注意力，這套規則就是把注意力收回到一個地方。
 
 - 主 session 在**本機**，開、派、調配、驗收都由它決定。子 session 的回報只是回報。
-- **子 session 做完就關掉，但不是它自己關**：完成任務 → `send_message` 回報主 session → **由主 session 呼叫 `archive_session` 關掉**。子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了（`rules/claude-cloud.md`「做完收工」）。**不要留著一堆沒關的 session。**
-- **積極並行**：不相依的工作切開，同時派給不同的雲端子 session，不要一件一件排隊。
+- **雲端 session 也由主 session 自己開**、交派、讀回結果，做完自己關，不叫她去開、關或貼指令；需要 PR 就開，主 session 自己審、自己合併進 `develop`（專案規定不開 PR 的照專案；`main` 仍等她）（2026-12-21）。
+- **積極並行**：不相依的工作切開，同時派出去（子代理或子 session，見下節），不要一件一件排隊。
 - 子 session 有要問的回報給主 session，**只有主 session 問 Ann**。
 - 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機（發版前的完整測試也在雲端，本機核對後上架，見 `rules/git.md`「發版」）。
+
+## 先選子代理，需要才開子 session（2026-12-31）
+
+- **主 session 自己做**：幾個指令就能完成的事；派出去的交代與核對成本反而更高。
+- **子代理**（預設，通常較省）：搜尋讀檔、跑測試、審查、範圍明確的小修改；在同一個 session 內做完、只要結論回來。指定能勝任的最省模型。會複製整段對話的 fork 最貴，真的需要前面的脈絡才用。
+- **子 session**（成本較高，要重新載入規則與專案）：要有自己的分支並跑完整測試、要在雲端跑或關機也繼續、要做很久、擁有者要能單獨查看或接手，符合任一項才開。
+- 省成本看三件事：用哪一級模型、帶進去多少內容、做完要不要重做。拿不定時用子代理；兩個以上會改到同一批檔案的工作不並行。
+
+## 自動收起子 session（2026-12-31）
+
+主 session 自己開的子 session（本機、雲端都一樣），交回的工作驗收通過且已合併，或結果已讀回，就由主 session 用封存工具（Claude Code 是 `archive_session`）直接封存，不問擁有者。
+
+- 子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了。順序是子 session 回報主 session，再由主 session 封存。
+- **先不收**：還在跑、要退回修、後面還有任務要接、有未推送或未提交的內容、在等擁有者回答。
+- **不收**：擁有者自己開的、別的 session 開的、已獨立出去長期使用的。
+- 只封存，不刪除。回報帶一句收了哪些。
 
 ## 先判斷有沒有雲端（需要 session 工具）
 

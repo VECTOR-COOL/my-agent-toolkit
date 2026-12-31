@@ -5,6 +5,8 @@ description: 開、續、查、停雲端或遠端 coding agent session，派任�
 
 # my-cloud-agent — 雲端 agent 操作
 
+要派子代理還是開子 session，先照 [`rules/dual-session.md`](../../rules/dual-session.md)「先選子代理，需要才開子 session」。
+
 把工作交給另一個在雲端跑的 agent session，並由目前這個對話（**主線**）負責派發、追蹤、驗收。方法通用；各平台的具體工具與指令放在 `references/`，只讀當前平台那一份。
 
 ```mermaid
