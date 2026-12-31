@@ -123,6 +123,8 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R26 | 2026-12-22 | `使用者要求 Codex 優先` | `skills/my-image-generation/references/routing.md:28`（`scripts/generate-image.mjs:19` 註解也提到） | `skills/my-image-generation/references/routing.md` | 已在 |
 | R27 | 2026-12-14 | `不要寫太多密密麻麻的規則` | `AGENTS.md:58`（不在計畫的搜尋範圍，但 T6 會改這個檔） | `AGENTS.md` | 已在 |
 | R28 | 2026-12-31 | `一路做到完`、`要繼續嗎`、`等擁有者` | 改版後新增 | `rules/progress.md` | 已在 |
+| R29 | 2026-12-31 | `不等整批到齊`、`只交建議的 diff` | 改版後新增 | `rules/dual-session.md` | 已在 |
+| R30 | 2026-12-31 | `只是習慣順序的不算依賴` | 改版後新增 | `rules/planning.md` | 已在 |
 
 ### 非規則的日期
 
