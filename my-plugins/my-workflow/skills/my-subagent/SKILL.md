@@ -1,6 +1,6 @@
 ---
 name: my-subagent
-description: 把大任務拆成多個互不依賴的子任務，依難度選模型與思考程度，同時派給 subagent 做，主線負責驗收、追派，完成後關閉 subagent。使用者說「開 subagent」「/subtask」「平行處理」「分工」「叫幾個 agent 一起做」「多代理」「派出去做」，或任務明顯能拆成多塊獨立工作時使用；單一小任務、步驟有先後依賴時不要用。
+description: 在同一對話內把大任務拆給多個 subagent 平行做並驗收。用於「開 subagent」「/subtask」「平行處理」「分工」「叫幾個 agent 一起做」「多代理」「派出去做」；單一小任務或有先後依賴時不用。
 ---
 
 # my-subagent

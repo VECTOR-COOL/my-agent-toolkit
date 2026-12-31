@@ -1,6 +1,6 @@
 ---
 name: my-commit-all-and-push
-description: 安全檢查目前工作區變更、排除機敏資訊與暫存檔，產生 Conventional Commits 繁體中文訊息並完成 commit 與 push。用於 commit all、git push、全部提交、一鍵提交推送、提交變更時。
+description: 安全檢查變更後，以繁體中文 Conventional Commits 提交並推送。用於 commit all、git push、全部提交、一鍵提交推送、提交變更。
 ---
 
 # my-commit-all-and-push — 安全提交與推送

@@ -1,6 +1,6 @@
 ---
 name: my-codebase-init
-description: 從專案模板初始化 codebase，或把既有專案的入口文件轉換成最新格式：先閱讀並理解專案，再建立或轉換各 AI 編輯器通用、可立即接手的工作區（AGENTS.md 為唯一來源、README.md 含版本、docs/NOTE.md 交接紀錄、.agents/skills/；根目錄只留入口與生態規定的檔，只加 docs/、scripts/ 兩個目錄），Claude、Cursor 等平台只建引用 AGENTS.md 的入口，並在 VECTOR-COOL 組織建立私有 GitHub repo、設定 main 與 develop 分支。用於新專案初始化、開新專案、補齊或升級舊專案的入口文件（AGENTS.md、README、NOTE.md、發佈配置）、整理根目錄結構、讓 AI 能接手專案、比對 project-templates 時。
+description: 從範本初始化新專案，或把舊專案的入口文件（AGENTS.md、README、docs/NOTE.md）升級成 AI 可接手的格式，並建私有 GitHub repo。用於開新專案、專案初始化、整理根目錄、讓 AI 接手、比對 project-templates。
 ---
 
 # my-codebase-init — 專案與版控初始化

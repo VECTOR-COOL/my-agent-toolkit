@@ -1,6 +1,6 @@
 ---
 name: my-testing
-description: 我慣用的測試計畫：為一個或多個專案目錄建立或補齊 TDD 測試體系（單元、煙測、整合、E2E 四層）、測試 SPEC 與 Agent 測試規則，規則寫在 .agents/rules 並由 CLAUDE.md 引用，所有目錄都完成才算通過。用於建立測試、補測試、寫測試計畫或測試 SPEC、TDD、整合測試、煙測、E2E、測試覆蓋、多目錄／多站台測試驗收時。
+description: 為一個或多個專案建立或補齊 TDD 測試體系（單元、煙測、整合、E2E）與測試規則。用於建立測試、補測試、寫測試計畫或測試 SPEC、TDD、測試覆蓋、多站台測試驗收。
 ---
 
 # my-testing — 測試計畫

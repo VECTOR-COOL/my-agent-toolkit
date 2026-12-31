@@ -1,6 +1,6 @@
 ---
 name: my-cloud-agent
-description: 開、續、查、停雲端或遠端 coding agent session，派任務給它、追蹤進度、驗收並交付；也處理雲端環境與冷啟動。依目前環境自動選做法：有 session 控制工具（如 Claude 的 claude-code-remote MCP）就用工具，只有終端機就用 CLI（如 claude --cloud），其他平台照其官方文件。用於雲端 agent、開雲端、派到雲端做、背景 session、冷啟動、雲端環境時。
+description: 另開雲端或遠端 agent session，開、續、查、停、派任務並驗收，含雲端環境與冷啟動。用於雲端 agent、開雲端、派到雲端做、背景 session、claude --cloud、冷啟動；同一對話內平行分工改用 my-subagent。
 ---
 
 # my-cloud-agent — 雲端 agent 操作

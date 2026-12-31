@@ -1,6 +1,6 @@
 ---
 name: my-docs
-description: 建立與維護言簡意賅的技術文件、架構規格（SPEC）、操作指南（Guide）、架構決策（ADR）、計畫（Plan）與手冊，治理 docs/ 的目錄結構與命名，並確保專案根目錄 AGENTS.md 與 README.md 完整一致。用於寫文件、技術規格、SPEC、操作手冊、ADR、寫計畫、文件放哪、docs 結構、撰寫文檔、檢查 Agent 入口文件時。
+description: 撰寫與維護技術文件（SPEC、操作指南、ADR、手冊），管理 docs/ 目錄與命名，檢查 AGENTS.md、README.md。用於寫文件、技術規格、操作手冊、架構決策、文件放哪、docs 結構、檢查 Agent 入口文件。
 ---
 
 # my-docs — 技術文件與規格管理

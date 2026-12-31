@@ -1,6 +1,6 @@
 ---
 name: my-image-generation
-description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再優先交給本機 Codex CLI 生成，失敗才改用 Antigravity CLI（agy），或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
+description: 生成或修改點陣圖（插畫、照片、海報、封面、頭像、橫幅、文章配圖、同風格批次圖），經本機 Codex、agy 或 ChatGPT、Gemini 網頁。用於「幫我生一張圖」、AI 繪圖、圖片 prompt，或任何需要點陣圖的任務；圖表與 SVG 不走這個。
 ---
 
 # 圖片生成（補 Claude 不能產圖的那一塊）

@@ -1,6 +1,6 @@
 ---
 name: my-codebase-clear
-description: 掃描專案無效檔案、編譯快取與日誌，產出 cleanup-candidates.json 候選清單，經使用者 Review 同意後在專用分支安全刪除並合併收尾。用於清理 codebase、刪除垃圾檔、cleanup、清除暫存檔案時。
+description: 清理專案的暫存檔、快取、日誌與無用檔案，先列候選清單，同意後才刪。用於清理 codebase、刪垃圾檔、cleanup、清除暫存。
 ---
 
 # my-codebase-clear — 程式碼庫安全清理
