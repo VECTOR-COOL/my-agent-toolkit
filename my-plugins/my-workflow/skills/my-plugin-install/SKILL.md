@@ -1,6 +1,6 @@
 ---
 name: my-plugin-install
-description: 安裝、檢查更新、更新、檢查或移除 plugin（預設是 my-workflow），依使用者指定目標與實際工具能力選方法：Claude、OpenAI（Codex、ChatGPT）、Gemini／Google（Antigravity、Gemini CLI、Gemini 網頁）。提供對話內操作與各平台 Web／本機 marketplace 流程；工具與權限不足、安裝或更新失敗、環境不適用時，說明原因並引導到正確入口。
+description: 安裝、更新、檢查或移除 plugin（預設 my-workflow），支援 Claude、Codex、ChatGPT、Antigravity、Gemini。用於裝外掛、檢查更新、看不到新版、沒生效、marketplace 問題。
 ---
 
 # my-plugin-install — 安裝與更新 plugin

@@ -1,18 +1,43 @@
-# Claude Code 專屬：主 session 與子 session 分工開發
+# 派工規則
 
-使用者要主對話開 session 分工開發時讀。**只在 Claude Code 生效**：沒有 `mcp__ccd_session__start_session` 工具就略過整份（Codex、ChatGPT、網頁、Cowork、Gemini 都沒有），不報錯、不改用別的做法冒充。
+派子代理、開子 session、分工開發、建版本 checklist 前讀。「核心原則」「分工」「先選子代理，需要才開子 session」「自動收起子 session」「分支」「每個版本一個目錄」所有平台適用；其餘標「需要 session 工具」的小節要有 Claude Code 的 session 工具（如 `mcp__ccd_session__start_session`），沒有該工具（Codex、ChatGPT、網頁、Cowork、Gemini）就略過，不報錯、不改用別的做法冒充。
 
 ## 核心原則（Ann 2026-12-19）
 
 **Ann 只對一個主 session。** 其他 session 都由主 session 調配，她不必自己切來切去；session 一多會分散她的注意力，這套規則就是把注意力收回到一個地方。
 
 - 主 session 在**本機**，開、派、調配、驗收都由它決定。子 session 的回報只是回報。
-- **子 session 做完就關掉，但不是它自己關**：完成任務 → `send_message` 回報主 session → **由主 session 呼叫 `archive_session` 關掉**。子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了（`rules/claude-cloud.md`「做完收工」）。**不要留著一堆沒關的 session。**
-- **積極並行**：不相依的工作切開，同時派給不同的雲端子 session，不要一件一件排隊。
+- **雲端 session 也由主 session 自己開**、交派、讀回結果，做完自己關，不叫她去開、關或貼指令；需要 PR 就開，主 session 自己審、自己合併進 `develop`（專案規定不開 PR 的照專案；`main` 仍等她）（2026-12-21）。
+- **積極並行**：不相依的工作切開，同時派出去（子代理或子 session，見下節），不要一件一件排隊。
 - 子 session 有要問的回報給主 session，**只有主 session 問 Ann**。
 - 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機（發版前的完整測試也在雲端，本機核對後上架，見 `rules/git.md`「發版」）。
 
-## 先判斷有沒有雲端
+## 分工：主線拆任務、子 session 實作、交回主線驗收（Ann 2026-12-23）
+
+常用工作流：
+
+- **主線**（本機 session）：把工作拆成互不重疊的任務，寫派發單；要開子 session 的獨立任務（何時開見下節）各開一個雲端 session 並行，有先後依賴的放同一個 session 依序做。主線不重做派出去的實作。
+- **雲端子 session**：各自一條工作分支，寫程式、寫測試、跑完整測試、commit 並推送，最後回報結果（附測的 commit、通過、失敗、略過數）；不合併、不發版。
+- **交回後主線在本機驗收**：看實際 diff、重跑受影響的測試，不只看回報（`rules/acceptance.md`）；通過才合併進開發分支，不通過就退回同一個 session 修（不能續派才另開）。發版由主線做，仍等 Ann 說「發版」。
+- **不拆的情況**：幾個步驟就能做完的小事、專案沒有雲端環境、只能在本機做的工作（如產圖、WAMP 實測）。
+
+## 先選子代理，需要才開子 session（2026-12-31）
+
+- **主 session 自己做**：幾個指令就能完成的事；派出去的交代與核對成本反而更高。
+- **子代理**（預設，通常較省）：搜尋讀檔、跑測試、審查、範圍明確的小修改；在同一個 session 內做完、只要結論回來。指定能勝任的最省模型。會複製整段對話的 fork 最貴，真的需要前面的脈絡才用。
+- **子 session**（成本較高，要重新載入規則與專案）：要有自己的分支並跑完整測試、要在雲端跑或關機也繼續、要做很久、擁有者要能單獨查看或接手，符合任一項才開。
+- 省成本看三件事：用哪一級模型、帶進去多少內容、做完要不要重做。拿不定時用子代理；兩個以上會改到同一批檔案的工作不並行。
+
+## 自動收起子 session（2026-12-31）
+
+主 session 自己開的子 session（本機、雲端都一樣），交回的工作驗收通過且已合併，或結果已讀回，就由主 session 用封存工具（Claude Code 是 `archive_session`）直接封存，不問擁有者。
+
+- 子 session 不自己關：`archive_session` 會在回覆送出前就砍掉容器，回報就丟了。順序是子 session 回報主 session，再由主 session 封存。
+- **先不收**：還在跑、要退回修、後面還有任務要接、有未推送或未提交的內容、在等擁有者回答。
+- **不收**：擁有者自己開的、別的 session 開的、已獨立出去長期使用的。
+- 只封存，不刪除。回報帶一句收了哪些。
+
+## 先判斷有沒有雲端（需要 session 工具）
 
 呼叫 `mcp__ccd_session__list_start_targets`：
 
@@ -39,31 +64,23 @@ name: <repo縮寫>-local / <repo縮寫>-cloud       # [a-z0-9-]、24 字元內�
 - 派雲端前本機改動先 commit 並推，雲端只拿得到遠端分支；本機有未推送的改動時，雲端只派不改同份程式的事。
 - 合併與刪分支照 `rules/git.md`。
 
-## 挑模型：任務與成本的平衡
+## 挑模型與驗收
 
-開子 session 時依**任務性質與成本**選模型，不要一律用最貴的。派工時在簡報寫明挑了哪個、為什麼。
+挑模型、派給其他家模型照 `rules/models.md`；驗收交回的工作照 `rules/acceptance.md`。
 
-| 任務 | 模型 |
-|------|------|
-| 機械、量大、照步驟做（跑檢查、重跑測試、重產產生物、改格式、批次改字） | `haiku` |
-| 一般開發（改元件、寫測試、寫文件、加頁面） | `sonnet` |
-| 要判斷的（公開 API 與升級路線、架構取捨、驗收、發版守門、跨檔重構） | `opus` |
-
-思考程度（`effort`）預設不給，照該模型原本的程度跑；只有任務真的需要時才調高，它同樣吃成本。**重點是取得平衡**：不是一律挑最便宜的，也不是一律挑最強的，寧可在要判斷的那一步花、在機械的那一步省。
-
-## 本機 session
+## 本機 session（需要 session 工具）
 
 - `start_session` 用 fresh、`use_worktree: false`（共用主資料夾）。
 - 開一次後用 `SendMessage`（`to` 用 `local_…` id）續派；結束或壞掉才重開，沿用同名，不一直長新的。
 - 每輪結束 app 會叫醒主對話並附摘要；全文用 `mcp__ccd_session_mgmt__list_events`。
 
-## 雲端（有環境才做）
+## 雲端（有環境才做，需要 session 工具）
 
 雲端 session 的限制：
 
 - 預設 checkout 是 `main`，簡報必須寫明：新任務 `git fetch origin && git checkout -B <工作分支> origin/<開發分支>`；續做 `git fetch origin && git checkout <工作分支> && git pull --ff-only origin <工作分支>`（`<開發分支>` 同上，沒規定才是 `develop`）。
 - **淺 clone**：要和 `main` 比對或合併前先 `git fetch --unshallow`，否則 `git merge-base` 會回空值，看起來像兩條不相干的歷史。
-- 結束不會通知主對話，`list_sessions`、`ListAgents`、`list_events` 都看不到它，無法續派：**每個雲端任務開新 session**，沿用同標題與代號。
+- 結束不會通知主對話，`list_sessions`、`ListAgents`、`list_events` 都看不到它。**能不能續派看工具**：能對同一個 session 再送訊息就續派，不能才開新的，沿用同標題與代號。
 - 純驗證、不改檔的任務不會有 commit，沒有完成訊號，改在本機跑。
 - **GitHub 寫入只放行推分支與少數 PR 操作**：建 tag、建 GitHub Release、推另一個 repo 一律 403，不是帳號或 App 權限問題，也沒有設定可以打開。發版讓雲端做到「合進 `main`」為止，tag 與之後的步驟在本機跑；雲端遇到這些 403 不要重試、不要換端點繞過，把現況交接給主 session。
 
@@ -85,7 +102,7 @@ echo "TIMEOUT"; exit 1   # 約 25 分逾時
 
 要讀雲端回應全文：commit trailer 的 `Claude-Session: https://claude.ai/code/session_…` 可用 Claude in Chrome 開，但會用到使用者的 claude.ai 登入，**每次先徵得同意**，讀完關分頁。
 
-## 跨 repo、跨專案：session 之間傳話
+## 跨 repo、跨專案：session 之間傳話（需要 session 工具）
 
 工作跨 repo 或跨專案時，由 **session 跟 session 互相傳話**，主 session 當中樞。
 
@@ -100,20 +117,8 @@ echo "TIMEOUT"; exit 1   # 約 25 分逾時
 進度要跟著 repo 走，不要只留在某台電腦或某段對話裡。
 
 - 每個版本一個目錄（專案沒有別的規定時用 `docs/product/v<版本>/`）：
-  - **`checklist.md`**：這一版每個項目與進度。**主 session 每次開工一定要打開它**；需求新增或刪除都同步更新它，擱置的項目移到最下方（2026-12-21，同 `global.md`）；做完一項就勾起來，寫上日期與證據（commit、PR、跑了什麼檢查、結果）。
+  - **`checklist.md`**：這一版每個項目與進度。執行文件一定有 checklist 一節，每個版本只有一份 checklist 掌控進度、Ann 看得到。**主 session 每次開工一定要打開它**；需求新增或刪除都同步更新它，擱置的項目移到最下方（2026-12-21）；做完一項就勾起來，寫上日期與證據（commit、PR、跑了什麼檢查、結果）。
   - 比較複雜的任務各自一份工作文件，由 `checklist.md` **連過去**，細節不塞進 checklist。
   - 需求收齊後整理成**計劃檔**（`rules/planning.md`），照計劃一路做；做完**逐項驗收**，驗收通過才推進下一份，不要好幾份同時做一半。
-- **下一版的需求記到下一版的目錄**：這一版開發中想到的精進需求，開下一版的 checklist 記進去，不要混進這一版。**不確定該放哪一版時先問 Ann。**
-- 外部工具（Notion 的任務板、Linear 的票）可以一起盯，但 **repo 裡的 checklist 是唯一的進度來源**，外部是視圖；兩邊不一致以 repo 為準。
-
-## 驗收
-
-session 的回報只是回報。主 session 逐項看過才算完成：
-
-1. **diff 只改了該改的檔**（沒有順手改別的、沒有建置輸出、沒有 secrets）。
-2. **自己重跑專案的驗證**（專案 `AGENTS.md` 寫的那幾個指令），不以回報的結果為準。
-3. **議題或計劃檔的驗收條件**逐條對。
-4. **索引、文件與交接紀錄跟上**（專案自己的規範）。
-5. 外部成品該對齊的有對齊。
-
-必修項小到自己改比退回去快時（例如幾行文字），主 session 可以自己改並說明；動到程式碼就退回原本的 session，或另派一個子 session。雲端相關的環境與冷啟動細節見 `my-cloud-agent`。
+- **下一版的需求記到下一版的目錄**：這一版開發中想到的精進需求，開下一版的 checklist 記進去，不記 Linear，不要混進這一版。**不確定該放哪一版時先問 Ann。**
+- 外部工具（Notion 的任務板、Linear 的票）可以一起盯，但 **repo 裡的 checklist 是唯一的進度來源**，外部是視圖；兩邊不一致以 repo 為準。交接紀錄只管交接三件事（`rules/progress.md`）。

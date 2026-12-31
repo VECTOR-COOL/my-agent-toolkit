@@ -1,6 +1,6 @@
 ---
 name: my-ui-ux
-description: 做新網站或介面時，先做案例研究與視覺方向，寫進 DESIGN.md，再依它實作與審查。已有成熟 DESIGN.md 就直接沿用。用於 UI、UX、版面、視覺、元件，或要選 frontend-design 等設計 skill 時。
+description: 做新網站或介面時先定視覺方向寫進 DESIGN.md，再依它實作與審查。用於 UI、UX、版面、視覺、元件，或挑 frontend-design 等設計 skill。
 ---
 
 # 介面設計流程

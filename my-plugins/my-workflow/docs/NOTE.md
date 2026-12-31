@@ -2,10 +2,11 @@
 
 給下一位接手的人或 agent。**先讀這份再動手；做完一段工作或交接時更新。** 保持精簡，過時的刪掉，不記密碼、token、金鑰。
 
-最後更新：`2026-12-22` · 版本：`v1.33.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
+最後更新：`2026-12-31` · 版本：`v1.34.0` · 分支：`develop` · 範圍：plugin `my-workflow`（repo 根沒有自己的 NOTE）
 
 ## 目前狀態
 
+- `1.34.0`（2026-12-31，已發版；Ann 選「發版 1.34.0」）：開場注入瘦身——`global.md` 改成短入口、`index.yaml` 三欄並產生短表、hook 只注入入口（修好超過 10,000 字被截成預覽）；拆出 `rules/models.md`、`acceptance.md`、`company.md`，依裁定表統一矛盾、每條規則只留一份全文；縮短 17 個 skill 說明；新增 `check-rules.mjs`（已接進 `check-release.mjs`）、`checklist-progress.mjs`、`usage-stats.mjs`。搬動附日期規則要同步改[對照表](plans/2026-12-31-slim-context-load-map.md)。同版帶出：挑模型四級、清上下文時機、驗收只跑受影響測試、PRD 寫完先停、計畫任務欄位與派給其他家模型。**待實測**：新對話與壓縮後仍拿到全文（[計畫](plans/2026-12-31-slim-context-load.md) T7）。
 - `1.33.0`（2026-12-23，已發版；Ann 語音確認）：`my-editor` 發文時依內文產生封面與列表圖（不限 WordPress，走 `my-image-generation`）。
 - `1.32.0`（2026-12-23，已發版；Ann 說「發版」）：`my-editor` 發文規則加上 Search Console（查網域；新文章公開後重送網站地圖並要求建立索引）。
 - `1.31.0`（2026-12-23，已發版；Ann 確認）：`my-editor` 新增文章頁／Blog／WordPress 發文規則（分類標籤、英文 slug、摘要、發佈後清網站與 Cloudflare 快取；Ann 要求發文時可寫入該篇，發佈仍需同意）。
@@ -73,7 +74,7 @@
 - `my-skills/` 內每個 skill 獨立，不互相連結；`skills/` 只放第三方、不改內容。
 - plugin 不做 Cursor 相容層；Claude 是第一個支援的客戶端（記憶 `user_id=claude`）。
 - `.agents/skills/` 是跨編輯器的專案 skill 位置；此 repo 目前沒有專屬 skill，所以沒建。
-- 版本以 `my-plugins/my-workflow/pack.yaml` 為基準，6 處同號（manifest 不寫 version）。
+- 版本以 `my-plugins/my-workflow/pack.yaml` 為基準，7 處同號（manifest 不寫 version）。
 
 ## 避雷：ChatGPT plugin（2026-11-01 實測）
 

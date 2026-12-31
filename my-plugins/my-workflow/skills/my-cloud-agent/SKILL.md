@@ -1,9 +1,11 @@
 ---
 name: my-cloud-agent
-description: 開、續、查、停雲端或遠端 coding agent session，派任務給它、追蹤進度、驗收並交付；也處理雲端環境與冷啟動。依目前環境自動選做法：有 session 控制工具（如 Claude 的 claude-code-remote MCP）就用工具，只有終端機就用 CLI（如 claude --cloud），其他平台照其官方文件。用於雲端 agent、開雲端、派到雲端做、背景 session、冷啟動、雲端環境時。
+description: 另開雲端或遠端 agent session，開、續、查、停、派任務並驗收，含雲端環境與冷啟動。用於雲端 agent、開雲端、派到雲端做、背景 session、claude --cloud、冷啟動；同一對話內平行分工改用 my-subagent。
 ---
 
 # my-cloud-agent — 雲端 agent 操作
+
+要派子代理還是開子 session，先照 [`rules/dual-session.md`](../../rules/dual-session.md)「先選子代理，需要才開子 session」。
 
 把工作交給另一個在雲端跑的 agent session，並由目前這個對話（**主線**）負責派發、追蹤、驗收。方法通用；各平台的具體工具與指令放在 `references/`，只讀當前平台那一份。
 
@@ -45,7 +47,7 @@ graph TD
 驗證：它自己要跑的指令或檢查
 判斷原則：小選擇怎麼選（照計畫的判斷原則）
 分支與進度：工作分支名、進度檔路徑（rules/progress.md）
-停下條件：只在 rules/planning.md「執行中什麼時候停」列的情況停；停下時通知協調者（Duet 頻道名）
+停下條件：只在 rules/planning.md「執行中什麼時候停」列的情況停；停下時通知協調者（開它的主 session；沒有才是 Duet 頻道名）
 交付：commit 並 push 到哪個分支；是否開 PR
 回報：改了哪些檔、驗證結果、沒做成的事
 ```
@@ -56,17 +58,17 @@ graph TD
 
 - 開完把 session 連結或 id 給使用者。
 - 完成的 session 不一定會主動回報；用該平台查狀態的方式確認，不要假設已完成。
-- 不信「完成」兩個字：看實際提交或變更，對照完成標準，能自己跑的驗證就自己跑。
-- 不合格就寫出具體哪裡要改，追加到**同一個** session；方向全錯才開新的。同一項最多追加 2 次，仍不行就主線接手；主線也決定不了就照全域規則通知協調者。
+- 不信「完成」兩個字：看實際提交或變更，對照完成標準。測試照 [`rules/acceptance.md`](../../rules/acceptance.md)：雲端交回前跑完整測試並回報數字，主線只跑受影響的。
+- 不合格就寫出具體哪裡要改。能對**同一個** session 再送訊息就續派，不能才開新的；方向全錯也開新的。同一項最多追加 2 次，仍不行就主線接手；主線也決定不了就照全域規則通知協調者。
 - 不要用 `sleep` 或緊密迴圈輪詢；查一次狀態，還沒好就告訴使用者。
 
 ## 交付
 
-- 開工從最新的 `develop`（專案另有規定以規定為準）開工作分支；熱修復用使用者指定的分支。測試與審查都過，session 自己合併回 `develop` 並刪分支，`main` 由 Ann 決定（`rules/git.md`）。
-- 預設推分支並開 draft PR，PR 說明附驗證指令與輸出；計畫或使用者說不開才不開。
+- 開工從最新的 `develop`（專案另有規定以規定為準）開工作分支；熱修復用使用者指定的分支。子 session 只推分支、開 draft PR 與回報；測試與審查都過，主 session 驗收後合併回 `develop` 並刪分支，`main` 由 Ann 決定（`rules/git.md`）。
+- 預設推分支並開 draft PR，PR 說明附驗證指令與輸出；專案另有規定照專案，計畫或使用者說不開才不開。
 - 派發前主線本機的改動先推；本機有未推送的改動時，只派不改同份程式的任務。
 - 禁止 force push 到 `main`、`develop`、`release/*`。不提交 secrets。
-- 雲端檢查不用 GitHub Actions：環境準備腳本加 session 自跑檢查，另開 session 做 AI 審查，沒過退回原 session 修（Claude 雲端細節見 `rules/claude-cloud.md`）。
+- 雲端檢查不用 GitHub Actions：環境準備腳本加 session 自跑檢查，另派子代理做 AI 審查（要單獨在雲端跑才另開 session），沒過退回原 session 修（不能續派才另開；Claude 雲端細節見 `rules/claude-cloud.md`）。
 - 不確定是不是雲端就當本地，commit 與 push 照 `rules/git.md`。
 
 ## 雲端環境與冷啟動

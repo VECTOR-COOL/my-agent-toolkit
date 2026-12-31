@@ -6,7 +6,9 @@
  *   1. 版本號一致：以 pack.yaml 為準，比對所有寫版本的地方
  *   2. 會漏傳的檔案：plugin 目錄裡被 .gitignore 擋掉的檔（本機有、push 後沒有）與尚未 git add 的檔
  *   3. claude plugin validate（plugin 與 repo 根的 marketplace；沒有 claude 指令就略過）
- *   4. --remote：比對 origin/main 上的版本，確認使用者會拿到哪一版
+ *   4. 入口短表與 index.yaml 一致（build-entry.mjs 的檢查模式）
+ *   5. 開場注入字數（inject-rules.mjs 的門檻：超過 4,000 警告、超過 8,000 失敗）
+ *   6. --remote：比對 origin/main 上的版本，確認使用者會拿到哪一版
  *
  * 用法：node my-plugins/my-workflow/scripts/check-release.mjs [--remote] [--help]
  * 結束碼：0 通過；1 有錯；2 參數錯誤
@@ -16,6 +18,10 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { run as checkEntry } from './build-entry.mjs';
+import { run as checkRules } from './check-rules.mjs';
+import { buildContext, checkLength } from './inject-rules.mjs';
 
 const pluginRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(pluginRoot, '..', '..');
@@ -112,7 +118,25 @@ if (probe.error || probe.status !== 0) {
   }
 }
 
-// 4. 遠端 main
+// 4. 入口短表
+const entry = checkEntry(pluginRoot);
+if (entry.ok) ok.push(...entry.messages);
+else errors.push(entry.messages.join('\n'));
+
+// 5. 開場注入字數
+try {
+  const { level, message } = checkLength(buildContext(pluginRoot));
+  ({ ok, warn: warnings, fail: errors })[level].push(message);
+} catch (error) {
+  errors.push(`開場注入組不出來：${error.message}`);
+}
+
+// 規則檢查：斷連結、漏登記、附日期規則、說明字數
+const rules = checkRules(pluginRoot);
+if (rules.ok) ok.push(...rules.messages);
+else errors.push(...rules.messages);
+
+// 6. 遠端 main
 if (argv.includes('--remote')) {
   spawnSync('git', ['fetch', '-q', 'origin', 'main'], { cwd: repoRoot });
   // 版本標籤以 pack.yaml 為準；manifest 刻意不寫 version，不能從那裡讀

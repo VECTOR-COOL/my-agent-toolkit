@@ -1,6 +1,6 @@
 ---
 name: my-release-packaging
-description: 建立正式發佈包（更新檔）的打包規則與流程：以 Git 原生 export-ignore（.gitattributes）搭配零依賴 Node.js 腳本，產出排除機敏設定、執行期暫存與 AI／開發治理檔的乾淨 ZIP，並建立打包規格書（docs/RELEASE_SPEC.md）與 AGENTS.md 規範。用於打包、發佈包、更新檔、部署包、正式環境 ZIP、篩選發佈檔案、審核發佈包有沒有洩漏機敏檔時。
+description: 打正式發佈包，排除機敏與開發檔並審核有沒有洩漏。用於打包、發佈包、更新檔、部署包、正式環境 ZIP、篩選發佈檔案、寫打包規格。
 ---
 
 # my-release-packaging — 正式發佈打包

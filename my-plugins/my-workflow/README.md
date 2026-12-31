@@ -1,6 +1,6 @@
 # my-workflow
 
-VECTOR LTD 私人工作流 plugin：常駐規則 + 17 個按需載入的 skills + Composio MCP。版本 `1.33.0`（[`pack.yaml`](pack.yaml)）。不上架公開市集。開發見 [`AGENTS.md`](AGENTS.md)。
+VECTOR LTD 私人工作流 plugin：常駐規則 + 17 個按需載入的 skills + Composio MCP。版本 `1.34.0`（[`pack.yaml`](pack.yaml)）。不上架公開市集。開發見 [`AGENTS.md`](AGENTS.md)。
 
 **名詞**：本目錄是 **plugin 本體**；`my-agent-toolkit` 是放它的私有 repo，也是 marketplace 名稱。安裝 id：`my-workflow@my-agent-toolkit`。
 
@@ -11,9 +11,9 @@ VECTOR LTD 私人工作流 plugin：常駐規則 + 17 個按需載入的 skills 
 ```mermaid
 graph TD
   A["開新對話"] --> B{"平台有 hook？"}
-  B -->|"有：Claude Code、Codex"| C["SessionStart 注入<br>全域規則 + 入口 + 索引"]
+  B -->|"有：Claude Code、Codex"| C["SessionStart 只注入入口<br>底線 + 短表"]
   B -->|"沒有：網頁、Cowork、ChatGPT、Gemini"| D["載入入口 skill my-workflow<br>自己讀 global.md"]
-  C --> E["依 index.yaml 的 when / keywords 分流"]
+  C --> E["照短表讀規則<br>照 skill 說明或 index.yaml 挑 skill"]
   D --> E
   E --> F["載入對上的一個 skill<br>記憶、審查、PRD、文件、提交…"]
   E --> G["伺機載入 rules<br>工作階段、計畫、進度、Git…"]
@@ -89,9 +89,9 @@ manifest **不寫 `version`**，Claude 以 commit 當版本，`main` 每次更�
 
 ## 內容
 
-**規則**：[`global.md`](skills/my-workflow/references/global.md) 常駐（Claude Code、Codex 由 hook 連同入口 skill 與 `index.yaml` 一併注入）。其餘碰到情境才讀：[`work-stages`](rules/work-stages.md)（工作階段與 Duet／Code 分工）、[`planning`](rules/planning.md)（計畫先行、執行中何時停）、[`progress`](rules/progress.md)（進度檔、交接、不重工）、[`claude-cloud`](rules/claude-cloud.md)（僅 Claude 雲端：Duet 派工、代決彙整、雲端檢查）、[`git`](rules/git.md)、[`code-review`](rules/code-review.md)、[`wrap-up`](rules/wrap-up.md)、[`files-and-scripts`](rules/files-and-scripts.md)、[`install`](rules/install.md)、[`tools`](rules/tools.md)、[`dual-session`](rules/dual-session.md)（僅 Claude Code）、[`schedule-task`](rules/schedule-task.md)（列入排程任務）、[`memory`](skills/my-memory/rules/memory.md)（載入記憶 skill 時）。
+**規則**：[`global.md`](skills/my-workflow/references/global.md) 是常駐的短入口，只有底線與短表（Claude Code、Codex 由 hook 只注入這份，約 2,300 字元）。其餘碰到情境才讀，短表由腳本從 `index.yaml` 產生：[`work-stages`](rules/work-stages.md)（工作階段與 Duet／Code 分工）、[`planning`](rules/planning.md)（計畫先行、執行中何時停）、[`progress`](rules/progress.md)（進度檔、交接、不重工）、[`claude-cloud`](rules/claude-cloud.md)（僅 Claude 雲端：Duet 派工、代決彙整、雲端檢查）、[`git`](rules/git.md)、[`code-review`](rules/code-review.md)、[`wrap-up`](rules/wrap-up.md)、[`files-and-scripts`](rules/files-and-scripts.md)、[`install`](rules/install.md)、[`tools`](rules/tools.md)、[`company`](rules/company.md)（公司資料、聯絡人、寄信）、[`dual-session`](rules/dual-session.md)（派工）、[`models`](rules/models.md)（挑模型）、[`acceptance`](rules/acceptance.md)（派工驗收）、[`schedule-task`](rules/schedule-task.md)（列入排程任務）、[`memory`](skills/my-memory/rules/memory.md)（載入記憶 skill 時）。
 
-**Skills**：入口 `my-workflow` 依 [`index.yaml`](skills/my-workflow/references/index.yaml) 載入一個。
+**Skills**：依各 skill 的說明觸發；看不到說明或不確定時，由入口 `my-workflow` 查 [`index.yaml`](skills/my-workflow/references/index.yaml)（三欄 `file`、`when`、`keywords`），一次載一個。
 
 | 類別 | Skill |
 |------|-------|

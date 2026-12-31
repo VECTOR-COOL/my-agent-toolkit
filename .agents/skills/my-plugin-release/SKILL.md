@@ -103,7 +103,7 @@ SemVer：文件或小錯修正 → patch；新 skill 或新功能 → minor；�
 ## 5. 提交與合併
 
 1. commit（Conventional Commits，繁體中文，scope 寫 plugin 名），push `develop`。發版 commit 用 `docs(<plugin>): 發行 <版本>` 或併在功能 commit 裡。
-2. **合併 `main` 前先問使用者**：列出版本號與要發的變更。合併後所有開自動更新的使用者都會收到。`develop` 上若有還不想發的其他變更，先告訴使用者，由使用者決定。
+2. **合併 `main` 要有使用者的「發版」**：使用者說「發版」「release」即授權合併 `main`，不再問一次（`my-plugins/my-workflow/rules/git.md`「發版」）；還沒說才問。列出版本號與要發的變更。合併後所有開自動更新的使用者都會收到。`develop` 上若有還不想發的其他變更，先告訴使用者，由使用者決定。
 3. `git checkout main && git pull && git merge --no-ff develop`，push `main`，切回 `develop`。有衝突就停下來回報，不要自己挑一邊。
 
 ## 6. 驗證

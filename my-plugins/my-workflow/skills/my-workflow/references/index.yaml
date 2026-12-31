@@ -1,116 +1,112 @@
 # 全域規則（global.md）由 hook 注入或入口 skill 讀，不在索引內。記憶相關先載 my-memory；其餘只讀 when 或 keywords 對上的那一筆。
 # rules 的 file 相對於 plugin 根目錄，碰到 when 才讀；讀不到 rules/ 時以 global.md 為準。記憶規則在 skills/my-memory/rules/；整理是排程用的獨立 skill my-memory-consolidate（my-skills/memory/），不在此索引。
 # version 與 pack.yaml、toolkit project.json 同號。keywords 是使用者會說的詞。
+# 每個條目只有 file、when、keywords 三個鍵。rules 區的 when 是入口短表的一列（40 字元以內）；改完跑 scripts/build-entry.mjs --write。
 
-version: 1.33.0
+version: 1.34.0
 
 skills:
-  - name: my-workflow
+  - file: skills/my-workflow/SKILL.md
     when: 新對話開始、不確定該用哪個 skill 時
-    keywords: [不知道用哪個 skill, 工作習慣, 入口, 怎麼做, 選 skill]
-  - name: my-plugin-install
+    keywords: [不知道用哪個 skill, 工作習慣, 入口, 怎麼做, 選 skill, 工作流]
+  - file: skills/my-plugin-install/SKILL.md
     when: 安裝、更新、檢查或移除 plugin；依平台（Claude Code、Claude 網頁與 Cowork、雲端 session、Codex、ChatGPT、Antigravity、Gemini）自動選方法
-    keywords: [檢查更新, 外掛, 版本, 看不到新版, 沒生效, marketplace, claude.ai, AGY, update]
-  - name: my-memory
+    keywords: [檢查更新, 外掛, 版本, 看不到新版, 沒生效, marketplace, claude.ai, AGY, update, 安裝外掛, 移除外掛]
+  - file: skills/my-memory/SKILL.md
     when: 記住／回想偏好、決策或查詢歷史脈絡；使用者問自己、公司、團隊的既有資訊而對話裡沒有答案時
     keywords: [記憶, 永久記憶, Mem0, 歷史紀錄, 個人習慣, 記一下, 我的, 公司地址, 公司資料, 聯絡方式, 電話, 統編, 你記得, 之前說過, 先前決定, 查詢記憶]
-  - name: my-notion
+  - file: skills/my-notion/SKILL.md
     when: 操作 Notion 知識庫、資料庫、頁面與 View
-    keywords: [資料結構, notion kb]
-  - name: my-docs
-    when: 撰寫技術規格（SPEC）、操作指南、ADR、計畫，決定文件放哪與 docs/ 結構，或檢查 AGENTS/README
-    keywords: [操作手冊, 技術文件, 架構決策, plan, docs 結構, 文件命名, 歸檔, API 規格, 撰寫文檔]
-  - name: my-ui-ux
+    keywords: [資料結構, notion kb, Notion 知識庫, 提示詞模板, 資料治理]
+  - file: skills/my-docs/SKILL.md
+    when: 撰寫技術規格（SPEC）、操作指南、ADR，決定文件放哪與 docs/ 結構，或檢查 AGENTS/README
+    keywords: [操作手冊, 技術文件, 架構決策, docs 結構, 文件命名, 歸檔, API 規格, 撰寫文檔]
+  - file: skills/my-ui-ux/SKILL.md
     when: 做網站或介面設計、定義 DESIGN.md 與視覺方向
     keywords: [新網站, 版面, 案例, 前端設計, 切版, 設計系統, frontend-design]
-  - name: my-review
+  - file: skills/my-review/SKILL.md
     when: 審查程式碼（Code Review / PR）、拉回目標或驗收收尾；只審計畫用 my-plan-review
     keywords: [PR 審查, 檢查代碼, 偏離目標, 程式碼審查, 檢查 PR]
-  - name: my-plan-review
+  - file: skills/my-plan-review/SKILL.md
     when: 審查計畫（實作計畫、docs/plans、SPEC 執行步驟、對話中的 plan）：找矛盾、查安全，直接修正計畫
     keywords: [plan review, 計畫審查, 檢查計畫, 計畫安全, 執行前把關, review plan, 安全性檢查]
-  - name: my-create-prd
+  - file: skills/my-create-prd/SKILL.md
     when: 需求訪談、撰寫或補強產品需求文件（PRD）
     keywords: [功能規格, 產品規格, 寫 PRD]
-  - name: my-codebase-clear
+  - file: skills/my-codebase-clear/SKILL.md
     when: 掃描與清理專案無用檔案、快取與過期日誌
     keywords: [垃圾檔, cleanup, 刪除, 候選, 清除暫存, 釋放空間]
-  - name: my-codebase-init
+  - file: skills/my-codebase-init/SKILL.md
     when: 從模板初始化新專案骨架與建立 GitHub 私有版控
-    keywords: [尚未版控, 開新專案, 建立 repo, project init]
-  - name: my-release-packaging
+    keywords: [尚未版控, 開新專案, 建立 repo, project init, 讓 AI 接手, 整理根目錄, 入口文件, project-templates]
+  - file: skills/my-release-packaging/SKILL.md
     when: 建立正式發佈包與增量更新檔的打包規則與流程：.gitattributes export-ignore、打包腳本、發佈規格書、審核有無洩漏機敏檔、解壓覆蓋部署
     keywords: [部署包, 占位, 空目錄, img, 上傳目錄, zip, 正式環境, since, 部署 SOP]
-  - name: my-testing
+  - file: skills/my-testing/SKILL.md
     when: 為專案或多個目錄建立／補齊測試體系（單元、煙測、整合、E2E）、撰寫測試計畫或測試 SPEC、TDD、設定 .agents/rules 測試規則並讓 CLAUDE.md 引用
     keywords: [單元測試, smoke, 整合測試, 端對端, 測試覆蓋, 補測試, 測試規範, 測試驗收, Playwright, PHPUnit]
-  - name: my-commit-all-and-push
+  - file: skills/my-commit-all-and-push/SKILL.md
     when: 安全檢查變更並以 Conventional Commits 提交與推送
     keywords: [全部提交, commit all, 一鍵提交, 推上去, 提交變更, git push]
-  - name: my-cloud-agent
+  - file: skills/my-cloud-agent/SKILL.md
     when: 開、續、查、停雲端或遠端 agent session，派任務並驗收；對齊雲端環境與冷啟動
     keywords: [雲端 agent, Cloud Agent, 開雲端, 派到雲端, 背景 session, 雲端對話, claude --cloud, teleport, create_session, remote-env]
-  - name: my-image-generation
-    when: 需要產生點陣圖（插畫、照片、海報、封面、文章配圖、改圖）；一律由 Ann 電腦的本地 session 跑 Codex CLI，雲端不裝 Codex，先讀 rules/claude-cloud.md「產圖」
-    keywords: [圖片產生, 生成圖片, 生圖, 畫圖, 圖片, Codex 產圖, agy, Nano Banana, ChatGPT 生圖]
-  - name: my-subagent
+  - file: skills/my-image-generation/SKILL.md
+    when: 需要產生點陣圖（插畫、照片、海報、封面、文章配圖、改圖）；一律由 Ann 電腦的本地 session 跑 Codex CLI，雲端不裝 Codex
+    keywords: [圖片產生, 生成圖片, 生圖, 畫圖, 圖片, Codex 產圖, agy, Nano Banana, ChatGPT 生圖, 插畫, 海報, 封面, 頭像, 橫幅, 文章配圖, 批次生圖, AI 繪圖, 圖片 prompt, Gemini 生圖]
+  - file: skills/my-subagent/SKILL.md
     when: 拆解大任務、派發平行 subagent 與調度驗收
-    keywords: [多線, subtask, 多代理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent, /subtask, 平行任務, 分工處理]
+    keywords: [多線, subtask, 多代理, 分工, 開 subagent, 叫幾個 agent, 一起做, 派出去, 選模型, 思考程度, effort, 關閉 subagent, /subtask, 平行任務, 分工處理, 平行處理]
 
 rules:
-  - name: docs-layout
-    file: rules/docs-layout.md
-    when: 新增或搬移 PRD、計畫、規格、SOP、操作指南、ADR 等文件，決定放 docs/ 哪個目錄
+  - file: rules/docs-layout.md
+    when: 新增或搬移 PRD、計畫、規格、SOP、指南、ADR 等文件
     keywords: [文件目錄, 文件分類, docs 目錄, PRD 放哪, SOP 放哪, 計畫放哪, 用目錄區隔]
-  - name: work-stages
-    file: rules/work-stages.md
-    when: 從討論到發版的工作階段與分工（Claude Duet 協調、Claude Code 實作）；需求分組開議題、下一版需求收集、session 問題誰決定、先收再開
-    keywords: [工作方式, 流程, 協調者, 需求整理, 一張議題一個 session, 先記下來, 記到下一版, 之後再做, 收集需求, 問題集中問, 整理需求]
-  - name: planning
-    file: rules/planning.md
-    when: 改多個檔、跨模組、平行分批或派 session、subagent 前寫計畫；計畫訪談、待決定、執行中何時停下問
-    keywords: [PRD 先行, 專案執行計畫, checklist, 細部計畫, 執行計畫, 一次問完, 少打斷, 判斷原則, 平行派工, plan mode]
-  - name: progress
-    file: rules/progress.md
-    when: 開工、停下、換手、平行派工前：進度檔登記、讀未合併分支避免重工、交接寫明做到哪與下一步、結束回報分代決與待 Ann 決定
+  - file: rules/work-stages.md
+    when: 討論到發版的階段分工、需求分組、記下一版需求、整理需求
+    keywords: [工作方式, 流程, 協調者, 需求整理, 一張議題一個 session, 先記下來, 記到下一版, 之後再做, 收集需求, 問題集中問, 整理需求, 先收再開]
+  - file: rules/planning.md
+    when: 寫計畫：改多檔、跨模組、派工前；訪談、待決定、停下問
+    keywords: [PRD 先行, 專案執行計畫, checklist, 細部計畫, 執行計畫, 一次問完, 少打斷, 判斷原則, 平行派工, plan mode, 寫計畫, plan]
+  - file: rules/progress.md
+    when: 開工、停下、換手、派工前：進度檔、交接、結束回報
     keywords: [不重工, 彙整, 待決定, 平行不改同檔]
-  - name: claude-cloud
-    file: rules/claude-cloud.md
-    when: 僅 Claude 雲端（有 mcp__hearthbot__ 或 claude-code-remote 工具才讀，其他平台略過）：Duet 派工、session 互傳 send_message、停下通知與代決彙整、產圖開本地 session 跑 Codex、不用 GitHub Actions 的雲端檢查與 AI 審查
-    keywords: [產圖本地 session, 協調者, 頻道, 環境準備腳本]
-  - name: git
-    file: rules/git.md
-    when: commit、push、branch、merge、rebase、發版、tag、解衝突
+  - file: rules/claude-cloud.md
+    when: 僅 Claude 雲端：派工、傳話、停下通知、產圖、雲端檢查
+    keywords: [產圖本地 session, 協調者, 頻道, 環境準備腳本, send_message, GitHub Actions]
+  - file: rules/git.md
+    when: commit、push、分支、合併、發版、tag、解衝突
     keywords: [pull, 同步, stash, 分支, 合併, release, force push]
-  - name: code-review
-    file: rules/code-review.md
-    when: 審查原始碼、變更檔案、Git Diff 或 PR
+  - file: rules/code-review.md
+    when: 審查程式碼、變更檔案、Git diff 或 PR
     keywords: [code review, 程式碼審查]
-  - name: wrap-up
-    file: rules/wrap-up.md
+  - file: rules/wrap-up.md
     when: 任務完成、審查通過、準備交付或驗收
     keywords: [收尾, 文件同步, E2E, 測試覆蓋]
-  - name: files-and-scripts
-    file: rules/files-and-scripts.md
+  - file: rules/files-and-scripts.md
     when: 寫腳本、產生測試檔或臨時檔、編輯設定檔
     keywords: [.mjs, scripts/tmp, JSONC, 清理暫存]
-  - name: dual-session
-    file: rules/dual-session.md
-    when: 僅 Claude Code（有 mcp__ccd_session__start_session 工具才讀，其他平台略過）：主 session 開子 session 分工開發、並行派發、挑模型、等完成訊號、驗收與合併；跨 repo 跨專案的 session 傳話；每個版本一個目錄與 checklist
-    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 挑模型, 跨 repo, checklist]
-  - name: preferences
-    file: rules/preferences.md
-    when: 要照使用者的喜好做事、整理或回想她的習慣與偏好、她的做法偏離自己定下的規則時
+  - file: rules/dual-session.md
+    when: 派子代理、開或收 session、分支、版本 checklist
+    keywords: [雙 session, 主 session, 子 session, 本機 session, 本機＋雲端, 開 session, 並行派工, 跨 repo, checklist, 子代理, subagent, 收起 session, 封存]
+  - file: rules/models.md
+    when: 派子代理、session、工作流程前挑模型
+    keywords: [挑模型, 選模型, 模型級別, 其他家模型, Codex, Gemini, ultracode, effort]
+  - file: rules/acceptance.md
+    when: 驗收子代理或子 session 交回的工作
+    keywords: [驗收, 交回, 受影響的測試, 退回重做]
+  - file: rules/preferences.md
+    when: 照使用者喜好做事、回想習慣偏好、做法偏離自訂規則時
     keywords: [喜好, 習慣, 偏好, 督促, 提醒, ADHD, 白話, 提示卡]
-  - name: schedule-task
-    file: rules/schedule-task.md
-    when: 使用者說「列入排程任務」「加入排程任務」或同義說法：在目標 repo 寫計畫、在 Notion 排程任務資料庫建一列待執行，交給 Claude 雲端排程自動接手
+  - file: rules/schedule-task.md
+    when: 使用者說「列入排程任務」「加入排程任務」或同義說法
     keywords: [排進排程, 丟給排程, 排程中心, 派工]
-  - name: install
-    file: rules/install.md
+  - file: rules/install.md
     when: 安裝套件、第三方 skill 或 rule
     keywords: [npm, pip, brew, 授權]
-  - name: tools
-    file: rules/tools.md
-    when: 使用外部服務、App 或 MCP，或工具沒接上、要授權、連線失敗
-    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料]
+  - file: rules/tools.md
+    when: 用外部服務或 MCP、授權或連線失敗、對外文字
+    keywords: [Composio, 授權連結, 重新登入, Notion, Linear, 對外文字, 社群貼文, 部落格, 行銷文, 去 AI 味, my-editor]
+  - file: rules/company.md
+    when: 公司資料、聯絡人、寄信與草稿
+    keywords: [通訊錄, 聯絡人, 企業通訊錄, 簽名檔, 寄信, 草稿, 副本, CC, 公司資料, 內部資料庫, 威得數位, 客戶, 專案資料]
