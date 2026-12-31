@@ -56,7 +56,7 @@ list_events.kinds: [assistant, result]
 
 ## 交付
 
-Claude 預設推到 `claude/` 前綴分支，可在 claude.ai/code 建 PR；`/autofix-pr` 會監控 CI 與 review。交付規則以 [SKILL.md](../SKILL.md) 為準：依目前 session 或專案規定的分支，不開 PR。
+Claude 預設推到 `claude/` 前綴分支，可在 claude.ai/code 建 PR；`/autofix-pr` 會監控 CI 與 review。交付規則以 [SKILL.md](../SKILL.md) 為準：預設推分支並開 draft PR，專案另有規定照專案。
 
 ## HTTP 入口
 

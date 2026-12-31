@@ -1,6 +1,6 @@
 # 派工規則
 
-派子代理、開子 session、分工開發、建版本 checklist 前讀。「核心原則」「先選子代理，需要才開子 session」「自動收起子 session」「分支」「每個版本一個目錄」所有平台適用；其餘標「需要 session 工具」的小節要有 Claude Code 的 session 工具（如 `mcp__ccd_session__start_session`），沒有該工具（Codex、ChatGPT、網頁、Cowork、Gemini）就略過，不報錯、不改用別的做法冒充。
+派子代理、開子 session、分工開發、建版本 checklist 前讀。「核心原則」「分工」「先選子代理，需要才開子 session」「自動收起子 session」「分支」「每個版本一個目錄」所有平台適用；其餘標「需要 session 工具」的小節要有 Claude Code 的 session 工具（如 `mcp__ccd_session__start_session`），沒有該工具（Codex、ChatGPT、網頁、Cowork、Gemini）就略過，不報錯、不改用別的做法冒充。
 
 ## 核心原則（Ann 2026-12-19）
 
@@ -11,6 +11,15 @@
 - **積極並行**：不相依的工作切開，同時派出去（子代理或子 session，見下節），不要一件一件排隊。
 - 子 session 有要問的回報給主 session，**只有主 session 問 Ann**。
 - 長時間的開發與測試派雲端；畫面預覽、最後驗收、打 tag 與發版在本機（發版前的完整測試也在雲端，本機核對後上架，見 `rules/git.md`「發版」）。
+
+## 分工：主線拆任務、子 session 實作、交回主線驗收（Ann 2026-12-23）
+
+常用工作流：
+
+- **主線**（本機 session）：把工作拆成互不重疊的任務，寫派發單；要開子 session 的獨立任務（何時開見下節）各開一個雲端 session 並行，有先後依賴的放同一個 session 依序做。主線不重做派出去的實作。
+- **雲端子 session**：各自一條工作分支，寫程式、寫測試、跑檢查、commit 並推送，最後回報結果；不合併、不發版。
+- **交回後主線在本機驗收**：看實際 diff、重跑受影響的測試，不只看回報（`rules/acceptance.md`）；通過才合併進開發分支，不通過就退回同一個 session 修（不能續派才另開）。發版由主線做，仍等 Ann 說「發版」。
+- **不拆的情況**：幾個步驟就能做完的小事、專案沒有雲端環境、只能在本機做的工作（如產圖、WAMP 實測）。
 
 ## 先選子代理，需要才開子 session（2026-12-31）
 
@@ -71,7 +80,7 @@ name: <repo縮寫>-local / <repo縮寫>-cloud       # [a-z0-9-]、24 字元內�
 
 - 預設 checkout 是 `main`，簡報必須寫明：新任務 `git fetch origin && git checkout -B <工作分支> origin/<開發分支>`；續做 `git fetch origin && git checkout <工作分支> && git pull --ff-only origin <工作分支>`（`<開發分支>` 同上，沒規定才是 `develop`）。
 - **淺 clone**：要和 `main` 比對或合併前先 `git fetch --unshallow`，否則 `git merge-base` 會回空值，看起來像兩條不相干的歷史。
-- 結束不會通知主對話，`list_sessions`、`ListAgents`、`list_events` 都看不到它，無法續派：**每個雲端任務開新 session**，沿用同標題與代號。
+- 結束不會通知主對話，`list_sessions`、`ListAgents`、`list_events` 都看不到它。**能不能續派看工具**：能對同一個 session 再送訊息就續派，不能才開新的，沿用同標題與代號。
 - 純驗證、不改檔的任務不會有 commit，沒有完成訊號，改在本機跑。
 - **GitHub 寫入只放行推分支與少數 PR 操作**：建 tag、建 GitHub Release、推另一個 repo 一律 403，不是帳號或 App 權限問題，也沒有設定可以打開。發版讓雲端做到「合進 `main`」為止，tag 與之後的步驟在本機跑；雲端遇到這些 403 不要重試、不要換端點繞過，把現況交接給主 session。
 
@@ -111,5 +120,5 @@ echo "TIMEOUT"; exit 1   # 約 25 分逾時
   - **`checklist.md`**：這一版每個項目與進度。執行文件一定有 checklist 一節，每個版本只有一份 checklist 掌控進度、Ann 看得到。**主 session 每次開工一定要打開它**；需求新增或刪除都同步更新它，擱置的項目移到最下方（2026-12-21）；做完一項就勾起來，寫上日期與證據（commit、PR、跑了什麼檢查、結果）。
   - 比較複雜的任務各自一份工作文件，由 `checklist.md` **連過去**，細節不塞進 checklist。
   - 需求收齊後整理成**計劃檔**（`rules/planning.md`），照計劃一路做；做完**逐項驗收**，驗收通過才推進下一份，不要好幾份同時做一半。
-- **下一版的需求記到下一版的目錄**：這一版開發中想到的精進需求，開下一版的 checklist 記進去，不要混進這一版。**不確定該放哪一版時先問 Ann。**
-- 外部工具（Notion 的任務板、Linear 的票）可以一起盯，但 **repo 裡的 checklist 是唯一的進度來源**，外部是視圖；兩邊不一致以 repo 為準。
+- **下一版的需求記到下一版的目錄**：這一版開發中想到的精進需求，開下一版的 checklist 記進去，不記 Linear，不要混進這一版。**不確定該放哪一版時先問 Ann。**
+- 外部工具（Notion 的任務板、Linear 的票）可以一起盯，但 **repo 裡的 checklist 是唯一的進度來源**，外部是視圖；兩邊不一致以 repo 為準。交接紀錄只管交接三件事（`rules/progress.md`）。

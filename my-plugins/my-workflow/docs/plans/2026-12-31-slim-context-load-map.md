@@ -116,7 +116,7 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R19 | 2026-12-19 | `要求獨立成規則` | `rules/preferences.md:3` | `rules/preferences.md` | 已在 |
 | R20 | 2026-12-21 | `雲端 session 也由主 session 自己開` | `rules/preferences.md:21` | `rules/dual-session.md` | 已在 |
 | R21 | 2026-12-14 | `收尾例行雜事直接做完` | `rules/progress.md:44` | `rules/progress.md` | 已在 |
-| R22 | 2026-12-23 | 寫入時填 | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T10） |
+| R22 | 2026-12-23 | `交回主線驗收`、`主線不重做派出去的實作` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
 | R23 | 2026-12-31 | `先選子代理，需要才開子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
 | R24 | 2026-12-31 | `自動收起子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
 | R25 | 2026-12-21 | 寫入時填 | 只在客戶端全域檔；`rules/git.md:39-45` 有同義條文、沒有這個日期 | `rules/git.md` | 待寫入（T11 補日期） |

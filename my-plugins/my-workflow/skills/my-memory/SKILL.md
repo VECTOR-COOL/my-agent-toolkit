@@ -59,7 +59,7 @@ graph TD
 | Ann 或公司自己的固定資訊、偏好、原則（公司地址、統編、慣用做法） | Mem0 先查永久層（`tier=long`），命中到 Notion Agent 記憶庫讀完整值 |
 | 先前的決定、最近進行中的事、剛說過的習慣 | Mem0 短期與中期 |
 | 客戶、廠商、他人的聯絡資料（email、電話、職稱）與公司往來資料 | **不走記憶**，查 Notion「企業通訊錄」「公司資料庫」（`rules/company.md`） |
-| 專案進度、任務狀態 | 不走記憶，看進度檔與 Linear（`rules/progress.md`） |
+| 專案進度、任務狀態 | 不走記憶，看版本 checklist 與進度檔（`rules/progress.md`） |
 
 **方法**：
 
