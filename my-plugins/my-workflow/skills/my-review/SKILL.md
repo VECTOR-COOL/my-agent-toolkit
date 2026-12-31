@@ -1,6 +1,6 @@
 ---
 name: my-review
-description: 以專案管理員、系統架構師與資深工程師視角，審查程式碼變更（git diff / PR），防範偏離目標、驗收成果、檢查程式碼安全與品質，並更新專案文件與收尾。只審計畫（找矛盾、查安全、直接修正）改用 my-plan-review。用於 review、code review、程式碼審查、PR 審查、拉回目標、成果驗收時。
+description: 審查程式碼變更（git diff、PR），抓偏離目標、驗收成果並收尾。用於 review、code review、程式碼審查、PR 審查、拉回目標、成果驗收；只審計畫改用 my-plan-review。
 ---
 
 # my-review — 專案與程式碼綜合審查

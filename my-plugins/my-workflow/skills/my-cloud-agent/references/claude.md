@@ -13,7 +13,7 @@
 | 查狀態 | `get_session` | 看 `status_bucket`；`status` 只會顯示 idle，分不出成敗 |
 | 看它做了什麼 | `list_events` | 只取對話與結果，避免雜訊 |
 | 停下來 | `interrupt_session` | 偏離方向時先停，再用 `send_message` 修正 |
-| 結束 | `archive_session` | 只在使用者確認做完後才封存 |
+| 結束 | `archive_session` | 自己開的照 [`rules/dual-session.md`](../../../rules/dual-session.md)「自動收起子 session」；別人的要使用者同意 |
 | 找 session、環境 | `list_sessions`（`mine: true`）、`list_environments` | 環境 id 只能用查到的，不要自己編 |
 | 稍後回來檢查 | `send_later` | 排一次自我提醒，取代輪詢 |
 
@@ -56,7 +56,7 @@ list_events.kinds: [assistant, result]
 
 ## 交付
 
-Claude 預設推到 `claude/` 前綴分支，可在 claude.ai/code 建 PR；`/autofix-pr` 會監控 CI 與 review。交付規則以 [SKILL.md](../SKILL.md) 為準：依目前 session 或專案規定的分支，不開 PR。
+Claude 預設推到 `claude/` 前綴分支，可在 claude.ai/code 建 PR；`/autofix-pr` 會監控 CI 與 review。交付規則以 [SKILL.md](../SKILL.md) 為準：預設推分支並開 draft PR，專案另有規定照專案。
 
 ## HTTP 入口
 

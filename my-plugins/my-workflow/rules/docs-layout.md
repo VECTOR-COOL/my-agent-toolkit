@@ -32,5 +32,6 @@ docs/
 |------|-----------|--------|
 | `NOTE.md` | `my-codebase-init` | 本規則 |
 | `prd/` | `my-create-prd` | 本規則 |
+| `plans/` | `rules/planning.md`「計畫內容」 | 本規則 |
 | `RELEASE_SPEC.md` | `my-release-packaging` | 本規則 |
 | 其餘 | `my-docs` | 本規則 |

@@ -1,6 +1,6 @@
 ---
 name: my-image-generation
-description: 補上 Claude 無法直接產生點陣圖的缺口：先訪談釐清圖片需求，整理成生圖 prompt，再優先交給本機 Codex CLI 生成，失敗才改用 Antigravity CLI（agy），或以瀏覽器操作使用者已登入的 ChatGPT、Gemini、Google AI Studio 網頁生成，最後驗收並存檔。使用者說「幫我生一張圖」「做插畫／海報／封面／產品照／頭像／橫幅」「用 Codex／Antigravity／agy／ChatGPT／Gemini／Nano Banana 生圖」「圖片 prompt」「AI 繪圖」，「批次生圖」「幫這篇文章配圖」「一組風格一致的圖」，或任務需要照片風格、插畫等點陣圖時，都要載入本 skill，即使使用者沒說「生圖」兩字。圖表、流程圖、簡單圖示與 SVG 由 Claude 直接畫，不必走本 skill 的外部途徑。
+description: 生成或修改點陣圖（插畫、照片、海報、封面、頭像、橫幅、文章配圖、同風格批次圖），經本機 Codex、agy 或 ChatGPT、Gemini 網頁。用於「幫我生一張圖」、AI 繪圖、圖片 prompt，或任何需要點陣圖的任務；圖表與 SVG 不走這個。
 ---
 
 # 圖片生成（補 Claude 不能產圖的那一塊）
@@ -25,9 +25,9 @@ graph TD
 
 ## 執行位置：一律 Ann 電腦的本地 session（Codex 訂閱）
 
-點陣圖一律由 **Ann 電腦（ANN-Strix-G）上的本地 Claude Code session** 跑 Codex CLI 產生（她有 Codex 訂閱）。雲端環境不安裝、不登入 Codex，也不改走雲端網頁途徑冒充。
+點陣圖一律由 **Ann 電腦（ANN-Strix-G）上的本地 Claude Code session** 跑 Codex CLI 產生（她有 Codex 訂閱）。雲端環境不安裝、不登入 Codex，也不要求 Ann 在雲端登入，環境準備腳本與 `update_environment` 都不加 Codex，也不改走雲端網頁途徑冒充。Ann 原話：「我需要產圖的時候，請提示我使用本地端 session，或者是由你來開啟，或者是由主 session 來開啟本地 session…用 Codex 來產生圖片。」
 
-- 在雲端 session、Duet 或主 session 碰到產圖需求：先提示 Ann 改用本地 session，或由 Duet／主 session 開本地 session 來產（做法見 `rules/claude-cloud.md`「產圖」），再照下面流程做。
+- 在雲端 session、Duet 或主 session 碰到產圖需求：先提示 Ann 改用本地 session，或由 Duet／主 session 開本地 session 來產（Duet 無法開時，提示 Ann 自己用本地 session），再照下面流程做；雲端 Code session 用 `send_message` 請 Duet／主 session 開，不自己硬做。
 - 開工第一步先檢查環境：是否在 Ann 電腦（ANN-Strix-G，非雲端）、`codex` 已安裝並登入（`node scripts/generate-image.mjs --check`）。
 - **不在本地（雲端）**：停下，提示「這個工作要改在本地 session 執行」，並寫明缺什麼環境（例：雲端沒有 Codex 訂閱登入）。
 - **在本地但缺環境**：停下，逐項列出缺哪一項（`codex` 未安裝、未登入、版本太舊、`image_generation` 未開等）。
@@ -49,7 +49,7 @@ graph TD
 讀 [`references/brief-questions.md`](references/brief-questions.md)，依問題清單問。
 
 - 先從使用者原話與對話中**萃取已知答案**，只問缺的，不要把整份清單丟給使用者。
-- 一次問 3～5 題，先問影響最大的（用途、主體、風格、尺寸）；用選項題降低回答負擔。
+- 一次只問一個決定，用選項題、建議放第一，先問影響最大的（用途、主體、風格、尺寸）。
 - 使用者說「隨便」「你決定」時，給一個具體預設並講出來，讓他能改，不要默默假設。
 - 必要欄位（用途、主體、風格、比例）都有答案才往下。
 

@@ -1,6 +1,6 @@
 ---
 name: my-codebase-clear
-description: 掃描專案無效檔案、編譯快取與日誌，產出 cleanup-candidates.json 候選清單，經使用者 Review 同意後在專用分支安全刪除並合併收尾。用於清理 codebase、刪除垃圾檔、cleanup、清除暫存檔案時。
+description: 清理專案的暫存檔、快取、日誌與無用檔案，先列候選清單，同意後才刪。用於清理 codebase、刪垃圾檔、cleanup、清除暫存。
 ---
 
 # my-codebase-clear — 程式碼庫安全清理
@@ -23,7 +23,7 @@ graph TD
 
 ### 1. 準備與分支隔離
 
-1. 檢查 `git status`，若有未提交的業務代碼，先完成 commit 確保工作樹乾淨。
+1. 檢查 `git status`：只提交自己改的檔；別人的（其他 session 或使用者的）未提交、未追蹤檔不代為提交，也不列入清理。
 2. 建立並切換至專用清理分支（例如 `cleanup/YYYYMMDD`），避免在主力開發分支直接進行破壞性操作。
 
 ### 2. 掃描與產生候選清單

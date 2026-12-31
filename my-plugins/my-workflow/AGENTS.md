@@ -40,10 +40,10 @@ graph TD
 | `rules/<name>.md` | 情境規則，伺機載入 |
 | `skills/<name>/SKILL.md`、`skills/<name>/rules/` | 各 skill 與其專屬規則；`name` 與資料夾名一致，平鋪不巢狀 |
 | `gemini-extension.json`、`GEMINI.md` | Gemini CLI extension，指到 `skills/`（**未驗證**） |
-| `scripts/` | `inject-rules.mjs`（只注入入口）、`build-entry.mjs`（產生與檢查短表）、`check-release.mjs` |
+| `scripts/` | `inject-rules.mjs`（只注入入口）、`build-entry.mjs`（產生與檢查短表）、`check-rules.mjs`（引用、登記、附日期規則、說明字數）、`check-release.mjs`（發布檢查，含前兩項）、`checklist-progress.mjs`（checklist 進度）、`usage-stats.mjs`（用量統計） |
 | `docs/RELEASE.md` | 發布流程與無法更新排除 |
 | `docs/NOTE.md` | 交接紀錄。接手先讀，做完一段更新 |
-| `docs/plans/` | 計畫（`YYYY-MM-DD-<主題>.md`，照 `my-docs`） |
+| `docs/plans/` | 計畫（`YYYY-MM-DD-<主題>.md`，照 `rules/planning.md`「計畫內容」） |
 
 repo 根的 `AGENTS.md`／`CLAUDE.md` 只做導覽；plugin 是自己的專案，準則與交接都在這裡。
 

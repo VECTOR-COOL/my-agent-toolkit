@@ -95,7 +95,7 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 
 | 編號 | 日期 | 關鍵句 | 搬移前位置 | 全文位置 | 狀態 |
 |------|------|--------|------------|----------|------|
-| R1 | 2026-12-31 | `強的模型打地基`、`只改需要的段落` | `global.md:23`、`rules/dual-session.md:44`（只有前半） | `rules/models.md` | 待寫入（T8 拆出；全文現在在 `rules/dual-session.md`） |
+| R1 | 2026-12-31 | `強的模型打地基`、`只改需要的段落` | `global.md:23`、`rules/dual-session.md:44`（只有前半） | `rules/models.md` | 已在 |
 | R2 | 2026-12-31 | `清上下文`、`主動提醒` | `global.md:24` | `rules/progress.md` | 已在 |
 | R3 | 2026-12-22 | `PRD 寫完先停`、`待擁有者人工審閱` | `rules/planning.md:32`、`global.md:27` | `rules/planning.md` | 已在 |
 | R4 | 2026-12-21 | `擱置的項目移到最下方`、`只有一份` | `global.md:27`、`rules/dual-session.md:114`（缺「只有一份」） | `rules/dual-session.md` | 已在 |
@@ -103,9 +103,9 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R6 | 2026-12-14 | `一張卡一個決定` | `global.md:33` | `rules/planning.md` | 已在 |
 | R7 | 2026-12-19 | `只對一個主 session` | `rules/dual-session.md:5-7`、`rules/preferences.md:21` | `rules/dual-session.md` | 已在 |
 | R8 | 2026-12-21 | `直接重試` | `rules/dual-session.md:24` | `rules/dual-session.md` | 已在 |
-| R9 | 2026-12-21、2026-12-31 | `明確指定模型`、`以級別為準` | `rules/dual-session.md:44` | `rules/models.md` | 待寫入（T8） |
-| R10 | 2026-12-31 | `派給其他家模型`、`程式碼會傳到該供應商` | `rules/dual-session.md:55-59` | `rules/models.md` | 待寫入（T8） |
-| R11 | 2026-12-31 | `只跑受影響的測試` | `rules/dual-session.md:125` | `rules/acceptance.md` | 待寫入（T8） |
+| R9 | 2026-12-21、2026-12-31 | `明確指定模型`、`以級別為準` | `rules/dual-session.md:44` | `rules/models.md` | 已在 |
+| R10 | 2026-12-31 | `派給其他家模型`、`程式碼會傳到該供應商` | `rules/dual-session.md:55-59` | `rules/models.md` | 已在 |
+| R11 | 2026-12-31 | `只跑受影響的測試` | `rules/dual-session.md:125` | `rules/acceptance.md` | 已在 |
 | R12 | 2026-12-14 | `合併後刪遠端分支` | `rules/git.md:22` | `rules/git.md` | 已在 |
 | R13 | 2026-12-12 | `一次做完，不只打 tag` | `rules/git.md:29` | `rules/git.md` | 已在 |
 | R14 | 2026-12-21 | `雲端測試、本機核對後上架` | `rules/git.md:32`、`rules/preferences.md:22` | `rules/git.md` | 已在 |
@@ -114,12 +114,12 @@ T13 的檢查腳本讀這張表。「關鍵句」欄每個反引號片段都是�
 | R17 | 2026-12-14 | `審查過就自動合併進` | `rules/git.md:43`、`global.md:33` | `rules/git.md` | 已在 |
 | R18 | 2026-12-31 | `每個任務能單獨交出去` | `rules/planning.md:70` | `rules/planning.md` | 已在 |
 | R19 | 2026-12-19 | `要求獨立成規則` | `rules/preferences.md:3` | `rules/preferences.md` | 已在 |
-| R20 | 2026-12-21 | `雲端 session 也由主 session 自己開` | `rules/preferences.md:21` | `rules/dual-session.md` | 待寫入（T9） |
+| R20 | 2026-12-21 | `雲端 session 也由主 session 自己開` | `rules/preferences.md:21` | `rules/dual-session.md` | 已在 |
 | R21 | 2026-12-14 | `收尾例行雜事直接做完` | `rules/progress.md:44` | `rules/progress.md` | 已在 |
-| R22 | 2026-12-23 | 寫入時填 | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T10） |
-| R23 | 2026-12-31 | `先選子代理，需要才開子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T9） |
-| R24 | 2026-12-31 | `自動收起子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 待寫入（T9） |
-| R25 | 2026-12-21 | 寫入時填 | 只在客戶端全域檔；`rules/git.md:39-45` 有同義條文、沒有這個日期 | `rules/git.md` | 待寫入（T11 補日期） |
+| R22 | 2026-12-23 | `交回主線驗收`、`主線不重做派出去的實作` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
+| R23 | 2026-12-31 | `先選子代理，需要才開子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
+| R24 | 2026-12-31 | `自動收起子 session` | 只在客戶端全域檔 | `rules/dual-session.md` | 已在 |
+| R25 | 2026-12-21 | `開 PR 與合併都不問`、`不問「要合併嗎」` | 只在客戶端全域檔；`rules/git.md:39-45` 有同義條文、沒有這個日期 | `rules/git.md` | 已在 |
 | R26 | 2026-12-22 | `使用者要求 Codex 優先` | `skills/my-image-generation/references/routing.md:28`（`scripts/generate-image.mjs:19` 註解也提到） | `skills/my-image-generation/references/routing.md` | 已在 |
 | R27 | 2026-12-14 | `不要寫太多密密麻麻的規則` | `AGENTS.md:58`（不在計畫的搜尋範圍，但 T6 會改這個檔） | `AGENTS.md` | 已在 |
 

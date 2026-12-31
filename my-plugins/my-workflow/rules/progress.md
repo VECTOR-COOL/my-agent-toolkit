@@ -6,6 +6,7 @@
 
 - 每個 repo 一份 markdown 進度檔，**單一來源**。已有交接紀錄（如 `docs/NOTE.md`）就用它，沒有才建 `docs/PROGRESS.md`；不並存兩份。
 - Code（實作 session）直接改，不經協調者轉述。
+- **進度以版本 checklist 為準**（`rules/dual-session.md`「每個版本一個目錄」）；這份交接紀錄只管交接三件事（做到哪、下一步、注意事項）與誰在哪個分支，不另記項目完成度。
 - 格式：每項工作一列，欄位固定，過時的刪掉。
 
 ```markdown
