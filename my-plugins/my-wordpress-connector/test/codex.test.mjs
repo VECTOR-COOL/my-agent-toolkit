@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -28,7 +29,7 @@ test('Codex stdio exposes read-only tools before setup and uses only the configu
   const client = new Client({ name: 'codex-check', version: '1' });
   t.after(() => client.close());
   await client.connect(new StdioClientTransport({
-    command: process.execPath, args: ['--import', mock, 'src/codex.mjs', config],
+    command: process.execPath, args: ['--import', pathToFileURL(mock).href, 'src/codex.mjs', config],
   }));
   const { tools } = await client.listTools();
   const reads = tools.filter(x => x.annotations.readOnlyHint);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { ElicitRequestSchema } from '@modelcontextprotocol/sdk/types.js';
@@ -98,7 +99,7 @@ test('Codex requests URL consent and never receives credentials through MCP', as
     return { action: 'accept' };
   });
   await client.connect(new StdioClientTransport({
-    command: process.execPath, args: ['--import', mock, 'src/codex.mjs', file],
+    command: process.execPath, args: ['--import', pathToFileURL(mock).href, 'src/codex.mjs', file],
   }));
   const connect = () => client.callTool({ name: 'wordpress_connect', arguments: {} });
   assert.match((await connect()).content[0].text, /取消/);

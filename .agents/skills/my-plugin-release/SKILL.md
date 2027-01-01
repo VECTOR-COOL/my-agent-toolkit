@@ -50,6 +50,16 @@ graph TD
 2. 確認目前在 `develop`。
 3. 列出上次發布後的變更：`git log --oneline origin/main..develop -- my-plugins/<plugin>/`。沒有變更就回報「沒有要發的內容」。
 
+### 雲端測試
+
+完整測試用一個指令，雲端預設環境即可跑（只需 Node 22.13 以上與 npm，不必另設環境腳本）：
+
+```text
+node .agents/skills/my-plugin-release/scripts/cloud-test.mjs
+```
+
+它會依 lockfile 安裝相依套件、跑全庫 `*.test.mjs`（不含第三方 `skills/`），再跑 `check-release.mjs`。
+
 ## 2. 決定版本號
 
 SemVer：文件或小錯修正 → patch；新 skill 或新功能 → minor；破壞相容（改 skill 名、刪 skill、改安裝 id）→ major。把建議版本號和理由告訴使用者。
